@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Точка отдаления | Глава 5</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Segoe UI', serif;
+        }
+
+        :root {
+            --deep-purple: #1a102b;
+            --medium-purple: #2d1b4e;
+            --accent-purple: #6d3dc3;
+            --light-purple: #9d7bd1;
+            --text-color: #f0e6ff;
+            --distance-gray: #7a7a9a;
+            --sunset-orange: #ff9d5c;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            background-color: var(--deep-purple);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(45, 27, 78, 0.6) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(122, 122, 154, 0.2) 0%, transparent 30%);
+            line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Эффект отдаления - расходящиеся линии */
+        .distance-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.05;
+        }
+
+        .distance-line {
+            position: absolute;
+            height: 1px;
+            background-color: var(--distance-gray);
+            transform-origin: 50% 50%;
+            animation: fadeLine 8s infinite ease-in-out;
+        }
+
+        @keyframes fadeLine {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Эффект заката */
+        .sunset-glow {
+            position: absolute;
+            width: 300px;
+            height: 150px;
+            background: radial-gradient(circle, var(--sunset-orange), transparent 70%);
+            opacity: 0.1;
+            filter: blur(40px);
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(157, 123, 209, 0.2);
+            position: relative;
+        }
+
+        .chapter-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-purple);
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+
+        .chapter-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--distance-gray), transparent);
+        }
+
+        .book-title {
+            font-size: 1rem;
+            color: var(--accent-purple);
+            opacity: 0.8;
+            font-weight: 400;
+            margin-top: 1rem;
+        }
+
+        .content {
+            background-color: rgba(45, 27, 78, 0.75);
+            padding: 2.8rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(157, 123, 209, 0.15);
+            min-height: 60vh;
+            font-size: 1.15rem;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 157, 92, 0.1), transparent 70%);
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .content p {
+            margin-bottom: 1.8rem;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .inner-monologue {
+            font-style: italic;
+            color: var(--distance-gray);
+            margin-left: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--distance-gray);
+            opacity: 0.9;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .inner-monologue:hover {
+            color: var(--text-color);
+            border-left-color: var(--sunset-orange);
+            transform: translateX(5px);
+        }
+
+        .dialogue {
+            margin: 1.8rem 0 1.8rem 2rem;
+            padding: 1.2rem;
+            background-color: rgba(109, 61, 195, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-purple);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dialogue:hover {
+            background-color: rgba(109, 61, 195, 0.15);
+            transform: translateX(5px);
+        }
+
+        .dialogue.distance {
+            border-left-color: var(--distance-gray);
+            opacity: 0.9;
+        }
+
+        .dialogue.distance:hover {
+            background-color: rgba(122, 122, 154, 0.15);
+        }
+
+        .character-name {
+            color: var(--accent-purple);
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        /* Интерактивная точка отдаления */
+        .distance-point {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .distance-circle {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--distance-gray);
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .distance-circle::before, 
+        .distance-circle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 1px solid var(--distance-gray);
+            opacity: 0;
+        }
+
+        .distance-circle::before {
+            width: 60px;
+            height: 60px;
+        }
+
+        .distance-circle::after {
+            width: 80px;
+            height: 80px;
+        }
+
+        .distance-point:hover .distance-circle {
+            border-color: var(--sunset-orange);
+            transform: scale(1.2);
+        }
+
+        .distance-point:hover .distance-circle::before {
+            animation: ripple 1.5s infinite ease-out;
+        }
+
+        .distance-point:hover .distance-circle::after {
+            animation: ripple 1.5s infinite ease-out 0.3s;
+        }
+
+        @keyframes ripple {
+            0% {
+                width: 40px;
+                height: 40px;
+                opacity: 0.8;
+            }
+            100% {
+                width: 100px;
+                height: 100px;
+                opacity: 0;
+            }
+        }
+
+        /* Окно размышлений */
+        .thought-window {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            max-width: 90%;
+            background-color: rgba(45, 27, 78, 0.95);
+            color: var(--text-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            z-index: 101;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--distance-gray);
+            backdrop-filter: blur(10px);
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .thought-window.active {
+            display: block;
+            animation: appearThought 0.6s ease;
+        }
+
+        @keyframes appearThought {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .close-thought {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--distance-gray);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .close-thought:hover {
+            color: var(--text-color);
+            background-color: rgba(122, 122, 154, 0.2);
+        }
+
+        /* Область для декоративного элемента главы */
+        .chapter-decoration {
+            text-align: center;
+            margin: 2.5rem 0;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .sunset-window {
+            position: relative;
+            width: 250px;
+            height: 100px;
+            border: 3px solid var(--distance-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #1a102b, #2d1b4e);
+        }
+
+        .window-content {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .soda-bottle {
+            width: 20px;
+            height: 40px;
+            background: linear-gradient(to bottom, #ff6b6b, #ff9d5c);
+            border-radius: 5px;
+            margin: 0 10px;
+            position: relative;
+            transform: translateY(0);
+            transition: transform 0.5s ease;
+        }
+
+        .soda-bottle::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 8px;
+            background-color: #ff9d5c;
+            border-radius: 3px 3px 0 0;
+        }
+
+        .soda-bottle.left {
+            animation: floatBottle 3s infinite ease-in-out;
+        }
+
+        .soda-bottle.right {
+            animation: floatBottle 3s infinite ease-in-out 0.5s;
+        }
+
+        @keyframes floatBottle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .decoration-text {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--distance-gray);
+            opacity: 0.8;
+            font-style: italic;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(157, 123, 209, 0.2);
+        }
+
+        .nav-btn {
+            background-color: var(--medium-purple);
+            color: var(--text-color);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(109, 61, 195, 0.3);
+            border-color: var(--light-purple);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .chapter-counter {
+            color: var(--light-purple);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--light-purple);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Анимация появления контента */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content, .chapter-decoration {
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .content {
+                padding: 1.8rem;
+            }
+            
+            .content::before {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+            
+            .dialogue {
+                margin-left: 0.5rem;
+                padding: 1rem;
+            }
+            
+            .distance-point {
+                bottom: 20px;
+                right: 20px;
+                width: 60px;
+                height: 60px;
+            }
+            
+            .thought-window {
+                width: 90%;
+                padding: 1.8rem;
+            }
+            
+            .sunset-window {
+                width: 200px;
+                height: 80px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .chapter-counter {
+                order: -1;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффект расходящихся линий -->
+    <div class="distance-lines" id="distance-lines"></div>
+    
+    <!-- Эффект заката -->
+    <div class="sunset-glow" id="sunset-glow" style="top: 10%; right: 10%;"></div>
+
+    <!-- Интерактивная точка отдаления -->
+    <div class="distance-point" id="distance-point">
+        <div class="distance-circle"></div>
+    </div>
+
+    <!-- Окно размышлений -->
+    <div class="overlay" id="overlay"></div>
+    <div class="thought-window" id="thought-window">
+        <button class="close-thought" id="close-thought">×</button>
+        <h3 style="color: var(--sunset-orange); margin-bottom: 1rem;">Точка отдаления</h3>
+        
+        <div style="margin-bottom: 1.5rem; font-style: italic; color: var(--light-purple);">
+            "Иногда мы отдаляемся не потому, что хотим этого,<br>
+            а потому, что не знаем, как приблизиться,<br>
+            не потеряв себя в другом человеке."
+        </div>
+        
+        <p style="text-align: left; margin-bottom: 1.5rem; font-size: 0.95rem;">
+            <strong>Харуки чувствует:</strong><br>
+            • Слишком близко — становится страшно<br>
+            • Слишком далеко — становится одиноко<br>
+            • Между ними нет золотой середины,<br>
+            &nbsp;&nbsp;только эта точка отдаления
+        </p>
+        
+        <p style="text-align: left; font-size: 0.95rem;">
+            <strong>Харука понимает:</strong><br>
+            • Она перешла границу<br>
+            • Её искренность воспринята как вторжение<br>
+            • Иногда нужно отступить,<br>
+            &nbsp;&nbsp;чтобы не разрушить то, что только начало появляться
+        </p>
+        
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--distance-gray); font-size: 0.85rem; color: var(--distance-gray);">
+            Расстояние между ними теперь измеримо<br>
+            в шагах, словах и невысказанных извинениях
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="chapter-title">Точка отдаления</h1>
+            <div class="book-title">Глава 5</div>
+        </header>
+
+        <main>
+            <!-- Украшение главы -->
+            <div class="chapter-decoration" id="decoration">
+                <div class="sunset-window">
+                    <div class="window-content">
+                        <div class="soda-bottle left"></div>
+                        <div class="soda-bottle right"></div>
+                    </div>
+                </div>
+                <div class="decoration-text">Неделя тишины • Бутылка газировки • Невысказанные слова</div>
+            </div>
+
+            <!-- Контент главы -->
+            <div class="content" id="content">
+                <p>Прошла неделя.</p>
+                
+                <p>Харука старалась не быть навязчивой. Она не подходила в коридоре. Лишь иногда ловила его взгляд в классе, будто случайно. Харуки делал вид, что не замечает.</p>
+                
+                <p class="inner-monologue">Но он замечал. Он чувствовал её. Как чувствуют воздух перед дождём. Слишком живо, слишком сильно.</p>
+                
+                <p class="inner-monologue">Ему это не нравилось.</p>
+                
+                <p>Вечер. Класс после уроков.</p>
+                
+                <p>Он остался после занятий, чтобы закончить контрольную. Учитель уже ушёл, в классе было почти темно, свет падал только из окна, где солнце клонилось к закату.</p>
+                
+                <p>Он собрал вещи и вышел. В коридоре было пусто.</p>
+                
+                <p>И вдруг знакомый голос.</p>
+                
+                <div class="dialogue distance" data-voice="haruka">
+                    <p><span class="character-name">— Харуки.</span></p>
+                </div>
+                
+                <p>Он обернулся. Харука стояла у окна. В руках держала две бутылки с газировкой.</p>
+                
+                <div class="dialogue distance" data-voice="haruka">
+                    <p><span class="character-name">— Хочешь? Я случайно взяла две.</span></p>
+                </div>
+                
+                <div class="dialogue" data-voice="haruki">
+                    <p><span class="character-name">— Не хочу.</span></p>
+                </div>
+                
+                <div class="dialogue distance" data-voice="haruka">
+                    <p><span class="character-name">— Окей. Я всё равно возьму ответственность за твоё "не хочу".</span></p>
+                    <p><span class="character-name">— Она подошла ближе, протянула бутылку.</span></p>
+                    <p><span class="character-name">— Ты ведь злишься? За тетрадь? За... всё?</span></p>
+                </div>
+                
+                <p>Он взял бутылку, не из желания, а чтобы она перестала стоять так близко. Он чувствовал, что снова происходит что-то, чего он не контролирует.</p>
+                
+                <div class="dialogue" data-voice="haruki">
+                    <p><span class="character-name">— Я не злюсь. Просто... не нужно было.</span> — Он сделал паузу.</p>
+                    <p><span class="character-name">— Мне не нужны зрители.</span></p>
+                </div>
+                
+                <div class="dialogue distance" data-voice="haruka">
+                    <p><span class="character-name">— Я не зритель. Я просто хотела понять тебя.</span></p>
+                    <p><span class="character-name">— Тихо, но без жалости к себе.</span></p>
+                </div>
+                
+                <p>Он отвёл взгляд.</p>
+                
+                <div class="dialogue" data-voice="haruki">
+                    <p><span class="character-name">— Никто не хочет "понять". Все просто берут, что могут. А потом уходят.</span></p>
+                </div>
+                
+                <div class="dialogue distance" data-voice="haruka">
+                    <p><span class="character-name">— Я не...</span></p>
+                </div>
+                
+                <div class="dialogue" data-voice="haruki">
+                    <p><span class="character-name">— Ты тоже.</span></p>
+                </div>
+                
+                <p>В её глазах мелькнуло что-то — обида? Нет, скорее — боль. Он видел, как она сжала пальцы на бутылке. Но не заплакала. Не ушла.</p>
+                
+                <div class="dialogue distance" data-voice="haruka">
+                    <p><span class="character-name">— Хорошо.</span> — она тихо кивнула.</p>
+                    <p><span class="character-name">— Если хочешь думать, что я такая — думай. Ты не обязан мне верить.</span></p>
+                </div>
+                
+                <p>Она развернулась, ушла прочь.</p>
+                
+                <p>Он стоял. И знал, что мог бы остановить её. Сказать что-то. Объяснить. Но язык будто прилип к небу. Грусть внутри не имела слов. Только глухое «не могу».</p>
+            </div>
+
+            <!-- Навигация -->
+            <div class="nav-buttons">
+                <a href="chapter4.html" class="nav-btn" id="prev-btn">
+                    <i class="fas fa-arrow-left"></i> Глава 4: Невовремя открытая тетрадь
+                </a>
+                
+                <div class="chapter-counter" id="chapter-counter">Глава 5</div>
+                
+                <a href="chapter6.html" class="nav-btn" id="next-btn">
+                    Следующая глава <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>© <span id="current-year">2023</span></p>
+    </footer>
+
+    <script>
+        // Устанавливаем текущий год в футере
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Создаем эффект расходящихся линий
+        function createDistanceLines() {
+            const linesContainer = document.getElementById('distance-lines');
+            const lineCount = 12; // Количество линий
+            
+            for (let i = 0; i < lineCount; i++) {
+                const line = document.createElement('div');
+                line.classList.add('distance-line');
+                
+                // Случайная позиция и угол
+                const angle = (i * 30) + Math.random() * 10;
+                const length = 100 + Math.random() * 200;
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                const animationDuration = 6 + Math.random() * 4; // от 6 до 10 секунд
+                const animationDelay = Math.random() * 3; // задержка до 3 секунд
+                
+                line.style.width = `${length}px`;
+                line.style.top = `${top}%`;
+                line.style.left = `${left}%`;
+                line.style.transform = `rotate(${angle}deg)`;
+                line.style.transformOrigin = '0 0';
+                line.style.animationDuration = `${animationDuration}s`;
+                line.style.animationDelay = `${animationDelay}s`;
+                
+                linesContainer.appendChild(line);
+            }
+        }
+
+        // Интерактивная точка отдаления
+        const distancePoint = document.getElementById('distance-point');
+        const thoughtWindow = document.getElementById('thought-window');
+        const overlay = document.getElementById('overlay');
+        const closeThought = document.getElementById('close-thought');
+        
+        distancePoint.addEventListener('click', function() {
+            thoughtWindow.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Анимация точки
+            this.style.transform = 'scale(1.2)';
+        });
+        
+        closeThought.addEventListener('click', closeThoughtWindow);
+        overlay.addEventListener('click', closeThoughtWindow);
+        
+        function closeThoughtWindow() {
+            thoughtWindow.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Возвращаем точку в исходное состояние
+            distancePoint.style.transform = '';
+        }
+                
+                // Создаем эффект пульсации
+                const originalColor = this.style.color;
+                
+                setTimeout(() => {
+                    this.style.transform = 'translateX(5px) scale(1)';
+                }, 150);
+                
+                setTimeout(() => {
+                    this.style.color = '';
+                    this.style.borderLeftColor = '';
+                    this.style.backgroundColor = '';
+                    this.style.transform = '';
+                }, 1000);
+
+        // Диалоги с эффектом отдаления
+        document.querySelectorAll('.dialogue').forEach(dialogue => {
+            dialogue.addEventListener('click', function() {
+                const voice = this.getAttribute('data-voice');
+                const isDistance = this.classList.contains('distance');
+                
+                // Разные цвета для разных типов диалогов
+                if (isDistance) {
+                    this.style.backgroundColor = 'rgba(122, 122, 154, 0.2)';
+                    this.style.borderLeftColor = '#ff9d5c';
+                } else if (voice === 'haruka') {
+                    this.style.backgroundColor = 'rgba(255, 157, 92, 0.15)';
+                    this.style.borderLeftColor = '#ff9d5c';
+                } else if (voice === 'haruki') {
+                    this.style.backgroundColor = 'rgba(109, 61, 195, 0.2)';
+                    this.style.borderLeftColor = '#6d3dc3';
+                }
+                
+                // Анимация
+                this.style.transform = 'translateX(10px)';
+                
+                setTimeout(() => {
+                    this.style.transform = 'translateX(5px)';
+                }, 150);
+                
+                // Эффект удаления (для диалогов отдаления)
+                if (isDistance) {
+                    setTimeout(() => {
+                        this.style.opacity = '0.7';
+                        setTimeout(() => {
+                            this.style.opacity = '';
+                        }, 300);
+                    }, 200);
+                }
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                    this.style.borderLeftColor = '';
+                    this.style.transform = '';
+                }, 800);
+            });
+        });
+
+        // Плавное появление контента
+        document.addEventListener('DOMContentLoaded', function() {
+            createDistanceLines();
+            
+            // Позиционируем эффект заката
+            const sunsetGlow = document.getElementById('sunset-glow');
+            sunsetGlow.style.top = `${10 + Math.random() * 20}%`;
+            sunsetGlow.style.right = `${10 + Math.random() * 20}%`;
+            
+            const content = document.querySelector('.content');
+            const decoration = document.querySelector('.chapter-decoration');
+            
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(20px)';
+            decoration.style.opacity = '0';
+            
+            setTimeout(() => {
+                content.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+                
+                decoration.style.transition = 'opacity 1s ease 0.3s';
+                decoration.style.opacity = '1';
+            }, 300);
+            
+            // Появление интерактивной точки с задержкой
+            setTimeout(() => {
+                distancePoint.style.opacity = '0';
+                distancePoint.style.transform = 'translateY(20px)';
+                distancePoint.style.display = 'flex';
+                
+                setTimeout(() => {
+                    distancePoint.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    distancePoint.style.opacity = '1';
+                    distancePoint.style.transform = 'translateY(0)';
+                }, 500);
+            }, 1500);
+            
+            // Последовательное появление диалогов и монологов
+            const textElements = document.querySelectorAll('.dialogue, .inner-monologue');
+            textElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(-15px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateX(0)';
+                }, 500 + (index * 120));
+            });
+            
+            // Анимация бутылок
+            const bottles = document.querySelectorAll('.soda-bottle');
+            bottles.forEach((bottle, index) => {
+                bottle.style.opacity = '0';
+                bottle.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    bottle.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    bottle.style.opacity = '1';
+                    bottle.style.transform = 'translateY(0)';
+                }, 800 + (index * 300));
+            });
+        });
+
+        // Интерактивность для декорации
+        const sunsetWindow = document.querySelector('.sunset-window');
+        sunsetWindow.addEventListener('click', function() {
+            const bottles = this.querySelectorAll('.soda-bottle');
+            
+            // Анимация бутылок
+            bottles.forEach(bottle => {
+                bottle.style.transform = 'translateY(-20px)';
+                setTimeout(() => {
+                    bottle.style.transform = 'translateY(0)';
+                }, 300);
+            });
+            
+            // Меняем цвет окна
+            this.style.borderColor = '#ff9d5c';
+            setTimeout(() => {
+                this.style.borderColor = '';
+            }, 1000);
+            
+            // Показываем подсказку
+            const hint = document.createElement('div');
+            hint.textContent = '...';
+            hint.style.position = 'absolute';
+            hint.style.top = '50%';
+            hint.style.left = '50%';
+            hint.style.transform = 'translate(-50%, -50%)';
+            hint.style.color = '#ff9d5c';
+            hint.style.fontSize = '1.5rem';
+            hint.style.opacity = '0';
+            
+            this.appendChild(hint);
+            
+            setTimeout(() => {
+                hint.style.transition = 'opacity 0.5s ease';
+                hint.style.opacity = '1';
+            }, 100);
+            
+            setTimeout(() => {
+                hint.style.opacity = '0';
+                setTimeout(() => {
+                    hint.remove();
+                }, 500);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

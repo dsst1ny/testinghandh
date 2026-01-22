@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Недосказанные слова | Глава 10</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Segoe UI', serif;
+        }
+
+        :root {
+            --deep-purple: #1a102b;
+            --medium-purple: #2d1b4e;
+            --accent-purple: #6d3dc3;
+            --light-purple: #9d7bd1;
+            --text-color: #f0e6ff;
+            --tension-orange: #ff9d5c;
+            --unspoken-blue: #6ba3ff;
+            --barrier-gray: #8a8aa3;
+            --whisper-pink: #ff85a2;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            background-color: var(--deep-purple);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(45, 27, 78, 0.7) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(138, 138, 163, 0.2) 0%, transparent 30%);
+            line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Эффект невидимой преграды */
+        .barrier-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.05;
+            overflow: hidden;
+        }
+
+        .barrier-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--barrier-gray), transparent);
+            opacity: 0;
+            animation: barrierAppear 10s infinite ease-in-out;
+        }
+
+        @keyframes barrierAppear {
+            0%, 100% { opacity: 0; transform: scaleX(0); }
+            50% { opacity: 0.3; transform: scaleX(1); }
+        }
+
+        /* Эффект невысказанных слов */
+        .unspoken-word {
+            position: absolute;
+            color: var(--unspoken-blue);
+            font-size: 0.8rem;
+            opacity: 0;
+            animation: floatWord 8s infinite ease-in-out;
+            pointer-events: none;
+            filter: blur(0.5px);
+        }
+
+        @keyframes floatWord {
+            0%, 100% { opacity: 0; transform: translateY(0) rotate(0deg); }
+            10%, 90% { opacity: 0.4; }
+            50% { opacity: 0.7; transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Эффект напряжения */
+        .tension-pulse {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--tension-orange), transparent 70%);
+            opacity: 0;
+            animation: tensionPulse 4s infinite ease-in-out;
+        }
+
+        @keyframes tensionPulse {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 0.1; transform: scale(1); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(157, 123, 209, 0.2);
+            position: relative;
+        }
+
+        .chapter-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-purple);
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+
+        .chapter-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--barrier-gray), transparent);
+        }
+
+        .book-title {
+            font-size: 1rem;
+            color: var(--accent-purple);
+            opacity: 0.8;
+            font-weight: 400;
+            margin-top: 1rem;
+        }
+
+        .content {
+            background-color: rgba(45, 27, 78, 0.75);
+            padding: 2.8rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(157, 123, 209, 0.15);
+            min-height: 60vh;
+            font-size: 1.15rem;
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        .content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--tension-orange), var(--barrier-gray), transparent);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .content p {
+            margin-bottom: 1.8rem;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .unspoken-thought {
+            font-style: italic;
+            color: var(--unspoken-blue);
+            margin-left: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--unspoken-blue);
+            opacity: 0.9;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .unspoken-thought:hover {
+            color: var(--whisper-pink);
+            border-left-color: var(--whisper-pink);
+            transform: translateX(5px);
+            background-color: rgba(107, 163, 255, 0.05);
+        }
+
+        .tension-moment {
+            background-color: rgba(255, 157, 92, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--tension-orange);
+            font-style: italic;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tension-moment:hover {
+            background-color: rgba(255, 157, 92, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 157, 92, 0.2);
+        }
+
+        .dialogue {
+            margin: 1.8rem 0 1.8rem 2rem;
+            padding: 1.2rem;
+            background-color: rgba(109, 61, 195, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-purple);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dialogue:hover {
+            background-color: rgba(109, 61, 195, 0.15);
+            transform: translateX(5px);
+        }
+
+        .dialogue.unspoken {
+            border-left-color: var(--unspoken-blue);
+            background-color: rgba(107, 163, 255, 0.1);
+        }
+
+        .dialogue.unspoken:hover {
+            background-color: rgba(107, 163, 255, 0.15);
+        }
+
+        .dialogue.tension {
+            border-left-color: var(--tension-orange);
+            background-color: rgba(255, 157, 92, 0.1);
+        }
+
+        .dialogue.tension:hover {
+            background-color: rgba(255, 157, 92, 0.15);
+        }
+
+        .dialogue.revelation {
+            border-left-color: var(--whisper-pink);
+            background-color: rgba(255, 133, 162, 0.1);
+        }
+
+        .dialogue.revelation:hover {
+            background-color: rgba(255, 133, 162, 0.15);
+        }
+
+        .character-name {
+            color: var(--accent-purple);
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        /* Интерактивная преграда */
+        .barrier-interactive {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 80px;
+            height: 40px;
+            background: linear-gradient(90deg, transparent, rgba(138, 138, 163, 0.3), transparent);
+            border: 1px solid var(--barrier-gray);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0.6;
+        }
+
+        .barrier-interactive:hover {
+            transform: scale(1.1);
+            opacity: 0.9;
+            background: linear-gradient(90deg, transparent, rgba(138, 138, 163, 0.5), transparent);
+            box-shadow: 0 0 15px rgba(138, 138, 163, 0.3);
+        }
+
+        .barrier-crack {
+            width: 30px;
+            height: 2px;
+            background-color: var(--whisper-pink);
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .barrier-interactive:hover .barrier-crack {
+            opacity: 0.8;
+        }
+
+        /* Интерактивные невысказанные слова */
+        .words-interactive {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background-color: rgba(107, 163, 255, 0.2);
+            border: 2px solid var(--unspoken-blue);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(107, 163, 255, 0.3);
+        }
+
+        .words-interactive:hover {
+            transform: scale(1.2);
+            background-color: rgba(107, 163, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(107, 163, 255, 0.4);
+        }
+
+        .words-icon {
+            color: var(--unspoken-blue);
+            font-size: 1.8rem;
+        }
+
+        /* Окно с невысказанными словами */
+        .unspoken-window {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            max-width: 90%;
+            background-color: rgba(26, 16, 43, 0.97);
+            color: var(--text-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            z-index: 101;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--unspoken-blue);
+            backdrop-filter: blur(10px);
+            line-height: 1.8;
+        }
+
+        .unspoken-window.active {
+            display: block;
+            animation: revealUnspoken 0.6s ease;
+        }
+
+        @keyframes revealUnspoken {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .words-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .word-card {
+            padding: 1.2rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(107, 163, 255, 0.3);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-style: italic;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .word-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(107, 163, 255, 0.1);
+            border-color: var(--whisper-pink);
+        }
+
+        .word-card::after {
+            content: '...';
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            color: var(--unspoken-blue);
+            opacity: 0.5;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .close-unspoken {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--unspoken-blue);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .close-unspoken:hover {
+            color: var(--text-color);
+            background-color: rgba(107, 163, 255, 0.2);
+        }
+
+        /* Область для декоративного элемента главы */
+        .chapter-decoration {
+            text-align: center;
+            margin: 2.5rem 0;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .classroom-detail {
+            position: relative;
+            width: 300px;
+            height: 100px;
+        }
+
+        .book-page {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 70px;
+            background-color: #f5e9d8;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .page-lines {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            right: 20px;
+            bottom: 10px;
+        }
+
+        .page-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: rgba(44, 24, 16, 0.2);
+        }
+
+        .hand-figure {
+            position: absolute;
+            bottom: 40px;
+            width: 15px;
+            height: 25px;
+            background-color: var(--light-purple);
+            border-radius: 10px 10px 5px 5px;
+            opacity: 0.7;
+        }
+
+        .hand-figure.left {
+            left: 90px;
+            transform: rotate(-20deg);
+        }
+
+        .hand-figure.right {
+            right: 90px;
+            transform: rotate(20deg);
+        }
+
+        .tension-field {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 157, 92, 0.3);
+            opacity: 0;
+            animation: fieldPulse 4s infinite ease-in-out;
+        }
+
+        @keyframes fieldPulse {
+            0%, 100% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 0.3; transform: scale(1); }
+        }
+
+        .decoration-text {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--unspoken-blue);
+            opacity: 0.8;
+            font-style: italic;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        /* Интерактивная книга */
+        .book-interactive {
+            position: fixed;
+            top: 100px;
+            right: 50px;
+            width: 60px;
+            height: 80px;
+            background-color: #8b4513;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 99;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transform: rotate(5deg);
+        }
+
+        .book-interactive:hover {
+            transform: rotate(0deg) scale(1.1);
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.4);
+        }
+
+        .book-spine {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 10px;
+            height: 100%;
+            background-color: #5d2906;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .book-interactive::after {
+            content: 'А';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #f5e9d8;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(157, 123, 209, 0.2);
+        }
+
+        .nav-btn {
+            background-color: var(--medium-purple);
+            color: var(--text-color);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(109, 61, 195, 0.3);
+            border-color: var(--light-purple);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .chapter-counter {
+            color: var(--light-purple);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--light-purple);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Анимация появления контента */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content, .chapter-decoration {
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .content {
+                padding: 1.8rem;
+            }
+            
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+            
+            .dialogue {
+                margin-left: 0.5rem;
+                padding: 1rem;
+            }
+            
+            .barrier-interactive, .words-interactive {
+                bottom: 20px;
+                width: 60px;
+                height: 60px;
+            }
+            
+            .barrier-interactive {
+                left: 20px;
+                width: 70px;
+                height: 35px;
+            }
+            
+            .words-interactive {
+                right: 20px;
+            }
+            
+            .book-interactive {
+                top: 80px;
+                right: 20px;
+                width: 50px;
+                height: 70px;
+            }
+            
+            .unspoken-window {
+                width: 90%;
+                padding: 1.8rem;
+            }
+            
+            .words-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .classroom-detail {
+                width: 250px;
+                height: 90px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .chapter-counter {
+                order: -1;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффект невидимой преграды и невысказанных слов -->
+    <div class="barrier-effect" id="barrier-effect"></div>
+
+    <!-- Интерактивная преграда -->
+    <div class="barrier-interactive" id="barrier-interactive">
+        <div class="barrier-crack"></div>
+    </div>
+
+    <!-- Интерактивные невысказанные слова -->
+    <div class="words-interactive" id="words-interactive">
+        <i class="fas fa-comment-dots words-icon"></i>
+    </div>
+
+    <!-- Интерактивная книга -->
+    <div class="book-interactive" id="book-interactive">
+        <div class="book-spine"></div>
+    </div>
+
+    <!-- Окно с невысказанными словами -->
+    <div class="overlay" id="overlay"></div>
+    <div class="unspoken-window" id="unspoken-window">
+        <button class="close-unspoken" id="close-unspoken">×</button>
+        <h3 style="color: var(--unspoken-blue); margin-bottom: 1.5rem; text-align: center;">Невысказанные слова</h3>
+        
+        <div style="margin-bottom: 1.5rem; padding: 1.5rem; background-color: rgba(107, 163, 255, 0.1); border-radius: 8px; border-left: 3px solid var(--unspoken-blue);">
+            <p style="font-style: italic; color: var(--light-purple);">
+                "Между ними висит то, что никогда не было произнесено вслух. 
+                Каждое молчание, каждый недоговоренный конец фразы — 
+                это отдельная история, которая ждёт своего часа."
+            </p>
+        </div>
+        
+        <div class="words-grid">
+            <div class="word-card" data-word="страх">
+                "Я боюсь, что ты увидишь меня настоящего"
+            </div>
+            
+            <div class="word-card" data-word="понимание">
+                "Ты понимаешь больше, чем показываешь"
+            </div>
+            
+            <div class="word-card" data-word="близость">
+                "Мы так близко, но между нами целая вселенная"
+            </div>
+            
+            <div class="word-card" data-word="признание">
+                "Я хочу сказать, но слова застревают в горле"
+            </div>
+        </div>
+        
+        <div style="margin-top: 1.5rem; padding: 1.5rem; background-color: rgba(255, 157, 92, 0.1); border-radius: 8px; border-left: 3px solid var(--tension-orange);">
+            <h4 style="color: var(--tension-orange); margin-bottom: 0.5rem;">Что происходит между ними:</h4>
+            <p style="font-size: 0.95rem;">
+                Харуки чувствует напряжение, которое мешает ему говорить открыто. 
+                Харука замечает это напряжение, но тоже не решается пробить барьер. 
+                Они оба понимают, что находятся на грани откровения, но страх 
+                разрушить хрупкое равновесие удерживает их на месте.
+            </p>
+        </div>
+        
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--barrier-gray);">
+            <p style="font-size: 0.9rem; color: var(--barrier-gray); text-align: center; font-style: italic;">
+                Иногда самое важное остаётся несказанным,<br>
+                потому что слова слишком малы для таких больших чувств.
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="chapter-title">Недосказанные слова</h1>
+            <div class="book-title">Глава 10</div>
+        </header>
+
+        <main>
+            <!-- Украшение главы -->
+            <div class="chapter-decoration" id="decoration">
+                <div class="classroom-detail">
+                    <div class="tension-field"></div>
+                    <div class="book-page">
+                        <div class="page-lines">
+                            <div class="page-line" style="top: 10px;"></div>
+                            <div class="page-line" style="top: 20px;"></div>
+                            <div class="page-line" style="top: 30px;"></div>
+                            <div class="page-line" style="top: 40px;"></div>
+                            <div class="page-line" style="top: 50px;"></div>
+                        </div>
+                    </div>
+                    <div class="hand-figure left"></div>
+                    <div class="hand-figure right"></div>
+                </div>
+                <div class="decoration-text">Урок литературы • Напряжённые пальцы • Слова, которые так и не были сказаны</div>
+            </div>
+
+            <!-- Контент главы -->
+            <div class="content" id="content">
+                <p>На следующее утро они снова встретились в школе, но теперь что-то было иначе. Всё оставалось таким же — уроки, перемены, одноклассники, но между ними стояла невидимая преграда, как будто даже воздух вокруг них был тяжёлым. Харуки ощущал это всё сильнее, как будто всё вокруг обострилось, и каждое слово, каждый взгляд, даже молчание становились важными.</p>
+                
+                <p>Урок литературы.</p>
+                
+                <p>Она сидела рядом, как всегда, и не говорила ничего лишнего. Снова та же привычная поза, чуть наклонённая вперёд, как будто глубоко погружённая в чтение. Но её пальцы, которые сжали край страницы, выдали её — она нервничала. Он это видел, хотя и не мог понять, что именно беспокоило её.</p>
+                
+                <p class="unspoken-thought">Урок продолжался, но Харуки не мог сосредоточиться. Всё его внимание было на ней, на её руке, на её дыхании, на её глазах, которые изредка мелькали в его сторону. Он знал, что она что-то чувствует, но что именно — он не мог понять. Да и он сам не знал, как объяснить, что творилось в его голове.</p>
+                
+                <p>Когда учитель задал вопрос о произведении, Харука мгновенно подняла руку. Это было привычно, её всегда отличала активность и внимание. Но в этот раз, когда она начала отвечать, её голос немного дрогнул.</p>
+                
+                <div class="dialogue tension" data-voice="haruka">
+                    <p><span class="character-name">— Автор рассказывает о внутреннем конфликте героя, который стремится быть сильным, но не может победить собственную слабость...</span> — её голос немного ослабел. Она заметила это и быстро добавила:</p>
+                    <p><span class="character-name">— Он должен научиться доверять себе и окружающим.</span></p>
+                </div>
+                
+                <p class="unspoken-thought">Харуки посмотрел на неё. Казалось, что её слова были не просто ответом на вопрос учителя, а скорее… как бы намёком. На что-то большее, что оставалось за пределами обычного разговора.</p>
+                
+                <p>Но она сразу отвернулась. Она знала, что он смотрит.</p>
+                
+                <p>После урока. В коридоре.</p>
+                
+                <p>После урока, когда все расходились по своим делам, Харуки в какой-то момент оказался рядом с ней в коридоре. Он не собирался говорить что-то важное, но что-то заставило его остановиться.</p>
+                
+                <div class="dialogue unspoken" data-voice="haruki">
+                    <p><span class="character-name">— Ты часто думаешь о людях, которых не знаешь, да?</span> — его вопрос был неожиданным, почти бессознательным. Вроде бы, не имел смысла, но он как-то вырвался сам по себе.</p>
+                </div>
+                
+                <p>Она остановилась, развернувшись к нему. На её лице была лёгкая улыбка, но в её глазах скользнула тень, которую Харуки заметил сразу.</p>
+                
+                <div class="dialogue unspoken" data-voice="haruka">
+                    <p><span class="character-name">— О людях, которых не знаю? Ну… да. Иногда. А ты?</span></p>
+                </div>
+                
+                <p>Её взгляд был твёрдым, но в нём была скрытая нерешительность. Он почувствовал, что она не просто так спросила, и ответить ей было тяжело. Он не знал, почему его так тянет говорить именно с ней.</p>
+                
+                <div class="dialogue tension" data-voice="haruki">
+                    <p><span class="character-name">— Я вообще не люблю думать о чужих людях. Они меня пугают.</span> — признался он, не замечая, как эти слова вдруг становятся важными.</p>
+                </div>
+                
+                <p>Она внимательно его слушала, и её глаза стали чуть мягче.</p>
+                
+                <div class="dialogue unspoken" data-voice="haruka">
+                    <p><span class="character-name">— Ты всегда такой закрытый?</span></p>
+                </div>
+                
+                <p>Он молча пожал плечами.</p>
+                
+                <div class="dialogue tension" data-voice="haruki">
+                    <p><span class="character-name">— Не всегда. Просто…</span> — он остановился, но продолжить не мог. Что-то мешало. Он не знал, как ей это объяснить.</p>
+                </div>
+                
+                <p class="tension-moment">Она смотрела на него долго, как будто пытаясь найти скрытый смысл в его словах. Потом сделала шаг к нему, почти не касаясь его, но он почувствовал это приближение.</p>
+                
+                <div class="dialogue revelation" data-voice="haruka">
+                    <p><span class="character-name">— Ты боишься людей, но не боишься их понимать, да? Ты хочешь быть с ними, но остаёшься в стороне.</span> — её слова пронзили его. Она точно знала, что он чувствует.</p>
+                </div>
+                
+                <p>Он не ответил сразу. Слишком много смысла в её словах, слишком много правильных, почти болезненных наблюдений. В ответ она просто слегка улыбнулась, но её взгляд был не таким, как обычно. Он был немного грустным, и от этого Харуки почувствовал, что она тоже что-то скрывает. И тогда его нерешительность наконец-то уступила.</p>
+                
+                <div class="dialogue revelation" data-voice="haruki">
+                    <p><span class="character-name">— Ты правду сказала, но я… я не знаю, что делать с этим.</span> — признался он, и это было более откровенно, чем он ожидал.</p>
+                </div>
+                
+                <p>Её лицо изменилось, как будто она тоже почувствовала, что этот разговор — важный. Она сделала шаг назад, но не отступила, а в её глазах появился новый свет.</p>
+                
+                <div class="dialogue revelation" data-voice="haruka">
+                    <p><span class="character-name">— Ничего делать не нужно. Просто будь настоящим. И не пытайся скрывать себя.</span> — её слова были тихими, но от этого более сильными.</p>
+                </div>
+                
+                <p class="unspoken-thought">Он посмотрел на неё, и вдруг понял, что она понимала больше, чем казалось на первый взгляд. Это был тот момент, когда они стояли рядом, но каждый из них чувствовал, что между ними есть что-то большее, чем просто молчание.</p>
+                
+                <p class="tension-moment">Но ни один из них не мог признаться в этом вслух.</p>
+            </div>
+
+            <!-- Навигация -->
+            <div class="nav-buttons">
+                <a href="chapter9.html" class="nav-btn" id="prev-btn">
+                    <i class="fas fa-arrow-left"></i> Глава 9: Чувства?
+                </a>
+                
+                <div class="chapter-counter" id="chapter-counter">Глава 10</div>
+                
+                <a href="chapter11.html" class="nav-btn" id="next-btn">
+                    Следующая глава <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>© <span id="current-year">2023</span></p>
+    </footer>
+
+    <script>
+        // Устанавливаем текущий год в футере
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Создаем эффект невидимой преграды
+        function createBarrierEffect() {
+            const barrierContainer = document.getElementById('barrier-effect');
+            const lineCount = 8; // Количество линий преграды
+            
+            for (let i = 0; i < lineCount; i++) {
+                const line = document.createElement('div');
+                line.classList.add('barrier-line');
+                
+                // Случайные параметры
+                const left = Math.random() * 100;
+                const top = 20 + Math.random() * 60;
+                const animationDuration = 8 + Math.random() * 4; // от 8 до 12 секунд
+                const animationDelay = Math.random() * 6; // задержка до 6 секунд
+                const length = 200 + Math.random() * 200; // от 200 до 400px
+                
+                line.style.left = `${left}%`;
+                line.style.top = `${top}%`;
+                line.style.animationDuration = `${animationDuration}s`;
+                line.style.animationDelay = `${animationDelay}s`;
+                line.style.width = `${length}px`;
+                
+                barrierContainer.appendChild(line);
+            }
+            
+            // Создаем невысказанные слова
+            createUnspokenWords();
+            
+            // Создаем эффект напряжения
+            createTensionPulses();
+        }
+
+        // Создаем невысказанные слова
+        function createUnspokenWords() {
+            const barrierContainer = document.getElementById('barrier-effect');
+            const words = [
+                "страх", "доверие", "близость", "одиночество",
+                "понимание", "молчание", "признание", "дистанция",
+                "откровение", "защита", "искренность", "уязвимость"
+            ];
+            
+            for (let i = 0; i < words.length; i++) {
+                const word = document.createElement('div');
+                word.classList.add('unspoken-word');
+                word.textContent = words[i];
+                
+                // Случайные параметры
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const animationDuration = 6 + Math.random() * 4; // от 6 до 10 секунд
+                const animationDelay = Math.random() * 8; // задержка до 8 секунд
+                const fontSize = 0.7 + Math.random() * 0.5; // от 0.7 до 1.2rem
+                
+                word.style.left = `${left}%`;
+                word.style.top = `${top}%`;
+                word.style.animationDuration = `${animationDuration}s`;
+                word.style.animationDelay = `${animationDelay}s`;
+                word.style.fontSize = `${fontSize}rem`;
+                
+                barrierContainer.appendChild(word);
+            }
+        }
+
+        // Создаем эффект напряжения
+        function createTensionPulses() {
+            const barrierContainer = document.getElementById('barrier-effect');
+            const pulseCount = 5; // Количество пульсаций
+            
+            for (let i = 0; i < pulseCount; i++) {
+                const pulse = document.createElement('div');
+                pulse.classList.add('tension-pulse');
+                
+                // Случайные параметры
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const animationDuration = 3 + Math.random() * 3; // от 3 до 6 секунд
+                const animationDelay = Math.random() * 5; // задержка до 5 секунд
+                const size = 80 + Math.random() * 120; // от 80 до 200px
+                
+                pulse.style.left = `${left}%`;
+                pulse.style.top = `${top}%`;
+                pulse.style.animationDuration = `${animationDuration}s`;
+                pulse.style.animationDelay = `${animationDelay}s`;
+                pulse.style.width = `${size}px`;
+                pulse.style.height = `${size}px`;
+                
+                barrierContainer.appendChild(pulse);
+            }
+        }
+
+        // Интерактивная преграда
+        const barrierInteractive = document.getElementById('barrier-interactive');
+        const wordsInteractive = document.getElementById('words-interactive');
+        const bookInteractive = document.getElementById('book-interactive');
+        const unspokenWindow = document.getElementById('unspoken-window');
+        const overlay = document.getElementById('overlay');
+        const closeUnspoken = document.getElementById('close-unspoken');
+        
+        barrierInteractive.addEventListener('click', openUnspokenWindow);
+        wordsInteractive.addEventListener('click', openUnspokenWindow);
+        bookInteractive.addEventListener('click', openUnspokenWindow);
+        
+        function openUnspokenWindow() {
+            unspokenWindow.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Усиливаем эффекты
+            barrierInteractive.querySelector('.barrier-crack').style.opacity = '1';
+            wordsInteractive.style.transform = 'scale(1.3)';
+            bookInteractive.style.transform = 'rotate(0deg) scale(1.2)';
+            
+            // Создаем дополнительные невысказанные слова
+            const barrierContainer = document.getElementById('barrier-effect');
+            for (let i = 0; i < 5; i++) {
+                const word = document.createElement('div');
+                word.classList.add('unspoken-word');
+                word.textContent = '...';
+                word.style.color = '#ff85a2';
+                
+                word.style.left = `${Math.random() * 100}%`;
+                word.style.top = `${Math.random() * 100}%`;
+                word.style.animationDuration = '3s';
+                word.style.fontSize = '1rem';
+                word.style.opacity = '0.6';
+                
+                barrierContainer.appendChild(word);
+                
+                setTimeout(() => {
+                    word.remove();
+                }, 3000);
+            }
+        }
+        
+        closeUnspoken.addEventListener('click', closeUnspokenWindow);
+        overlay.addEventListener('click', closeUnspokenWindow);
+        
+        function closeUnspokenWindow() {
+            unspokenWindow.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Возвращаем элементы в исходное состояние
+            barrierInteractive.querySelector('.barrier-crack').style.opacity = '0';
+            wordsInteractive.style.transform = '';
+            bookInteractive.style.transform = 'rotate(5deg) scale(1)';
+        }
+
+        // Карточки невысказанных слов
+        document.querySelectorAll('.word-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const word = this.getAttribute('data-word');
+                
+                // Анимация карточки
+                this.style.transform = 'translateY(-8px) scale(1.05)';
+                this.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.3)';
+                this.style.backgroundColor = 'rgba(255, 133, 162, 0.2)';
+                this.style.borderColor = '#ff85a2';
+                
+                // Создаем соответствующий эффект на странице
+                switch(word) {
+                    case 'страх':
+                        // Эффект страха (сжатие, затемнение)
+                        document.body.style.filter = 'brightness(0.85)';
+                        const fearElements = document.querySelectorAll('.dialogue.tension, .tension-moment');
+                        fearElements.forEach(el => {
+                            el.style.transform = 'scale(0.98)';
+                            el.style.opacity = '0.8';
+                        });
+                        setTimeout(() => {
+                            document.body.style.filter = '';
+                            fearElements.forEach(el => {
+                                el.style.transform = '';
+                                el.style.opacity = '';
+                            });
+                        }, 1500);
+                        break;
+                    case 'понимание':
+                        // Эффект понимания (освещение, ясность)
+                        const content = document.querySelector('.content');
+                        content.style.boxShadow = '0 0 30px rgba(107, 163, 255, 0.3)';
+                        content.style.filter = 'brightness(1.05)';
+                        
+                        // Создаем луч понимания
+                        const beam = document.createElement('div');
+                        beam.style.position = 'fixed';
+                        beam.style.top = '0';
+                        beam.style.left = '50%';
+                        beam.style.transform = 'translateX(-50%)';
+                        beam.style.width = '300px';
+                        beam.style.height = '2px';
+                        beam.style.background = 'linear-gradient(to bottom, transparent, var(--unspoken-blue), transparent)';
+                        beam.style.zIndex = '99';
+                        beam.style.animation = 'beamShine 2s ease';
+                        
+                        document.body.appendChild(beam);
+                        
+                        setTimeout(() => {
+                            content.style.boxShadow = '';
+                            content.style.filter = '';
+                            beam.remove();
+                        }, 2000);
+                        break;
+                    case 'близость':
+                        // Эффект близости (сближение элементов)
+                        const handFigures = document.querySelectorAll('.hand-figure');
+                        handFigures.forEach(fig => {
+                            if (fig.classList.contains('left')) {
+                                fig.style.transform = 'rotate(-20deg) translateX(10px)';
+                            } else {
+                                fig.style.transform = 'rotate(20deg) translateX(-10px)';
+                            }
+                            fig.style.opacity = '0.9';
+                        });
+                        
+                        // Усиливаем поле напряжения
+                        const tensionField = document.querySelector('.tension-field');
+                        if (tensionField) {
+                            tensionField.style.opacity = '0.5';
+                            tensionField.style.borderColor = '#ff85a2';
+                        }
+                        
+                        setTimeout(() => {
+                            handFigures.forEach(fig => {
+                                fig.style.transform = '';
+                                fig.style.opacity = '0.7';
+                            });
+                            if (tensionField) {
+                                tensionField.style.opacity = '';
+                                tensionField.style.borderColor = '';
+                            }
+                        }, 1500);
+                        break;
+                    case 'признание':
+                        // Эффект признания (вспышка, откровение)
+                        const flash = document.createElement('div');
+                        flash.style.position = 'fixed';
+                        flash.style.top = '50%';
+                        flash.style.left = '50%';
+                        flash.style.transform = 'translate(-50%, -50%)';
+                        flash.style.width = '400px';
+                        flash.style.height = '400px';
+                        flash.style.borderRadius = '50%';
+                        flash.style.background = 'radial-gradient(circle, rgba(255, 133, 162, 0.3), transparent 70%)';
+                        flash.style.zIndex = '98';
+                        flash.style.opacity = '0';
+                        flash.style.animation = 'heartbeat 1s ease';
+                        
+                        document.body.appendChild(flash);
+                        
+                        // Подсвечиваем диалоги откровения
+                        const revelationElements = document.querySelectorAll('.dialogue.revelation');
+                        revelationElements.forEach(el => {
+                            el.style.boxShadow = '0 0 20px rgba(255, 133, 162, 0.4)';
+                        });
+                        
+                        setTimeout(() => {
+                            flash.remove();
+                            revelationElements.forEach(el => {
+                                el.style.boxShadow = '';
+                            });
+                        }, 1000);
+                        break;
+                }
+                
+                setTimeout(() => {
+                    this.style.transform = '';
+                    this.style.boxShadow = '';
+                    this.style.backgroundColor = '';
+                    this.style.borderColor = '';
+                }, 800);
+            });
+        });
+
+        // Невысказанные мысли
+        document.querySelectorAll('.unspoken-thought').forEach(thought => {
+            thought.addEventListener('click', function() {
+                this.style.backgroundColor = 'rgba(107, 163, 255, 0.15)';
+                this.style.borderLeftColor = '#6ba3ff';
+                this.style.transform = 'translateX(10px) scale(1.02)';
+                
+                // Создаем эффект мерцания
+                const originalColor = this.style.color;
+                
+                setTimeout(() => {
+                    this.style.transform = 'translateX(5px) scale(1)';
+                }, 150);
+                
+                // Создаем невысказанное слово рядом
+                const word = document.createElement('div');
+                word.classList.add('unspoken-word');
+                word.textContent = '...';
+                word.style.position = 'absolute';
+                word.style.top = '-20px';
+                word.style.right = '10px';
+                word.style.animationDuration = '2s';
+                word.style.fontSize = '1rem';
+                word.style.color = '#ff85a2';
+                word.style.opacity = '0';
+                word.style.zIndex = '10';
+                
+                this.appendChild(word);
+                
+                setTimeout(() => {
+                    word.style.opacity = '0.8';
+                    word.style.transform = 'translateY(-10px)';
+                }, 100);
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                    this.style.borderLeftColor = '';
+                    this.style.transform = '';
+                    word.style.opacity = '0';
+                    word.style.transform = 'translateY(0)';
+                    setTimeout(() => {
+                        word.remove();
+                    }, 300);
+                }, 1000);
+                
+                // Показываем подсказку о словах
+                if (!unspokenWindow.classList.contains('active')) {
+                    wordsInteractive.style.boxShadow = '0 0 25px rgba(107, 163, 255, 0.5)';
+                    setTimeout(() => {
+                        wordsInteractive.style.boxShadow = '';
+                    }, 1000);
+                }
+            });
+        });
+
+        // Моменты напряжения
+        document.querySelectorAll('.tension-moment').forEach(moment => {
+            moment.addEventListener('click', function() {
+                this.style.backgroundColor = 'rgba(255, 157, 92, 0.2)';
+                this.style.borderLeftColor = '#ff9d5c';
+                this.style.transform = 'translateY(-8px) scale(1.05)';
+                
+                // Эффект напряжения
+                const originalTransform = this.style.transform;
+                
+                // Создаем пульсацию напряжения
+                const rect = this.getBoundingClientRect();
+                const pulse = document.createElement('div');
+                pulse.classList.add('tension-pulse');
+                
+                pulse.style.position = 'fixed';
+                pulse.style.left = `${rect.left + rect.width/2}px`;
+                pulse.style.top = `${rect.top + rect.height/2}px`;
+                pulse.style.animationDuration = '1.5s';
+                pulse.style.width = '100px';
+                pulse.style.height = '100px';
+                pulse.style.opacity = '0.2';
+                pulse.style.zIndex = '99';
+                
+                document.body.appendChild(pulse);
+                
+                setTimeout(() => {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                }, 150);
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                    this.style.borderLeftColor = '';
+                    this.style.transform = '';
+                    pulse.remove();
+                }, 1000);
+                
+                // Усиливаем преграду
+                barrierInteractive.style.boxShadow = '0 0 20px rgba(255, 157, 92, 0.4)';
+                setTimeout(() => {
+                    barrierInteractive.style.boxShadow = '';
+                }, 1000);
+            });
+        });
+
+        // Диалоги
+        document.querySelectorAll('.dialogue').forEach(dialogue => {
+            dialogue.addEventListener('click', function() {
+                const voice = this.getAttribute('data-voice');
+                const isUnspoken = this.classList.contains('unspoken');
+                const isTension = this.classList.contains('tension');
+                const isRevelation = this.classList.contains('revelation');
+                
+                // Разные цвета для разных типов диалогов
+                if (isUnspoken) {
+                    this.style.backgroundColor = 'rgba(107, 163, 255, 0.2)';
+                    this.style.borderLeftColor = '#6ba3ff';
+                    this.style.boxShadow = '0 0 15px rgba(107, 163, 255, 0.3)';
+                    
+                    // Эффект невысказанности (мерцание)
+                    const flicker = setInterval(() => {
+                        this.style.opacity = this.style.opacity === '0.9' ? '1' : '0.9';
+                    }, 200);
+                    
+                    setTimeout(() => {
+                        clearInterval(flicker);
+                        this.style.opacity = '';
+                    }, 800);
+                } else if (isTension) {
+                    this.style.backgroundColor = 'rgba(255, 157, 92, 0.2)';
+                    this.style.borderLeftColor = '#ff9d5c';
+                    this.style.boxShadow = '0 0 15px rgba(255, 157, 92, 0.3)';
+                    
+                    // Эффект напряжения (пульсация)
+                    this.style.animation = 'tensionPulse 0.5s ease';
+                } else if (isRevelation) {
+                    this.style.backgroundColor = 'rgba(255, 133, 162, 0.2)';
+                    this.style.borderLeftColor = '#ff85a2';
+                    this.style.boxShadow = '0 0 15px rgba(255, 133, 162, 0.3)';
+                } else if (voice === 'haruka') {
+                    this.style.backgroundColor = 'rgba(255, 157, 92, 0.15)';
+                    this.style.borderLeftColor = '#ff9d5c';
+                } else if (voice === 'haruki') {
+                    this.style.backgroundColor = 'rgba(109, 61, 195, 0.2)';
+                    this.style.borderLeftColor = '#6d3dc3';
+                }
+                
+                // Анимация
+                this.style.transform = 'translateX(10px)';
+                
+                setTimeout(() => {
+                    this.style.transform = 'translateX(5px)';
+                }, 150);
+                
+                // Для диалогов откровения добавляем эффект рассеивания
+                if (isRevelation) {
+                    setTimeout(() => {
+                        // Создаем частицы откровения
+                        for (let i = 0; i < 5; i++) {
+                            const particle = document.createElement('div');
+                            particle.style.position = 'absolute';
+                            particle.style.width = '4px';
+                            particle.style.height = '4px';
+                            particle.style.backgroundColor = '#ff85a2';
+                            particle.style.borderRadius = '50%';
+                            particle.style.top = '50%';
+                            particle.style.left = '50%';
+                            particle.style.opacity = '0';
+                            particle.style.animation = `floatParticle 1s ease ${i * 0.1}s`;
+                            
+                            this.appendChild(particle);
+                            
+                            setTimeout(() => {
+                                particle.remove();
+                            }, 1000);
+                        }
+                    }, 200);
+                }
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                    this.style.borderLeftColor = '';
+                    this.style.boxShadow = '';
+                    this.style.transform = '';
+                    this.style.animation = '';
+                }, 800);
+            });
+        });
+
+        // Плавное появление контента
+        document.addEventListener('DOMContentLoaded', function() {
+            createBarrierEffect();
+            
+            const content = document.querySelector('.content');
+            const decoration = document.querySelector('.chapter-decoration');
+            
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(20px)';
+            decoration.style.opacity = '0';
+            
+            setTimeout(() => {
+                content.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+                
+                decoration.style.transition = 'opacity 1s ease 0.3s';
+                decoration.style.opacity = '1';
+            }, 300);
+            
+            // Появление интерактивных элементов с задержкой
+            setTimeout(() => {
+                // Преграда
+                barrierInteractive.style.opacity = '0';
+                barrierInteractive.style.transform = 'scale(0.8) translateY(20px)';
+                barrierInteractive.style.display = 'flex';
+                
+                // Слова
+                wordsInteractive.style.opacity = '0';
+                wordsInteractive.style.transform = 'scale(0.8) translateY(20px)';
+                wordsInteractive.style.display = 'flex';
+                
+                // Книга
+                bookInteractive.style.opacity = '0';
+                bookInteractive.style.transform = 'rotate(5deg) scale(0.8) translateY(20px)';
+                bookInteractive.style.display = 'block';
+                
+                setTimeout(() => {
+                    barrierInteractive.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    wordsInteractive.style.transition = 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s';
+                    bookInteractive.style.transition = 'opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s';
+                    
+                    barrierInteractive.style.opacity = '0.6';
+                    barrierInteractive.style.transform = 'scale(1) translateY(0)';
+                    
+                    wordsInteractive.style.opacity = '1';
+                    wordsInteractive.style.transform = 'scale(1) translateY(0)';
+                    
+                    bookInteractive.style.opacity = '1';
+                    bookInteractive.style.transform = 'rotate(5deg) scale(1) translateY(0)';
+                }, 500);
+            }, 1500);
+            
+            // Последовательное появление текстовых элементов
+            const textElements = document.querySelectorAll('.dialogue, .unspoken-thought, .tension-moment');
+            textElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(-15px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateX(0)';
+                }, 500 + (index * 60));
+            });
+            
+            // Анимация декорации
+            const handFigures = document.querySelectorAll('.hand-figure');
+            const tensionField = document.querySelector('.tension-field');
+            const pageLines = document.querySelectorAll('.page-line');
+            
+            handFigures.forEach(fig => {
+                fig.style.opacity = '0';
+                fig.style.transform = 'translateY(20px)';
+            });
+            
+            tensionField.style.opacity = '0';
+            tensionField.style.transform = 'scale(0)';
+            
+            pageLines.forEach((line, index) => {
+                line.style.width = '0';
+            });
+            
+            setTimeout(() => {
+                handFigures.forEach((fig, index) => {
+                    fig.style.transition = `opacity 1s ease ${0.5 + index * 0.2}s, transform 1s ease ${0.5 + index * 0.2}s`;
+                    fig.style.opacity = '0.7';
+                    fig.style.transform = '';
+                });
+                
+                tensionField.style.transition = 'opacity 2s ease 0.8s, transform 2s ease 0.8s';
+                tensionField.style.opacity = '';
+                tensionField.style.transform = '';
+                
+                pageLines.forEach((line, index) => {
+                    line.style.transition = `width 0.8s ease ${1 + index * 0.1}s`;
+                    line.style.width = '100%';
+                });
+            }, 800);
+            
+            // Интерактивность для декорации
+            const classroomDetail = document.querySelector('.classroom-detail');
+            classroomDetail.addEventListener('click', function() {
+                const hands = this.querySelectorAll('.hand-figure');
+                const field = this.querySelector('.tension-field');
+                const book = this.querySelector('.book-page');
+                
+                // Анимация рук (сжатие страницы)
+                hands.forEach(hand => {
+                    if (hand.classList.contains('left')) {
+                        hand.style.transform = 'rotate(-20deg) translateX(5px)';
+                    } else {
+                        hand.style.transform = 'rotate(20deg) translateX(-5px)';
+                    }
+                    hand.style.opacity = '0.9';
+                });
+                
+                // Усиление поля напряжения
+                field.style.opacity = '0.5';
+                field.style.borderColor = '#ff85a2';
+                field.style.transform = 'scale(1.2)';
+                
+                // Анимация книги (перелистывание)
+                book.style.transform = 'translateX(-50%) rotateY(10deg)';
+                book.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.5)';
+                
+                // Создаем невысказанные слова
+                for (let i = 0; i < 3; i++) {
+                    const word = document.createElement('div');
+                    word.classList.add('unspoken-word');
+                    word.textContent = '...';
+                    word.style.position = 'absolute';
+                    word.style.left = `${50 + (i - 1) * 20}%`;
+                    word.style.top = '30%';
+                    word.style.animationDuration = '2s';
+                    word.style.fontSize = '0.9rem';
+                    word.style.color = '#ff85a2';
+                    
+                    this.appendChild(word);
+                    
+                    setTimeout(() => {
+                        word.remove();
+                    }, 2000);
+                }
+                
+                setTimeout(() => {
+                    hands.forEach(hand => {
+                        hand.style.transform = '';
+                        hand.style.opacity = '0.7';
+                    });
+                    
+                    field.style.opacity = '';
+                    field.style.borderColor = '';
+                    field.style.transform = '';
+                    
+                    book.style.transform = '';
+                    book.style.boxShadow = '';
+                }, 1000);
+                
+                // Показываем окно с невысказанными словами
+                setTimeout(() => {
+                    if (!unspokenWindow.classList.contains('active')) {
+                        openUnspokenWindow();
+                    }
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

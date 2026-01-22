@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Слова на грани воды | Глава 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Segoe UI', serif;
+        }
+
+        :root {
+            --deep-purple: #1a102b;
+            --medium-purple: #2d1b4e;
+            --accent-purple: #6d3dc3;
+            --light-purple: #9d7bd1;
+            --text-color: #f0e6ff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            background-color: var(--deep-purple);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(45, 27, 78, 0.5) 0%, transparent 25%),
+                radial-gradient(circle at 85% 85%, rgba(109, 61, 195, 0.3) 0%, transparent 25%);
+            line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .water-reflection {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.08;
+            overflow: hidden;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid var(--accent-purple);
+            animation: rippleEffect 6s infinite ease-out;
+        }
+
+        @keyframes rippleEffect {
+            0% {
+                transform: scale(0.1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(157, 123, 209, 0.2);
+            position: relative;
+        }
+
+        .chapter-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-purple);
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+
+        .chapter-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+        }
+
+        .book-title {
+            font-size: 1rem;
+            color: var(--accent-purple);
+            opacity: 0.8;
+            font-weight: 400;
+            margin-top: 1rem;
+        }
+
+        .content {
+            background-color: rgba(45, 27, 78, 0.75);
+            padding: 2.8rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(157, 123, 209, 0.15);
+            min-height: 60vh;
+            font-size: 1.15rem;
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        .content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .content p {
+            margin-bottom: 1.8rem;
+            text-align: justify;
+            position: relative;
+        }
+
+        .inner-thought {
+            font-style: italic;
+            color: var(--light-purple);
+            margin-left: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--accent-purple);
+            opacity: 0.9;
+        }
+
+        .dialogue {
+            margin: 1.8rem 0 1.8rem 2rem;
+            padding: 1.2rem;
+            background-color: rgba(109, 61, 195, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-purple);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .dialogue:hover {
+            background-color: rgba(109, 61, 195, 0.15);
+            transform: translateX(5px);
+        }
+
+        .character-name {
+            color: var(--accent-purple);
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        .chapter-decoration {
+            text-align: center;
+            margin: 2.5rem 0;
+            min-height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .music-note {
+            color: var(--accent-purple);
+            font-size: 2.5rem;
+            margin: 0 10px;
+            animation: floatNote 3s infinite ease-in-out;
+        }
+
+        @keyframes floatNote {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .decoration-text {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--light-purple);
+            opacity: 0.8;
+            font-style: italic;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(157, 123, 209, 0.2);
+        }
+
+        .nav-btn {
+            background-color: var(--medium-purple);
+            color: var(--text-color);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(109, 61, 195, 0.3);
+            border-color: var(--light-purple);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .chapter-counter {
+            color: var(--light-purple);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--light-purple);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content, .chapter-decoration {
+            animation: fadeIn 1s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .content {
+                padding: 1.8rem;
+            }
+            
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+            
+            .dialogue {
+                margin-left: 0.5rem;
+                padding: 1rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .chapter-counter {
+                order: -1;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="water-reflection" id="water-reflection"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="chapter-title">Слова на грани воды</h1>
+            <div class="book-title">Глава 2</div>
+        </header>
+
+        <main>
+            <div class="chapter-decoration" id="decoration">
+                <div class="music-icons">
+                    <i class="fas fa-volume-up music-note" style="animation-delay: 0s;"></i>
+                    <i class="fas fa-headphones music-note" style="animation-delay: 0.5s;"></i>
+                    <i class="fas fa-music music-note" style="animation-delay: 1s;"></i>
+                </div>
+                <div class="decoration-text">"Chase Atlantic - Friends"<br>и разговор у шкафчиков</div>
+            </div>
+
+            <div class="content" id="content">
+                <p>Харуки вернулся домой поздно. Не потому что дел было много, просто не хотелось приходить туда слишком рано. Комната встречала тишиной.</p>
+                
+                <p class="inner-thought">Он раскрыл тетрадь, ручка дрожала в пальцах, пока он думал:</p>
+                
+                <p class="inner-thought">Харука. Она вела себя так, будто знала его. Хотя не знала ничего. Но почему тогда казалось, что она не случайность?</p>
+                
+                <p>Школа. Через два дня.</p>
+                
+                <div class="dialogue">
+                    <p><span class="character-name">— Харуки!</span> — голос показался над ухом.</p>
+                </div>
+                
+                <p>Он вздрогнул, обернулся и, конечно, это была она. Харука. Средние волосы, тёмные от дождя тогда, теперь были сухими, чуть волнистыми, и свободно спадали ей на плечи.</p>
+                
+                <div class="dialogue">
+                    <p><span class="character-name">— Ты что, думаешь, мы только один раз в жизни пересечёмся?</span> — Она усмехнулась и встала рядом у школьных шкафчиков.</p>
+                    <p><span class="character-name">— Я просто решила, что, раз уж имена совпадают, надо бы за этим следить. Иначе будет путаница.</span></p>
+                </div>
+                
+                <div class="dialogue">
+                    <p><span class="character-name">— Мне не кажется, что ты решаешь.</span></p>
+                </div>
+                
+                <div class="dialogue">
+                    <p><span class="character-name">— А кто тогда? Ты?</span></p>
+                </div>
+                
+                <p>Она снова засмеялась. Голос был лёгкий, но не поверхностный. Он удивился тому, что она не раздражала его так сильно, как ожидал.</p>
+                
+                <div class="dialogue">
+                    <p><span class="character-name">— Я видела, ты слушаешь музыку. Что это было?</span></p>
+                </div>
+                
+                <p>Он задумался, стоит ли говорить. Но потом тихо ответил:</p>
+                
+                <div class="dialogue">
+                    <p><span class="character-name">— "Chase Atlantic - Friends".</span></p>
+                </div>
+                
+                <div class="dialogue">
+                    <p><span class="character-name">— Ты слушаешь поп/рок?</span> — её глаза расширились.</p>
+                </div>
+                
+                <div class="dialogue">
+                    <p><span class="character-name">— Тебе не идёт.</span></p>
+                </div>
+                
+                <div class="dialogue">
+                    <p><span class="character-name">— И ты снова здесь, чтобы решать, что кому идёт?</span></p>
+                </div>
+                
+                <div class="dialogue">
+                    <p><span class="character-name">— Нет. Я просто говорю. Я Харука. Мне можно.</span></p>
+                </div>
+                
+                <p>Он не выдержал и усмехнулся краем губ.</p>
+                
+                <div class="dialogue">
+                    <p><span class="character-name">— Ты всё время будешь рядом?</span></p>
+                </div>
+                
+                <p>Она задумалась.</p>
+                
+                <div class="dialogue">
+                    <p><span class="character-name">— Не знаю. А ты хочешь, чтобы нет?</span></p>
+                </div>
+                
+                <p class="inner-thought">Харуки не ответил.</p>
+                <p class="inner-thought">И в этом молчании что-то уже сдвинулось.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="chapter1.html" class="nav-btn" id="prev-btn">
+                    <i class="fas fa-arrow-left"></i> Глава 1: Мелкий дождь
+                </a>
+                
+                <div class="chapter-counter" id="chapter-counter">Глава 2</div>
+                
+                <a href="chapter3.html" class="nav-btn" id="next-btn">
+                    Следующая глава <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>© <span id="current-year">2023</span></p>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        function createRipples() {
+            const waterContainer = document.getElementById('water-reflection');
+            const rippleCount = 12; 
+            
+            for (let i = 0; i < rippleCount; i++) {
+                const ripple = document.createElement('div');
+                ripple.classList.add('ripple');
+                
+                const left = 10 + Math.random() * 80;
+                const top = 10 + Math.random() * 80;
+                const size = 20 + Math.random() * 60;
+                const animationDuration = 4 + Math.random() * 4; 
+                const animationDelay = Math.random() * 5; 
+                const borderWidth = 1 + Math.random(); 
+                
+                ripple.style.left = `${left}%`;
+                ripple.style.top = `${top}%`;
+                ripple.style.width = `${size}px`;
+                ripple.style.height = `${size}px`;
+                ripple.style.animationDuration = `${animationDuration}s`;
+                ripple.style.animationDelay = `${animationDelay}s`;
+                ripple.style.borderWidth = `${borderWidth}px`;
+                
+                waterContainer.appendChild(ripple);
+            }
+        }
+
+        window.addEventListener('load', createRipples);
+
+        document.querySelectorAll('.dialogue').forEach(dialogue => {
+            dialogue.addEventListener('click', function() {
+                this.style.boxShadow = '0 0 0 2px var(--accent-purple)';
+                setTimeout(() => {
+                    this.style.boxShadow = '';
+                }, 800);
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const content = document.querySelector('.content');
+            const decoration = document.querySelector('.chapter-decoration');
+            
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(20px)';
+            decoration.style.opacity = '0';
+            
+            setTimeout(() => {
+                content.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+                
+                decoration.style.transition = 'opacity 1s ease 0.3s';
+                decoration.style.opacity = '1';
+            }, 300);
+            
+            const dialogues = document.querySelectorAll('.dialogue, .inner-thought');
+            dialogues.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(-10px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateX(0)';
+                }, 500 + (index * 100));
+            });
+        });
+
+        document.querySelectorAll('.character-name').forEach(name => {
+            name.addEventListener('mouseenter', function() {
+                this.style.textShadow = '0 0 8px var(--accent-purple)';
+            });
+            
+            name.addEventListener('mouseleave', function() {
+                this.style.textShadow = '';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чужие рядом | Глава 6</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Segoe UI', serif;
+        }
+
+        :root {
+            --deep-purple: #1a102b;
+            --medium-purple: #2d1b4e;
+            --accent-purple: #6d3dc3;
+            --light-purple: #9d7bd1;
+            --text-color: #f0e6ff;
+            --spring-green: #5cdb95;
+            --poem-gold: #ffd166;
+            --water-blue: #4a7fa9;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            background-color: var(--deep-purple);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(45, 27, 78, 0.6) 0%, transparent 25%),
+                radial-gradient(circle at 90% 90%, rgba(92, 219, 149, 0.1) 0%, transparent 25%);
+            line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Эффект дороги/пути */
+        .journey-path {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.05;
+        }
+
+        .path-dot {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background-color: var(--spring-green);
+            border-radius: 50%;
+            opacity: 0;
+            animation: travelDot 8s infinite linear;
+        }
+
+        @keyframes travelDot {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) translateX(20px);
+                opacity: 0;
+            }
+        }
+
+        /* Эффект водной ряби */
+        .water-ripple {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid var(--water-blue);
+            opacity: 0;
+            animation: waterRipple 6s infinite ease-out;
+        }
+
+        @keyframes waterRipple {
+            0% {
+                transform: scale(0.1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(157, 123, 209, 0.2);
+            position: relative;
+        }
+
+        .chapter-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-purple);
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+
+        .chapter-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--spring-green), transparent);
+        }
+
+        .book-title {
+            font-size: 1rem;
+            color: var(--accent-purple);
+            opacity: 0.8;
+            font-weight: 400;
+            margin-top: 1rem;
+        }
+
+        .content {
+            background-color: rgba(45, 27, 78, 0.75);
+            padding: 2.8rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(157, 123, 209, 0.15);
+            min-height: 60vh;
+            font-size: 1.15rem;
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        .content::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--spring-green), var(--water-blue), transparent);
+            border-radius: 0 0 16px 16px;
+        }
+
+        .content p {
+            margin-bottom: 1.8rem;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dialogue {
+            margin: 1.8rem 0 1.8rem 2rem;
+            padding: 1.2rem;
+            background-color: rgba(109, 61, 195, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-purple);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dialogue:hover {
+            background-color: rgba(109, 61, 195, 0.15);
+            transform: translateX(5px);
+        }
+
+        .dialogue.journey {
+            border-left-color: var(--spring-green);
+            background-color: rgba(92, 219, 149, 0.1);
+        }
+
+        .dialogue.journey:hover {
+            background-color: rgba(92, 219, 149, 0.15);
+        }
+
+        .character-name {
+            color: var(--accent-purple);
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        /* Интерактивная поэма */
+        .poem-interactive {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background-color: rgba(255, 209, 102, 0.1);
+            border: 2px solid var(--poem-gold);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 209, 102, 0.2);
+        }
+
+        .poem-interactive:hover {
+            transform: scale(1.2) rotate(15deg);
+            background-color: rgba(255, 209, 102, 0.2);
+            box-shadow: 0 8px 25px rgba(255, 209, 102, 0.3);
+        }
+
+        .poem-icon {
+            color: var(--poem-gold);
+            font-size: 1.8rem;
+        }
+
+        /* Окно с поэмой */
+        .poem-window {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            max-width: 90%;
+            background-color: rgba(26, 16, 43, 0.95);
+            color: var(--text-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            z-index: 101;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--poem-gold);
+            backdrop-filter: blur(10px);
+            line-height: 1.8;
+        }
+
+        .poem-window.active {
+            display: block;
+            animation: revealPoem 0.6s ease;
+        }
+
+        @keyframes revealPoem {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .poem-content {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            text-align: center;
+            padding: 1.5rem;
+            background-color: rgba(255, 209, 102, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--poem-gold);
+        }
+
+        .poem-line {
+            margin-bottom: 0.8rem;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeLineIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeLineIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .close-poem {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--poem-gold);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .close-poem:hover {
+            color: var(--text-color);
+            background-color: rgba(255, 209, 102, 0.2);
+        }
+
+        /* Область для декоративного элемента главы */
+        .chapter-decoration {
+            text-align: center;
+            margin: 2.5rem 0;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .park-scene {
+            position: relative;
+            width: 300px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .pond {
+            width: 180px;
+            height: 60px;
+            background: radial-gradient(ellipse at center, var(--water-blue), transparent 70%);
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .notebook {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            background-color: #2c1810;
+            border-radius: 3px;
+            top: 20px;
+            left: 70px;
+            transform: rotate(-10deg);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .notebook::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 10px;
+            height: 100%;
+            background-color: #8b4513;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .person {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: var(--light-purple);
+            border-radius: 50%;
+            top: 40px;
+            right: 70px;
+            opacity: 0.7;
+        }
+
+        .person::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 15px;
+            background-color: var(--accent-purple);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .decoration-text {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--spring-green);
+            opacity: 0.8;
+            font-style: italic;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        /* Стиль для поэмы в тексте */
+        .poem-in-text {
+            background-color: rgba(255, 209, 102, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--poem-gold);
+            font-family: 'Courier New', monospace;
+            line-height: 2;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .poem-in-text:hover {
+            background-color: rgba(255, 209, 102, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .poem-line-inline {
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(157, 123, 209, 0.2);
+        }
+
+        .nav-btn {
+            background-color: var(--medium-purple);
+            color: var(--text-color);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(109, 61, 195, 0.3);
+            border-color: var(--light-purple);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .chapter-counter {
+            color: var(--light-purple);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--light-purple);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Анимация появления контента */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content, .chapter-decoration {
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .content {
+                padding: 1.8rem;
+            }
+            
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+            
+            .dialogue {
+                margin-left: 0.5rem;
+                padding: 1rem;
+            }
+            
+            .poem-interactive {
+                bottom: 20px;
+                right: 20px;
+                width: 60px;
+                height: 60px;
+            }
+            
+            .poem-window {
+                width: 90%;
+                padding: 1.8rem;
+            }
+            
+            .poem-content {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+            
+            .park-scene {
+                width: 250px;
+                height: 90px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .chapter-counter {
+                order: -1;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффект дороги -->
+    <div class="journey-path" id="journey-path"></div>
+
+    <!-- Интерактивная поэма -->
+    <div class="poem-interactive" id="poem-interactive">
+        <i class="fas fa-feather-alt poem-icon"></i>
+    </div>
+
+    <!-- Окно с полной поэмой -->
+    <div class="overlay" id="overlay"></div>
+    <div class="poem-window" id="poem-window">
+        <button class="close-poem" id="close-poem">×</button>
+        <h3 style="color: var(--poem-gold); margin-bottom: 1.5rem; text-align: center;">Поэма у пруда</h3>
+        
+        <div class="poem-content" id="poem-content">
+            <div class="poem-line" style="animation-delay: 0.1s;">Ты появилась, как случайный день —</div>
+            <div class="poem-line" style="animation-delay: 0.3s;">Не слишком громко, но дышать мешая.</div>
+            <div class="poem-line" style="animation-delay: 0.5s;">Ты рядом — и становится сложней</div>
+            <div class="poem-line" style="animation-delay: 0.7s;">Сказать, что боль во мне уже немая.</div>
+            <div class="poem-line" style="animation-delay: 0.9s;"></div>
+            <div class="poem-line" style="animation-delay: 1.1s;">Ты не стучишь — ты просто входишь в дом,</div>
+            <div class="poem-line" style="animation-delay: 1.3s;">Где всё давно заперто на защёлки.</div>
+            <div class="poem-line" style="animation-delay: 1.5s;">Я снова весь — не чувство, а фантом.</div>
+            <div class="poem-line" style="animation-delay: 1.7s;">А ты — как дождь по горькой оболочке.</div>
+        </div>
+        
+        <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255, 209, 102, 0.3);">
+            <p style="font-size: 0.9rem; color: var(--light-purple); text-align: center; font-style: italic;">
+                Харуки написал это, чувствуя её присутствие рядом.<br>
+                Впервые он позволил ей прочитать свои стихи вживую.
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="chapter-title">Чужие рядом</h1>
+            <div class="book-title">Глава 6</div>
+        </header>
+
+        <main>
+            <!-- Украшение главы -->
+            <div class="chapter-decoration" id="decoration">
+                <div class="park-scene">
+                    <div class="pond" id="pond"></div>
+                    <div class="notebook"></div>
+                    <div class="person"></div>
+                </div>
+                <div class="decoration-text"></div>
+            </div>
+
+            <!-- Контент главы -->
+            <div class="content" id="content">
+                <p>Новости о школьной поездке появились внезапно. Тёплая весна — лучшее время, сказали учителя. Однодневный выезд, старинный храм и парк на окраине города. Условие одно: участвуют все.</p>
+                
+                <p>Харуки не хотел ехать. Но не было сил сопротивляться. Он просто молча сел в автобус и занял место у окна.</p>
+                
+                <p>Спустя пару минут кто-то опустился рядом.</p>
+                
+                <div class="dialogue journey" data-voice="haruka">
+                    <p><span class="character-name">— Места закончились.</span></p>
+                </div>
+                
+                <div class="dialogue" data-voice="haruki">
+                    <p><span class="character-name">— Или ты подстроилась?</span></p>
+                </div>
+                
+                <div class="dialogue journey" data-voice="haruka">
+                    <p><span class="character-name">— Я не настолько умна. Но я упорная.</span></p>
+                </div>
+                
+                <p>Харука. Она сидела спокойно. Не лезла с разговорами. Просто была рядом. И этого почему-то оказалось достаточно, чтобы он снова напрягся.</p>
+                
+                <p>Парк. После храма.</p>
+                
+                <p>Группа растеклась по дорожкам, словно капли на стекле. Учителя обсуждали программу, кто-то фотографировался у пруда.</p>
+                
+                <p>Харуки сидел у воды. В руках его тетрадь. Он открыл на новой странице и стал писать.</p>
+                
+                <p>Харука подошла сзади, села позади.</p>
+                
+                <p>Молчание.</p>
+                
+                <p>Он знал, что она рядом. Слышал, как ветер касается её волос. Слышал её дыхание.</p>
+                
+                <p>Он продолжал писать:</p>
+                
+                <div class="poem-in-text" id="inline-poem">
+                    <span class="poem-line-inline">Ты появилась, как случайный день —</span>
+                    <span class="poem-line-inline">Не слишком громко, но дышать мешая.</span>
+                    <span class="poem-line-inline">Ты рядом — и становится сложней</span>
+                    <span class="poem-line-inline">Сказать, что боль во мне уже немая.</span>
+                    <span class="poem-line-inline"></span>
+                    <span class="poem-line-inline">Ты не стучишь — ты просто входишь в дом,</span>
+                    <span class="poem-line-inline">Где всё давно заперто на защёлки.</span>
+                    <span class="poem-line-inline">Я снова весь — не чувство, а фантом.</span>
+                    <span class="poem-line-inline">А ты — как дождь по горькой оболочке.</span>
+                </div>
+                
+                <p>Он не заметил, как Харука встала и подошла ближе. Склонилась. Прочитала.</p>
+                
+                <div class="dialogue journey" data-voice="haruka">
+                    <p><span class="character-name">— Это обо мне?</span> — тихо, без иронии.</p>
+                </div>
+                
+                <p>Он посмотрел на неё. Прямо. Без защиты.</p>
+                
+                <div class="dialogue" data-voice="haruki">
+                    <p><span class="character-name">— Если бы я не хотел, чтобы ты читала… я бы не писал.</span></p>
+                </div>
+                
+                <p>Она кивнула. А потом, неожиданно, села рядом.</p>
+                
+                <div class="dialogue journey" data-voice="haruka">
+                    <p><span class="character-name">— Ты оттолкнул меня. Имеешь право. Но всё это… всё равно во мне осталось.</span> — пауза.</p>
+                    <p><span class="character-name">— Я не умею быть рядом наполовину. Если я есть, я тут по-настоящему.</span></p>
+                </div>
+                
+                <p>Он ничего не сказал. Но в этот раз не отвернулся.</p>
+                
+                <p>Они сидели так, пока не зазвонил школьный свисток, зовущий обратно.</p>
+            </div>
+
+            <!-- Навигация -->
+            <div class="nav-buttons">
+                <a href="chapter5.html" class="nav-btn" id="prev-btn">
+                    <i class="fas fa-arrow-left"></i> Глава 5: Точка отдаления
+                </a>
+                
+                <div class="chapter-counter" id="chapter-counter">Глава 6</div>
+                
+                <a href="chapter7.html" class="nav-btn" id="next-btn">
+                    Следующая глава <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>© <span id="current-year">2023</span></p>
+    </footer>
+
+    <script>
+        // Устанавливаем текущий год в футере
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Создаем эффект дороги/пути
+        function createJourneyPath() {
+            const pathContainer = document.getElementById('journey-path');
+            const dotCount = 40; // Количество точек пути
+            
+            for (let i = 0; i < dotCount; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('path-dot');
+                
+                // Случайная позиция и скорость
+                const left = Math.random() * 100;
+                const animationDuration = 4 + Math.random() * 6; // от 4 до 10 секунд
+                const animationDelay = Math.random() * 5; // задержка до 5 секунд
+                const size = 2 + Math.random() * 3; // от 2 до 5px
+                
+                dot.style.left = `${left}%`;
+                dot.style.animationDuration = `${animationDuration}s`;
+                dot.style.animationDelay = `${animationDelay}s`;
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                
+                pathContainer.appendChild(dot);
+            }
+        }
+
+        // Создаем эффект водной ряби
+        function createWaterRipples() {
+            const pond = document.getElementById('pond');
+            if (!pond) return;
+            
+            const rippleCount = 5; // Количество кругов ряби
+            
+            for (let i = 0; i < rippleCount; i++) {
+                const ripple = document.createElement('div');
+                ripple.classList.add('water-ripple');
+                
+                // Центрируем в пруду
+                const size = 20 + i * 15;
+                const animationDuration = 3 + i * 0.5;
+                const animationDelay = i * 0.8;
+                
+                ripple.style.width = `${size}px`;
+                ripple.style.height = `${size}px`;
+                ripple.style.top = '50%';
+                ripple.style.left = '50%';
+                ripple.style.transform = 'translate(-50%, -50%)';
+                ripple.style.animationDuration = `${animationDuration}s`;
+                ripple.style.animationDelay = `${animationDelay}s`;
+                
+                pond.appendChild(ripple);
+            }
+        }
+
+        // Интерактивная поэма
+        const poemInteractive = document.getElementById('poem-interactive');
+        const poemWindow = document.getElementById('poem-window');
+        const overlay = document.getElementById('overlay');
+        const closePoem = document.getElementById('close-poem');
+        const inlinePoem = document.getElementById('inline-poem');
+        
+        poemInteractive.addEventListener('click', openPoemWindow);
+        inlinePoem.addEventListener('click', openPoemWindow);
+        
+        function openPoemWindow() {
+            poemWindow.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Анимация строк поэмы
+            const poemLines = document.querySelectorAll('.poem-line');
+            poemLines.forEach((line, index) => {
+                line.style.animationDelay = `${index * 0.2}s`;
+            });
+            
+            // Анимация иконки
+            poemInteractive.style.transform = 'scale(1.3) rotate(30deg)';
+        }
+        
+        closePoem.addEventListener('click', closePoemWindow);
+        overlay.addEventListener('click', closePoemWindow);
+        
+        function closePoemWindow() {
+            poemWindow.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Возвращаем иконку в исходное состояние
+            poemInteractive.style.transform = '';
+        }
+
+        // Диалоги
+        document.querySelectorAll('.dialogue').forEach(dialogue => {
+            dialogue.addEventListener('click', function() {
+                const voice = this.getAttribute('data-voice');
+                const isJourney = this.classList.contains('journey');
+                
+                // Разные цвета для разных типов диалогов
+                if (isJourney) {
+                    this.style.backgroundColor = 'rgba(92, 219, 149, 0.2)';
+                    this.style.borderLeftColor = '#5cdb95';
+                    
+                    // Эффект путешествия
+                    this.style.boxShadow = '0 0 15px rgba(92, 219, 149, 0.3)';
+                } else if (voice === 'haruka') {
+                    this.style.backgroundColor = 'rgba(255, 157, 92, 0.15)';
+                    this.style.borderLeftColor = '#ff9d5c';
+                } else if (voice === 'haruki') {
+                    this.style.backgroundColor = 'rgba(109, 61, 195, 0.2)';
+                    this.style.borderLeftColor = '#6d3dc3';
+                }
+                
+                // Анимация
+                this.style.transform = 'translateX(10px)';
+                
+                setTimeout(() => {
+                    this.style.transform = 'translateX(5px)';
+                }, 150);
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                    this.style.borderLeftColor = '';
+                    this.style.boxShadow = '';
+                    this.style.transform = '';
+                }, 800);
+            });
+        });
+
+        // Плавное появление контента
+        document.addEventListener('DOMContentLoaded', function() {
+            createJourneyPath();
+            createWaterRipples();
+            
+            const content = document.querySelector('.content');
+            const decoration = document.querySelector('.chapter-decoration');
+            
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(20px)';
+            decoration.style.opacity = '0';
+            
+            setTimeout(() => {
+                content.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+                
+                decoration.style.transition = 'opacity 1s ease 0.3s';
+                decoration.style.opacity = '1';
+            }, 300);
+            
+            // Появление интерактивной поэмы с задержкой
+            setTimeout(() => {
+                poemInteractive.style.opacity = '0';
+                poemInteractive.style.transform = 'translateY(20px) scale(0.8)';
+                poemInteractive.style.display = 'flex';
+                
+                setTimeout(() => {
+                    poemInteractive.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    poemInteractive.style.opacity = '1';
+                    poemInteractive.style.transform = 'translateY(0) scale(1)';
+                }, 500);
+            }, 1500);
+            
+            // Последовательное появление диалогов
+            const dialogues = document.querySelectorAll('.dialogue');
+            dialogues.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(-15px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateX(0)';
+                }, 500 + (index * 120));
+            });
+            
+            // Анимация поэмы в тексте
+            inlinePoem.style.opacity = '0';
+            inlinePoem.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                inlinePoem.style.transition = 'opacity 0.8s ease 1s, transform 0.8s ease 1s';
+                inlinePoem.style.opacity = '1';
+                inlinePoem.style.transform = 'translateY(0)';
+            }, 1000);
+            
+            // Анимация элементов декорации
+            const notebook = document.querySelector('.notebook');
+            const person = document.querySelector('.person');
+            
+            notebook.style.opacity = '0';
+            notebook.style.transform = 'rotate(-10deg) translateY(20px)';
+            person.style.opacity = '0';
+            person.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                notebook.style.transition = 'opacity 1s ease 0.5s, transform 1s ease 0.5s';
+                person.style.transition = 'opacity 1s ease 0.8s, transform 1s ease 0.8s';
+                
+                notebook.style.opacity = '1';
+                notebook.style.transform = 'rotate(-10deg) translateY(0)';
+                person.style.opacity = '0.7';
+                person.style.transform = 'translateY(0)';
+            }, 800);
+        });
+
+        // Интерактивность для пруда
+        const pond = document.getElementById('pond');
+        if (pond) {
+            pond.addEventListener('click', function() {
+                // Создаем дополнительные круги ряби
+                for (let i = 0; i < 3; i++) {
+                    const ripple = document.createElement('div');
+                    ripple.classList.add('water-ripple');
+                    
+                    const size = 30 + i * 20;
+                    const animationDuration = 2 + i * 0.3;
+                    
+                    ripple.style.width = `${size}px`;
+                    ripple.style.height = `${size}px`;
+                    ripple.style.top = '50%';
+                    ripple.style.left = '50%';
+                    ripple.style.transform = 'translate(-50%, -50%)';
+                    ripple.style.animationDuration = `${animationDuration}s`;
+                    ripple.style.borderColor = '#ffd166';
+                    
+                    this.appendChild(ripple);
+                    
+                    // Удаляем через некоторое время
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 3000);
+                }
+                
+                // Подсвечиваем поэму
+                inlinePoem.style.boxShadow = '0 0 20px rgba(255, 209, 102, 0.3)';
+                setTimeout(() => {
+                    inlinePoem.style.boxShadow = '';
+                }, 1000);
+            });
+        }
+    </script>
+</body>
+</html>

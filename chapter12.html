@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лишь один шаг | Глава 12</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Segoe UI', serif;
+        }
+
+        :root {
+            --deep-purple: #1a102b;
+            --medium-purple: #2d1b4e;
+            --accent-purple: #6d3dc3;
+            --light-purple: #9d7bd1;
+            --text-color: #f0e6ff;
+            --step-gold: #ffd166;
+            --heartbeat-pink: #ff6b8b;
+            --closeness-blue: #6ba3ff;
+            --rain-gray: #8a8aa3;
+            --silence-gray: #a0a0c0;
+            --library-amber: #d4a574;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            background-color: var(--deep-purple);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(45, 27, 78, 0.7) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(255, 209, 102, 0.1) 0%, transparent 30%);
+            line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Эффект тишины */
+        .silence-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.03;
+            overflow: hidden;
+        }
+
+        .silence-wave {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid var(--silence-gray);
+            opacity: 0;
+            animation: silencePulse 15s infinite ease-in-out;
+        }
+
+        @keyframes silencePulse {
+            0%, 100% { opacity: 0; transform: scale(0.2); }
+            30%, 70% { opacity: 0.1; }
+            50% { opacity: 0.15; transform: scale(1); }
+        }
+
+        /* Эффект библиотечного света */
+        .library-light {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: lightFlicker 8s infinite ease-in-out;
+        }
+
+        @keyframes lightFlicker {
+            0%, 100% { opacity: 0; transform: translateY(0); }
+            20%, 80% { opacity: 0.1; }
+            50% { opacity: 0.2; transform: translateY(-10px); }
+        }
+
+        /* Эффект музыкальных нот */
+        .music-note {
+            position: absolute;
+            color: var(--silence-gray);
+            font-size: 1.2rem;
+            opacity: 0;
+            animation: noteFloat 12s infinite linear;
+        }
+
+        @keyframes noteFloat {
+            0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+            10% { opacity: 0.3; }
+            50% { opacity: 0.5; transform: translateY(-50px) rotate(180deg); }
+            90% { opacity: 0.2; }
+            100% { opacity: 0; transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(157, 123, 209, 0.2);
+            position: relative;
+        }
+
+        .chapter-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-purple);
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+
+        .chapter-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--silence-gray), transparent);
+        }
+
+        .book-title {
+            font-size: 1rem;
+            color: var(--accent-purple);
+            opacity: 0.8;
+            font-weight: 400;
+            margin-top: 1rem;
+        }
+
+        .content {
+            background-color: rgba(45, 27, 78, 0.75);
+            padding: 2.8rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(157, 123, 209, 0.15);
+            min-height: 60vh;
+            font-size: 1.15rem;
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        .content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--silence-gray), var(--library-amber), transparent);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .content p {
+            margin-bottom: 1.8rem;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .silent-moment {
+            font-style: italic;
+            color: var(--silence-gray);
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border-left: 2px solid var(--silence-gray);
+            border-right: 2px solid var(--silence-gray);
+            opacity: 0.9;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+            background-color: rgba(160, 160, 192, 0.05);
+            border-radius: 8px;
+        }
+
+        .silent-moment:hover {
+            color: var(--light-purple);
+            border-color: var(--light-purple);
+            transform: translateY(-5px);
+            background-color: rgba(160, 160, 192, 0.1);
+            box-shadow: 0 8px 20px rgba(160, 160, 192, 0.2);
+        }
+
+        .poetry-moment {
+            background-color: rgba(212, 165, 116, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2.5rem 0;
+            border-left: 5px solid var(--library-amber);
+            border-right: 5px solid var(--silence-gray);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .poetry-moment:hover {
+            background-color: rgba(212, 165, 116, 0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(212, 165, 116, 0.2);
+        }
+
+        .poetry-moment::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 209, 102, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .poetry-moment:hover::before {
+            opacity: 1;
+        }
+
+        .poem-text {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            line-height: 1.8;
+            text-align: center;
+            color: var(--library-amber);
+            padding: 1.5rem;
+            background-color: rgba(26, 16, 43, 0.5);
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            position: relative;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        .poem-text::before, .poem-text::after {
+            content: '"';
+            position: absolute;
+            color: var(--library-amber);
+            font-size: 3rem;
+            opacity: 0.3;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .poem-text::before {
+            top: 0;
+            left: 10px;
+        }
+
+        .poem-text::after {
+            bottom: -20px;
+            right: 10px;
+        }
+
+        .dialogue {
+            margin: 1.8rem 0 1.8rem 2rem;
+            padding: 1.2rem;
+            background-color: rgba(109, 61, 195, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-purple);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dialogue:hover {
+            background-color: rgba(109, 61, 195, 0.15);
+            transform: translateX(5px);
+        }
+
+        .dialogue.silence {
+            border-left-color: var(--silence-gray);
+            background-color: rgba(160, 160, 192, 0.1);
+        }
+
+        .dialogue.silence:hover {
+            background-color: rgba(160, 160, 192, 0.15);
+        }
+
+        .dialogue.library {
+            border-left-color: var(--library-amber);
+            background-color: rgba(212, 165, 116, 0.1);
+        }
+
+        .dialogue.library:hover {
+            background-color: rgba(212, 165, 116, 0.15);
+        }
+
+        .dialogue.understanding {
+            border-left-color: var(--closeness-blue);
+            background-color: rgba(107, 163, 255, 0.1);
+        }
+
+        .dialogue.understanding:hover {
+            background-color: rgba(107, 163, 255, 0.15);
+        }
+
+        .character-name {
+            color: var(--accent-purple);
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        /* Интерактивная тишина */
+        .silence-interactive {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 80px;
+            height: 80px;
+            background-color: rgba(160, 160, 192, 0.2);
+            border: 2px solid var(--silence-gray);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(160, 160, 192, 0.3);
+            overflow: hidden;
+        }
+
+        .silence-interactive:hover {
+            transform: translateY(-10px) scale(1.1);
+            background-color: rgba(160, 160, 192, 0.3);
+            box-shadow: 0 10px 25px rgba(160, 160, 192, 0.4);
+        }
+
+        .silence-icon {
+            position: relative;
+            width: 40px;
+            height: 40px;
+        }
+
+        .silence-icon::before, .silence-icon::after {
+            content: '';
+            position: absolute;
+            background-color: var(--silence-gray);
+            border-radius: 2px;
+        }
+
+        .silence-icon::before {
+            width: 30px;
+            height: 5px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        .silence-icon::after {
+            width: 30px;
+            height: 5px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        /* Интерактивная книга */
+        .book-interactive {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 90px;
+            background: linear-gradient(to right, #2d1b4e, #1a102b);
+            border: 2px solid var(--library-amber);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+            overflow: hidden;
+        }
+
+        .book-interactive:hover {
+            transform: scale(1.2) rotate(5deg);
+            background: linear-gradient(to right, #3d2b6e, #2a204b);
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.4);
+        }
+
+        .book-cover {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background-color: rgba(212, 165, 116, 0.2);
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 2px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--library-amber);
+            font-size: 1.5rem;
+        }
+
+        /* Интерактивное окно с видом */
+        .window-view-interactive {
+            position: fixed;
+            top: 100px;
+            right: 50px;
+            width: 80px;
+            height: 60px;
+            background: linear-gradient(to bottom, #2d1b4e, #1a102b);
+            border: 2px solid var(--silence-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 99;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .window-view-interactive:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(138, 138, 163, 0.4);
+            border-color: var(--library-amber);
+        }
+
+        .window-view {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid var(--silence-gray);
+            border-radius: 3px;
+            overflow: hidden;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), transparent);
+        }
+
+        .window-view-interactive:hover .window-view {
+            border-color: var(--library-amber);
+        }
+
+        /* Окно с поэзией */
+        .poetry-window {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            max-width: 90%;
+            background-color: rgba(26, 16, 43, 0.97);
+            color: var(--text-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            z-index: 101;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--library-amber);
+            backdrop-filter: blur(10px);
+            line-height: 1.8;
+        }
+
+        .poetry-window.active {
+            display: block;
+            animation: revealPoetry 0.6s ease;
+        }
+
+        @keyframes revealPoetry {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .silence-meter {
+            width: 100%;
+            height: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .silence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--silence-gray), var(--library-amber));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 2s ease;
+        }
+
+        .silence-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--rain-gray);
+        }
+
+        .label-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .label-item.active {
+            color: var(--library-amber);
+            font-weight: bold;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .close-poetry {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--library-amber);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .close-poetry:hover {
+            color: var(--text-color);
+            background-color: rgba(212, 165, 116, 0.2);
+        }
+
+        /* Область для декоративного элемента главы */
+        .chapter-decoration {
+            text-align: center;
+            margin: 2.5rem 0;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .library-scene {
+            position: relative;
+            width: 300px;
+            height: 100px;
+            border: 3px solid var(--library-amber);
+            border-radius: 10px;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #1a102b, #2d1b4e);
+            box-shadow: 0 0 20px rgba(212, 165, 116, 0.2);
+        }
+
+        .library-light-scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .book-piles {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .book-pile {
+            width: 20px;
+            height: 40px;
+            background-color: rgba(212, 165, 116, 0.6);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .book-pile::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: rgba(212, 165, 116, 0.8);
+            border-radius: 2px 2px 0 0;
+        }
+
+        .reading-silhouettes {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+        }
+
+        .reading-silhouette {
+            width: 20px;
+            height: 40px;
+            background-color: rgba(157, 123, 209, 0.6);
+            border-radius: 10px 10px 5px 5px;
+            position: relative;
+        }
+
+        .reading-silhouette::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 8px;
+            background-color: rgba(157, 123, 209, 0.8);
+            border-radius: 50%;
+        }
+
+        .shared-light {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 60px;
+            background: radial-gradient(ellipse, rgba(212, 165, 116, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .decoration-text {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--silence-gray);
+            opacity: 0.8;
+            font-style: italic;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(157, 123, 209, 0.2);
+        }
+
+        .nav-btn {
+            background-color: var(--medium-purple);
+            color: var(--text-color);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(109, 61, 195, 0.3);
+            border-color: var(--light-purple);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .chapter-counter {
+            color: var(--light-purple);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--light-purple);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Анимация появления контента */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content, .chapter-decoration {
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .content {
+                padding: 1.8rem;
+            }
+            
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+            
+            .dialogue {
+                margin-left: 0.5rem;
+                padding: 1rem;
+            }
+            
+            .silence-interactive, .book-interactive {
+                bottom: 20px;
+                width: 60px;
+                height: 60px;
+            }
+            
+            .silence-interactive {
+                left: 20px;
+            }
+            
+            .book-interactive {
+                right: 20px;
+                height: 80px;
+            }
+            
+            .window-view-interactive {
+                top: 80px;
+                right: 20px;
+                width: 60px;
+                height: 45px;
+            }
+            
+            .poetry-window {
+                width: 90%;
+                padding: 1.8rem;
+            }
+            
+            .library-scene {
+                width: 250px;
+                height: 90px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .chapter-counter {
+                order: -1;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффект тишины и библиотечного света -->
+    <div class="silence-effect" id="silence-effect"></div>
+
+    <!-- Интерактивная тишина -->
+    <div class="silence-interactive" id="silence-interactive">
+        <div class="silence-icon"></div>
+    </div>
+
+    <!-- Интерактивная книга -->
+    <div class="book-interactive" id="book-interactive">
+        <div class="book-cover">
+            <i class="fas fa-book-open"></i>
+        </div>
+    </div>
+
+    <!-- Интерактивное окно с видом -->
+    <div class="window-view-interactive" id="window-interactive">
+        <div class="window-view"></div>
+    </div>
+
+    <!-- Окно с поэзией -->
+    <div class="overlay" id="overlay"></div>
+    <div class="poetry-window" id="poetry-window">
+        <button class="close-poetry" id="close-poetry">×</button>
+        <h3 style="color: var(--library-amber); margin-bottom: 1.5rem; text-align: center;">Тишина между словами</h3>
+        
+        <div style="margin-bottom: 1.5rem; padding: 1.5rem; background-color: rgba(160, 160, 192, 0.1); border-radius: 8px; border-left: 3px solid var(--silence-gray);">
+            <p style="font-style: italic; color: var(--light-purple);">
+                "Иногда самые важные вещи происходят не в словах, 
+                а в паузах между ними. В том, как два человека 
+                могут просто быть рядом, не нарушая тишину, 
+                потому что всё уже сказано безмолвным языком сердец."
+            </p>
+        </div>
+        
+        <div class="silence-meter">
+            <div class="silence-fill" id="silence-fill"></div>
+        </div>
+        
+        <div class="silence-labels">
+            <div class="label-item">Нерешительность</div>
+            <div class="label-item">Пауза</div>
+            <div class="label-item active">Тишина</div>
+            <div class="label-item">Понимание</div>
+            <div class="label-item">Близость</div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0;">
+            <div style="padding: 1rem; background-color: rgba(160, 160, 192, 0.1); border-radius: 8px; border: 1px solid var(--silence-gray);">
+                <h4 style="color: var(--silence-gray); margin-bottom: 0.5rem;">Язык тишины Харуки</h4>
+                <ul style="padding-left: 1.2rem; font-size: 0.9rem;">
+                    <li>Нежность во взглядах</li>
+                    <li>Уважение к личному пространству</li>
+                    <li>Готовность просто быть рядом</li>
+                    <li>Принятие её такой, какая она есть</li>
+                </ul>
+            </div>
+            
+            <div style="padding: 1rem; background-color: rgba(212, 165, 116, 0.1); border-radius: 8px; border: 1px solid var(--library-amber);">
+                <h4 style="color: var(--library-amber); margin-bottom: 0.5rem;">Язык тишины Харуки</h4>
+                <ul style="padding-left: 1.2rem; font-size: 0.9rem;">
+                    <li>Отсутствие необходимости притворяться</li>
+                    <li>Комфорт в совместном молчании</li>
+                    <li>Искренность без слов</li>
+                    <li>Готовность открыться поэзией</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--silence-gray);">
+            <p style="font-size: 0.9rem; color: var(--silence-gray); text-align: center; font-style: italic;">
+                Они нашли общий язык в тишине,<br>
+                где слова становятся лишними, а чувства — понятными.
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="chapter-title">На грани тишины</h1>
+            <div class="book-title">Глава 12</div>
+        </header>
+
+        <main>
+            <!-- Украшение главы -->
+            <div class="chapter-decoration" id="decoration">
+                <div class="library-scene">
+                    <div class="library-light-scene" id="library-light-scene"></div>
+                    <div class="book-piles">
+                        <div class="book-pile"></div>
+                        <div class="book-pile"></div>
+                        <div class="book-pile"></div>
+                    </div>
+                    <div class="reading-silhouettes">
+                        <div class="reading-silhouette"></div>
+                        <div class="reading-silhouette"></div>
+                    </div>
+                    <div class="shared-light"></div>
+                </div>
+                <div class="decoration-text">Библиотека при вечернем свете • Два читающих силуэта • Тишина, полная понимания</div>
+            </div>
+
+            <!-- Контент главы -->
+            <div class="content" id="content">
+                <p>После того разговора в пустом кабинете всё стало… тише. Но не внешне, а внутри. Как будто между ними появилось нечто невидимое, что говорило больше слов. Они больше не старались избегать взгляда друг друга, но и не приближались слишком близко. Они шли, каждый со своими мыслями, будто боялись сделать неловкий шаг и разрушить то хрупкое, что только начало рождаться.</p>
+                
+                <p class="silent-moment">Иногда, во время уроков, Харука смотрела в его сторону чуть дольше обычного. Иногда он замечал, что её пальцы задерживаются на странице тетради, хотя она ничего не пишет. Это было похоже на паузы между нотами, и возможно, тишина, в которой слышится чувство.</p>
+                
+                <h3 style="color: var(--silence-gray); margin: 2rem 0 1rem; text-align: center; font-weight: 300;">Перемена.</h3>
+                
+                <p>На перемене он вышел в коридор. Его всё чаще тянуло в места, где меньше людей. Просто постоять. Подышать. Там, где нет шумных голосов, не приходится делать вид, будто тебе интересны разговоры о тестах или новой еде в автомате.</p>
+                
+                <p>И, как будто по какому-то неуловимому закону, она была уже там, стояла у окна, где солнечный свет мягко ложился на её волосы.</p>
+                
+                <p>Он остановился. Не знал, говорить ли что-то. Но в конце концов сделал пару шагов вперёд и встал рядом.</p>
+                
+                <div class="dialogue silence" data-voice="haruki">
+                    <p><span class="character-name">— Ты снова здесь.</span></p>
+                </div>
+                
+                <div class="dialogue silence" data-voice="haruka">
+                    <p><span class="character-name">— А ты снова молчишь.</span></p>
+                </div>
+                
+                <p>Она повернула голову и посмотрела на него. Её голос был мягким, но с ноткой насмешки. Привычной. Той, в которой слышалось всё: и нежность, и вызов.</p>
+                
+                <div class="dialogue silence" data-voice="haruki">
+                    <p><span class="character-name">— Привычка. Не могу её выкинуть.</span> — пожал плечами Харуки.</p>
+                </div>
+                
+                <div class="dialogue silence" data-voice="haruka">
+                    <p><span class="character-name">— А я не пытаюсь. Мне нравится твоё молчание. В нём… спокойно.</span></p>
+                </div>
+                
+                <p>Он посмотрел на неё. Это было неожиданно, услышать, что его молчание, которое все воспринимали как отстранённость, для неё - комфорт. Он заметил, как её взгляд на миг стал серьёзным.</p>
+                
+                <div class="dialogue understanding" data-voice="haruki">
+                    <p><span class="character-name">— Ты изменилась.</span> — сказал он тихо. <span class="character-name">— С тех пор как я тебя встретил… ты как будто стала ближе. Но одновременно… ты будто уходишь.</span></p>
+                </div>
+                
+                <p>Она чуть нахмурилась, но не отвернулась. Только прикусила губу, будто не знала, как ответить. И тогда, впервые, он увидел на её лице что-то похожее на тревогу.</p>
+                
+                <div class="dialogue understanding" data-voice="haruka">
+                    <p><span class="character-name">— Я не ухожу. Просто не умею останавливаться.</span></p>
+                </div>
+                
+                <p>Он ничего не ответил. Просто стоял рядом. И ей этого хватило.</p>
+                
+                <h3 style="color: var(--library-amber); margin: 2rem 0 1rem; text-align: center; font-weight: 300;">После уроков. Библиотека.</h3>
+                
+                <p>Вечером он случайно зашёл в библиотеку. Ему хотелось найти сборник стихов, что они обсуждали на прошлом уроке. И снова она. Сидела за дальним столом, склонившись над книгой. Свет лампы падал на её плечо, создавая вокруг неё тихую, почти домашнюю атмосферу.</p>
+                
+                <p>Он остановился у входа, и в этот момент она подняла глаза.</p>
+                
+                <div class="dialogue library" data-voice="haruka">
+                    <p><span class="character-name">— Ты ищешь стихи?</span> — её голос был удивительно спокойным.</p>
+                </div>
+                
+                <div class="dialogue library" data-voice="haruki">
+                    <p><span class="character-name">— Да. А ты?</span></p>
+                </div>
+                
+                <p>Она слегка покраснела. Положила ладонь на книгу так, чтобы он не видел обложку.</p>
+                
+                <div class="dialogue library" data-voice="haruka">
+                    <p><span class="character-name">— Просто читаю. Для себя.</span></p>
+                </div>
+                
+                <p>Он подошёл ближе, и она, заметив это, приподняла подбородок. Не с вызовом, нет. Скорее - с ожиданием.</p>
+                
+                <div class="dialogue library" data-voice="haruki">
+                    <p><span class="character-name">— Ты часто делаешь что-то "просто для себя"?</span> — спросил он, усаживаясь рядом.</p>
+                </div>
+                
+                <div class="dialogue library" data-voice="haruka">
+                    <p><span class="character-name">— Только когда кто-то не мешает.</span> — она улыбнулась, но не ушла.</p>
+                </div>
+                
+                <p>Они молчали какое-то время. Он взял с полки томик стихов, и она подалась ближе, заглядывая через плечо.</p>
+                
+                <div class="dialogue library" data-voice="haruka">
+                    <p><span class="character-name">— Это твой почерк?</span> — спросила она, заметив заложенный клочок бумаги.</p>
+                </div>
+                
+                <p>Он замер. Это был его стих, написанный ещё несколько месяцев назад. Он и сам забыл, что оставил его там. Но теперь она увидела.</p>
+                
+                <p>Он хотел убрать, но она остановила его руку:</p>
+                
+                <div class="dialogue library" data-voice="haruka">
+                    <p><span class="character-name">— Можно?</span></p>
+                </div>
+                
+                <p>Он кивнул.</p>
+                
+                <p>Она развернула бумагу. Несколько неровных строчек, немного скомканных, но искренних:</p>
+                
+                <div class="poetry-moment" id="poetry-moment">
+                    <div class="poem-text">
+                        "Я не кричу, но сердце слышно —<br>
+                        оно, как дождь, стучит в стекло.<br>
+                        Я одинок — и в этом слишком…<br>
+                        честно. Но быть честным нелегко."
+                    </div>
+                </div>
+                
+                <p>Она прочитала вслух. Медленно. Без насмешки. Без оценки.</p>
+                
+                <p>И когда закончила, посмотрела на него. Долго. Впервые без фильтра.</p>
+                
+                <div class="dialogue understanding" data-voice="haruka">
+                    <p><span class="character-name">— Это красиво. Очень.</span></p>
+                </div>
+                
+                <p>Он слегка отвёл взгляд, не привык к похвалам, особенно таким.</p>
+                
+                <div class="dialogue understanding" data-voice="haruka">
+                    <p><span class="character-name">— Ты писал это… о себе?</span></p>
+                </div>
+                
+                <p>Он кивнул.</p>
+                
+                <p>И тогда она тихо, почти не слышно, сказала:</p>
+                
+                <div class="dialogue understanding" data-voice="haruka">
+                    <p><span class="character-name">— Я тоже часто не кричу. Только, наверное, тишина у меня другая.</span></p>
+                </div>
+                
+                <p class="silent-moment">В тот вечер они вышли из школы вместе. Не обсуждали стих, не возвращались к словам. Просто шли рядом. И не было нужды говорить. Всё важное уже было в их взглядах.</p>
+            </div>
+
+            <!-- Навигация -->
+            <div class="nav-buttons">
+                <a href="chapter11.html" class="nav-btn" id="prev-btn">
+                    <i class="fas fa-arrow-left"></i> Глава 11: Лишь один шаг
+                </a>
+                
+                <div class="chapter-counter" id="chapter-counter">Глава 12</div>
+                
+                <a href="chapter13.html" class="nav-btn" id="next-btn">
+                    Следующая глава <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>© <span id="current-year">2023</span></p>
+    </footer>
+
+    <script>
+        // Устанавливаем текущий год в футере
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Создаем эффект тишины
+        function createSilenceEffect() {
+            const silenceContainer = document.getElementById('silence-effect');
+            const waveCount = 8; // Количество волн тишины
+            
+            for (let i = 0; i < waveCount; i++) {
+                const wave = document.createElement('div');
+                wave.classList.add('silence-wave');
+                
+                // Случайные параметры
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const animationDuration = 10 + Math.random() * 10; // от 10 до 20 секунд
+                const animationDelay = Math.random() * 8; // задержка до 8 секунд
+                const size = 100 + Math.random() * 300; // от 100 до 400px
+                
+                wave.style.left = `${left}%`;
+                wave.style.top = `${top}%`;
+                wave.style.animationDuration = `${animationDuration}s`;
+                wave.style.animationDelay = `${animationDelay}s`;
+                wave.style.width = `${size}px`;
+                wave.style.height = `${size}px`;
+                
+                silenceContainer.appendChild(wave);
+            }
+            
+            // Создаем библиотечный свет
+            createLibraryLights();
+            
+            // Создаем музыкальные ноты
+            createMusicNotes();
+        }
+
+        // Создаем библиотечные огоньки
+        function createLibraryLights() {
+            const silenceContainer = document.getElementById('silence-effect');
+            const lightCount = 4; // Количество источников света
+            
+            for (let i = 0; i < lightCount; i++) {
+                const light = document.createElement('div');
+                light.classList.add('library-light');
+                
+                // Случайные параметры
+                const left = 20 + Math.random() * 60;
+                const top = 20 + Math.random() * 60;
+                const animationDuration = 6 + Math.random() * 6; // от 6 до 12 секунд
+                const animationDelay = Math.random() * 4; // задержка до 4 секунд
+                const size = 150 + Math.random() * 200; // от 150 до 350px
+                
+                light.style.left = `${left}%`;
+                light.style.top = `${top}%`;
+                light.style.animationDuration = `${animationDuration}s`;
+                light.style.animationDelay = `${animationDelay}s`;
+                light.style.width = `${size}px`;
+                light.style.height = `${size}px`;
+                
+                silenceContainer.appendChild(light);
+            }
+        }
+
+        // Создаем музыкальные ноты
+        function createMusicNotes() {
+            const silenceContainer = document.getElementById('silence-effect');
+            const noteCount = 6; // Количество нот
+            
+            for (let i = 0; i < noteCount; i++) {
+                const note = document.createElement('div');
+                note.classList.add('music-note');
+                note.innerHTML = '<i class="fas fa-music"></i>';
+                
+                // Случайные параметры
+                const left = Math.random() * 100;
+                const animationDuration = 8 + Math.random() * 8; // от 8 до 16 секунд
+                const animationDelay = Math.random() * 6; // задержка до 6 секунд
+                const fontSize = 1 + Math.random() * 1.5; // от 1 до 2.5rem
+                
+                note.style.left = `${left}%`;
+                note.style.animationDuration = `${animationDuration}s`;
+                note.style.animationDelay = `${animationDelay}s`;
+                note.style.fontSize = `${fontSize}rem`;
+                
+                silenceContainer.appendChild(note);
+            }
+        }
+
+        // Создаем свет в библиотечной сцене
+        function createLibrarySceneLights() {
+            const libraryLightScene = document.getElementById('library-light-scene');
+            if (!libraryLightScene) return;
+            
+            const lightCount = 3; // Количество лучей света
+            
+            for (let i = 0; i < lightCount; i++) {
+                const lightRay = document.createElement('div');
+                lightRay.style.position = 'absolute';
+                lightRay.style.width = '2px';
+                lightRay.style.height = '60px';
+                lightRay.style.background = 'linear-gradient(to bottom, transparent, rgba(212, 165, 116, 0.5), transparent)';
+                lightRay.style.opacity = '0';
+                lightRay.style.left = `${30 + i * 20}%`;
+                lightRay.style.top = '0';
+                lightRay.style.animation = `lightRayFade 3s infinite ease-in-out ${i * 0.5}s`;
+                
+                libraryLightScene.appendChild(lightRay);
+            }
+            
+            // Добавляем ключевые кадры для анимации лучей
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes lightRayFade {
+                    0%, 100% { opacity: 0; transform: translateY(0); }
+                    50% { opacity: 0.7; transform: translateY(20px); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Интерактивные элементы
+        const silenceInteractive = document.getElementById('silence-interactive');
+        const bookInteractive = document.getElementById('book-interactive');
+        const windowInteractive = document.getElementById('window-interactive');
+        const poetryWindow = document.getElementById('poetry-window');
+        const overlay = document.getElementById('overlay');
+        const closePoetry = document.getElementById('close-poetry');
+        const silenceFill = document.getElementById('silence-fill');
+        const poetryMoment = document.getElementById('poetry-moment');
+        
+        silenceInteractive.addEventListener('click', openPoetryWindow);
+        bookInteractive.addEventListener('click', openPoetryWindow);
+        windowInteractive.addEventListener('click', openPoetryWindow);
+        poetryMoment.addEventListener('click', openPoetryWindow);
+        
+        function openPoetryWindow() {
+            poetryWindow.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Анимация интерактивных элементов
+            silenceInteractive.style.transform = 'translateY(-15px) scale(1.2)';
+            silenceInteractive.style.backgroundColor = 'rgba(160, 160, 192, 0.3)';
+            bookInteractive.style.transform = 'scale(1.3) rotate(5deg)';
+            bookInteractive.style.boxShadow = '0 15px 30px rgba(212, 165, 116, 0.5)';
+            windowInteractive.style.transform = 'scale(1.2)';
+            windowInteractive.style.borderColor = '#d4a574';
+            
+            // Анимация заполнения шкалы тишины
+            setTimeout(() => {
+                silenceFill.style.width = '70%';
+            }, 500);
+            
+            // Создаем эффект тишины (волны)
+            const silenceContainer = document.getElementById('silence-effect');
+            for (let i = 0; i < 3; i++) {
+                const wave = document.createElement('div');
+                wave.classList.add('silence-wave');
+                
+                wave.style.left = '50%';
+                wave.style.top = '50%';
+                wave.style.animationDuration = '3s';
+                wave.style.width = '200px';
+                wave.style.height = '200px';
+                wave.style.opacity = '0.2';
+                wave.style.zIndex = '102';
+                wave.style.borderColor = '#d4a574';
+                
+                silenceContainer.appendChild(wave);
+                
+                setTimeout(() => {
+                    wave.remove();
+                }, 3000);
+            }
+        }
+        
+        closePoetry.addEventListener('click', closePoetryWindow);
+        overlay.addEventListener('click', closePoetryWindow);
+        
+        function closePoetryWindow() {
+            poetryWindow.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Возвращаем элементы в исходное состояние
+            silenceInteractive.style.transform = '';
+            silenceInteractive.style.backgroundColor = '';
+            bookInteractive.style.transform = '';
+            bookInteractive.style.boxShadow = '';
+            windowInteractive.style.transform = '';
+            windowInteractive.style.borderColor = '';
+            silenceFill.style.width = '0%';
+        }
+
+        // Моменты тишины
+        document.querySelectorAll('.silent-moment').forEach(moment => {
+            moment.addEventListener('click', function() {
+                this.style.backgroundColor = 'rgba(160, 160, 192, 0.15)';
+                this.style.borderColor = '#a0a0c0';
+                this.style.transform = 'translateY(-10px) scale(1.05)';
+                
+                // Создаем волны тишины
+                for (let i = 0; i < 3; i++) {
+                    const wave = document.createElement('div');
+                    wave.style.position = 'absolute';
+                    wave.style.top = '50%';
+                    wave.style.left = '50%';
+                    wave.style.transform = 'translate(-50%, -50%)';
+                    wave.style.width = '0px';
+                    wave.style.height = '0px';
+                    wave.style.border = '1px solid rgba(160, 160, 192, 0.3)';
+                    wave.style.borderRadius = '50%';
+                    wave.style.opacity = '0';
+                    wave.style.zIndex = '-1';
+                    
+                    this.appendChild(wave);
+                    
+                    setTimeout(() => {
+                        wave.style.transition = 'all 1.5s ease';
+                        wave.style.width = '200px';
+                        wave.style.height = '200px';
+                        wave.style.opacity = '0.5';
+                    }, i * 200);
+                    
+                    setTimeout(() => {
+                        wave.style.opacity = '0';
+                        setTimeout(() => {
+                            wave.remove();
+                        }, 1500);
+                    }, 1500 + i * 200);
+                }
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                    this.style.borderColor = '';
+                    this.style.transform = '';
+                }, 1500);
+                
+                // Подсвечиваем интерактивную тишину
+                if (!poetryWindow.classList.contains('active')) {
+                    silenceInteractive.style.boxShadow = '0 0 25px rgba(160, 160, 192, 0.6)';
+                    setTimeout(() => {
+                        silenceInteractive.style.boxShadow = '';
+                    }, 1000);
+                }
+            });
+        });
+
+        // Моменты поэзии
+        poetryMoment.addEventListener('click', function() {
+            this.style.backgroundColor = 'rgba(212, 165, 116, 0.2)';
+            this.style.borderLeftColor = '#d4a574';
+            this.style.borderRightColor = '#a0a0c0';
+            this.style.transform = 'translateY(-10px) scale(1.05)';
+            
+            // Эффект мерцания текста
+            const poemText = this.querySelector('.poem-text');
+            const originalColor = poemText.style.color;
+            
+            let flickerCount = 0;
+            const flickerInterval = setInterval(() => {
+                poemText.style.color = poemText.style.color === 'var(--library-amber)' ? '#ffd166' : 'var(--library-amber)';
+                flickerCount++;
+                
+                if (flickerCount > 8) {
+                    clearInterval(flickerInterval);
+                    poemText.style.color = originalColor;
+                }
+            }, 150);
+            
+            // Создаем летающие буквы
+            const text = poemText.textContent;
+            const letters = text.split('');
+            
+            letters.forEach((letter, index) => {
+                if (letter.trim() !== '') {
+                    const flyingLetter = document.createElement('span');
+                    flyingLetter.textContent = letter;
+                    flyingLetter.style.position = 'absolute';
+                    flyingLetter.style.color = 'var(--library-amber)';
+                    flyingLetter.style.fontSize = '1.5rem';
+                    flyingLetter.style.opacity = '0';
+                    flyingLetter.style.left = `${Math.random() * 100}%`;
+                    flyingLetter.style.top = `${Math.random() * 100}%`;
+                    flyingLetter.style.animation = `flyLetter 2s ease ${index * 0.05}s`;
+                    
+                    this.appendChild(flyingLetter);
+                    
+                    setTimeout(() => {
+                        flyingLetter.remove();
+                    }, 2000);
+                }
+            });
+            
+            // Добавляем ключевые кадры для анимации букв
+            if (!document.getElementById('flyLetterAnimation')) {
+                const style = document.createElement('style');
+                style.id = 'flyLetterAnimation';
+                style.textContent = `
+                    @keyframes flyLetter {
+                        0% { opacity: 0; transform: translate(0, 0) scale(1); }
+                        20% { opacity: 1; transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px) scale(1.5); }
+                        100% { opacity: 0; transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px) scale(0.5); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            setTimeout(() => {
+                this.style.backgroundColor = '';
+                this.style.borderLeftColor = '';
+                this.style.borderRightColor = '';
+                this.style.transform = '';
+            }, 2000);
+        });
+
+        // Диалоги
+        document.querySelectorAll('.dialogue').forEach(dialogue => {
+            dialogue.addEventListener('click', function() {
+                const voice = this.getAttribute('data-voice');
+                const isSilence = this.classList.contains('silence');
+                const isLibrary = this.classList.contains('library');
+                const isUnderstanding = this.classList.contains('understanding');
+                
+                // Разные цвета для разных типов диалогов
+                if (isSilence) {
+                    this.style.backgroundColor = 'rgba(160, 160, 192, 0.2)';
+                    this.style.borderLeftColor = '#a0a0c0';
+                    this.style.boxShadow = '0 0 15px rgba(160, 160, 192, 0.3)';
+                    
+                    // Эффект тишины (исчезновение звука)
+                    this.style.animation = 'silencePulse 0.8s ease';
+                } else if (isLibrary) {
+                    this.style.backgroundColor = 'rgba(212, 165, 116, 0.2)';
+                    this.style.borderLeftColor = '#d4a574';
+                    this.style.boxShadow = '0 0 15px rgba(212, 165, 116, 0.3)';
+                    
+                    // Эффект перелистывания страниц
+                    const pageFlip = document.createElement('div');
+                    pageFlip.innerHTML = '<i class="fas fa-book" style="color: #d4a574;"></i>';
+                    pageFlip.style.position = 'absolute';
+                    pageFlip.style.top = '50%';
+                    pageFlip.style.left = '50%';
+                    pageFlip.style.transform = 'translate(-50%, -50%) scale(0)';
+                    pageFlip.style.fontSize = '2rem';
+                    pageFlip.style.opacity = '0';
+                    pageFlip.style.zIndex = '1';
+                    
+                    this.appendChild(pageFlip);
+                    
+                    setTimeout(() => {
+                        pageFlip.style.transition = 'all 0.5s ease';
+                        pageFlip.style.opacity = '0.7';
+                        pageFlip.style.transform = 'translate(-50%, -50%) scale(1)';
+                    }, 50);
+                    
+                    setTimeout(() => {
+                        pageFlip.style.opacity = '0';
+                        pageFlip.style.transform = 'translate(-50%, -50%) scale(0)';
+                        setTimeout(() => {
+                            pageFlip.remove();
+                        }, 500);
+                    }, 800);
+                } else if (isUnderstanding) {
+                    this.style.backgroundColor = 'rgba(107, 163, 255, 0.2)';
+                    this.style.borderLeftColor = '#6ba3ff';
+                    this.style.boxShadow = '0 0 15px rgba(107, 163, 255, 0.3)';
+                    
+                    // Эффект понимания (связь)
+                    const connection = document.createElement('div');
+                    connection.style.position = 'absolute';
+                    connection.style.top = '0';
+                    connection.style.left = '0';
+                    connection.style.width = '100%';
+                    connection.style.height = '100%';
+                    connection.style.background = 'radial-gradient(circle at center, rgba(107, 163, 255, 0.3), transparent 70%)';
+                    connection.style.borderRadius = '8px';
+                    connection.style.opacity = '0';
+                    connection.style.zIndex = '-1';
+                    
+                    this.appendChild(connection);
+                    
+                    setTimeout(() => {
+                        connection.style.transition = 'opacity 0.5s ease';
+                        connection.style.opacity = '1';
+                    }, 50);
+                    
+                    setTimeout(() => {
+                        connection.style.opacity = '0';
+                        setTimeout(() => {
+                            connection.remove();
+                        }, 500);
+                    }, 800);
+                }
+                
+                // Анимация
+                this.style.transform = 'translateX(10px)';
+                
+                setTimeout(() => {
+                    this.style.transform = 'translateX(5px)';
+                }, 150);
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                    this.style.borderLeftColor = '';
+                    this.style.boxShadow = '';
+                    this.style.transform = '';
+                    this.style.animation = '';
+                }, 1000);
+            });
+        });
+
+        // Плавное появление контента
+        document.addEventListener('DOMContentLoaded', function() {
+            createSilenceEffect();
+            createLibrarySceneLights();
+            
+            const content = document.querySelector('.content');
+            const decoration = document.querySelector('.chapter-decoration');
+            
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(20px)';
+            decoration.style.opacity = '0';
+            
+            setTimeout(() => {
+                content.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+                
+                decoration.style.transition = 'opacity 1s ease 0.3s';
+                decoration.style.opacity = '1';
+            }, 300);
+            
+            // Появление интерактивных элементов с задержкой
+            setTimeout(() => {
+                // Тишина
+                silenceInteractive.style.opacity = '0';
+                silenceInteractive.style.transform = 'translateY(20px) scale(0.8)';
+                silenceInteractive.style.display = 'flex';
+                
+                // Книга
+                bookInteractive.style.opacity = '0';
+                bookInteractive.style.transform = 'scale(0.8) translateY(20px)';
+                bookInteractive.style.display = 'block';
+                
+                // Окно
+                windowInteractive.style.opacity = '0';
+                windowInteractive.style.transform = 'scale(0.8) translateY(20px)';
+                windowInteractive.style.display = 'block';
+                
+                setTimeout(() => {
+                    silenceInteractive.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    bookInteractive.style.transition = 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s';
+                    windowInteractive.style.transition = 'opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s';
+                    
+                    silenceInteractive.style.opacity = '1';
+                    silenceInteractive.style.transform = 'translateY(0) scale(1)';
+                    
+                    bookInteractive.style.opacity = '1';
+                    bookInteractive.style.transform = 'scale(1) translateY(0)';
+                    
+                    windowInteractive.style.opacity = '1';
+                    windowInteractive.style.transform = 'scale(1) translateY(0)';
+                }, 500);
+            }, 1500);
+            
+            // Последовательное появление текстовых элементов
+            const textElements = document.querySelectorAll('.dialogue, .silent-moment, .poetry-moment');
+            textElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(-15px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateX(0)';
+                }, 500 + (index * 50));
+            });
+            
+            // Анимация декорации
+            const readingSilhouettes = document.querySelectorAll('.reading-silhouette');
+            const bookPiles = document.querySelectorAll('.book-pile');
+            const sharedLight = document.querySelector('.shared-light');
+            
+            readingSilhouettes.forEach(sil => {
+                sil.style.opacity = '0';
+                sil.style.transform = 'translateY(20px)';
+            });
+            
+            bookPiles.forEach(pile => {
+                pile.style.opacity = '0';
+                pile.style.transform = 'translateY(20px)';
+            });
+            
+            sharedLight.style.opacity = '0';
+            sharedLight.style.width = '0';
+            sharedLight.style.height = '0';
+            
+            setTimeout(() => {
+                readingSilhouettes.forEach((sil, index) => {
+                    sil.style.transition = `opacity 1s ease ${0.5 + index * 0.3}s, transform 1s ease ${0.5 + index * 0.3}s`;
+                    sil.style.opacity = '0.6';
+                    sil.style.transform = '';
+                });
+                
+                bookPiles.forEach((pile, index) => {
+                    pile.style.transition = `opacity 1s ease ${0.8 + index * 0.2}s, transform 1s ease ${0.8 + index * 0.2}s`;
+                    pile.style.opacity = '0.6';
+                    pile.style.transform = '';
+                });
+                
+                sharedLight.style.transition = 'opacity 2s ease 1.5s, width 2s ease 1.5s, height 2s ease 1.5s';
+                sharedLight.style.opacity = '0.2';
+                sharedLight.style.width = '120px';
+                sharedLight.style.height = '60px';
+            }, 800);
+            
+            // Интерактивность для сцены библиотеки
+            const libraryScene = document.querySelector('.library-scene');
+            libraryScene.addEventListener('click', function() {
+                const silhs = this.querySelectorAll('.reading-silhouette');
+                const light = this.querySelector('.shared-light');
+                const piles = this.querySelectorAll('.book-pile');
+                
+                // Анимация силуэтов (сближение)
+                silhs.forEach(silh => {
+                    silh.style.opacity = '0.8';
+                    silh.style.backgroundColor = 'rgba(212, 165, 116, 0.7)';
+                });
+                
+                // Усиление общего света
+                light.style.width = '140px';
+                light.style.height = '70px';
+                light.style.opacity = '0.4';
+                light.style.background = 'radial-gradient(ellipse, rgba(212, 165, 116, 0.3) 0%, transparent 70%)';
+                
+                // Анимация книг
+                piles.forEach((pile, index) => {
+                    pile.style.transform = `translateY(${-5 - index * 2}px)`;
+                    pile.style.backgroundColor = 'rgba(255, 209, 102, 0.7)';
+                });
+                
+                // Создаем летающие страницы
+                for (let i = 0; i < 5; i++) {
+                    const page = document.createElement('div');
+                    page.style.position = 'absolute';
+                    page.style.width = '15px';
+                    page.style.height = '20px';
+                    page.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+                    page.style.borderRadius = '1px';
+                    page.style.opacity = '0';
+                    page.style.left = `${30 + i * 10}%`;
+                    page.style.top = '50%';
+                    page.style.transform = 'rotate(45deg)';
+                    page.style.animation = `floatPage 2s ease ${i * 0.2}s`;
+                    
+                    this.appendChild(page);
+                    
+                    setTimeout(() => {
+                        page.remove();
+                    }, 2000);
+                }
+                
+                // Добавляем ключевые кадры для анимации страниц
+                if (!document.getElementById('floatPageAnimation')) {
+                    const style = document.createElement('style');
+                    style.id = 'floatPageAnimation';
+                    style.textContent = `
+                        @keyframes floatPage {
+                            0% { opacity: 0; transform: rotate(45deg) translateY(0); }
+                            20% { opacity: 0.8; }
+                            100% { opacity: 0; transform: rotate(45deg) translateY(-80px); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                setTimeout(() => {
+                    silhs.forEach(silh => {
+                        silh.style.opacity = '0.6';
+                        silh.style.backgroundColor = '';
+                    });
+                    
+                    light.style.width = '120px';
+                    light.style.height = '60px';
+                    light.style.opacity = '0.2';
+                    light.style.background = '';
+                    
+                    piles.forEach((pile, index) => {
+                        pile.style.transform = '';
+                        pile.style.backgroundColor = '';
+                    });
+                }, 1500);
+                
+                // Показываем окно с поэзией
+                setTimeout(() => {
+                    if (!poetryWindow.classList.contains('active')) {
+                        openPoetryWindow();
+                    }
+                }, 800);
+            });
+        });
+    </script>
+</body>
+</html>

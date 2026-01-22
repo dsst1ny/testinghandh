@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лишь один шаг | Глава 11</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Segoe UI', serif;
+        }
+
+        :root {
+            --deep-purple: #1a102b;
+            --medium-purple: #2d1b4e;
+            --accent-purple: #6d3dc3;
+            --light-purple: #9d7bd1;
+            --text-color: #f0e6ff;
+            --step-gold: #ffd166;
+            --heartbeat-pink: #ff6b8b;
+            --closeness-blue: #6ba3ff;
+            --rain-gray: #8a8aa3;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            background-color: var(--deep-purple);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(45, 27, 78, 0.7) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(255, 209, 102, 0.1) 0%, transparent 30%);
+            line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Эффект шагов */
+        .steps-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.05;
+            overflow: hidden;
+        }
+
+        .step-path {
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, var(--step-gold), transparent);
+            opacity: 0;
+            animation: stepForward 10s infinite ease-in-out;
+        }
+
+        @keyframes stepForward {
+            0%, 100% { opacity: 0; transform: translateY(0) rotate(0deg); }
+            10%, 90% { opacity: 0.3; }
+            50% { opacity: 0.5; transform: translateY(-40px) rotate(5deg); }
+        }
+
+        /* Эффект приближения */
+        .closeness-effect {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 1px solid var(--closeness-blue);
+            opacity: 0;
+            animation: closenessPulse 6s infinite ease-in-out;
+        }
+
+        @keyframes closenessPulse {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 0.2; transform: scale(1); }
+        }
+
+        /* Эффект дождя за окном */
+        .window-rain {
+            position: absolute;
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, transparent, var(--rain-gray), transparent);
+            opacity: 0;
+            animation: windowRainFall 3s infinite linear;
+        }
+
+        @keyframes windowRainFall {
+            to {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(157, 123, 209, 0.2);
+            position: relative;
+        }
+
+        .chapter-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-purple);
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+
+        .chapter-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--step-gold), transparent);
+        }
+
+        .book-title {
+            font-size: 1rem;
+            color: var(--accent-purple);
+            opacity: 0.8;
+            font-weight: 400;
+            margin-top: 1rem;
+        }
+
+        .content {
+            background-color: rgba(45, 27, 78, 0.75);
+            padding: 2.8rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(157, 123, 209, 0.15);
+            min-height: 60vh;
+            font-size: 1.15rem;
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        .content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--step-gold), var(--closeness-blue), transparent);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .content p {
+            margin-bottom: 1.8rem;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .internal-conflict {
+            font-style: italic;
+            color: var(--step-gold);
+            margin-left: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--step-gold);
+            opacity: 0.9;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .internal-conflict:hover {
+            color: var(--heartbeat-pink);
+            border-left-color: var(--heartbeat-pink);
+            transform: translateX(5px);
+            background-color: rgba(255, 209, 102, 0.05);
+        }
+
+        .breakthrough-moment {
+            background-color: rgba(107, 163, 255, 0.1);
+            padding: 1.8rem;
+            border-radius: 12px;
+            margin: 2.5rem 0;
+            border-left: 5px solid var(--closeness-blue);
+            border-right: 5px solid var(--heartbeat-pink);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .breakthrough-moment:hover {
+            background-color: rgba(107, 163, 255, 0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(107, 163, 255, 0.2);
+        }
+
+        .breakthrough-moment::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 209, 102, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .breakthrough-moment:hover::before {
+            opacity: 1;
+        }
+
+        .dialogue {
+            margin: 1.8rem 0 1.8rem 2rem;
+            padding: 1.2rem;
+            background-color: rgba(109, 61, 195, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-purple);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dialogue:hover {
+            background-color: rgba(109, 61, 195, 0.15);
+            transform: translateX(5px);
+        }
+
+        .dialogue.fear {
+            border-left-color: var(--step-gold);
+            background-color: rgba(255, 209, 102, 0.1);
+        }
+
+        .dialogue.fear:hover {
+            background-color: rgba(255, 209, 102, 0.15);
+        }
+
+        .dialogue.admission {
+            border-left-color: var(--heartbeat-pink);
+            background-color: rgba(255, 107, 139, 0.1);
+        }
+
+        .dialogue.admission:hover {
+            background-color: rgba(255, 107, 139, 0.15);
+        }
+
+        .dialogue.together {
+            border-left-color: var(--closeness-blue);
+            background-color: rgba(107, 163, 255, 0.1);
+        }
+
+        .dialogue.together:hover {
+            background-color: rgba(107, 163, 255, 0.15);
+        }
+
+        .character-name {
+            color: var(--accent-purple);
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        /* Интерактивный шаг */
+        .step-interactive {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 80px;
+            height: 40px;
+            background: linear-gradient(90deg, var(--step-gold), var(--heartbeat-pink));
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 209, 102, 0.4);
+            overflow: hidden;
+        }
+
+        .step-interactive:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(255, 107, 139, 0.5);
+        }
+
+        .step-print {
+            width: 25px;
+            height: 35px;
+            background-color: rgba(26, 16, 43, 0.8);
+            border-radius: 10px;
+            position: relative;
+            transform: rotate(10deg);
+        }
+
+        .step-print::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 15px;
+            height: 25px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+
+        /* Интерактивные сердца */
+        .hearts-interactive {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background-color: rgba(255, 107, 139, 0.2);
+            border: 2px solid var(--heartbeat-pink);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 107, 139, 0.3);
+        }
+
+        .hearts-interactive:hover {
+            transform: scale(1.2);
+            background-color: rgba(255, 107, 139, 0.3);
+            box-shadow: 0 8px 25px rgba(255, 107, 139, 0.4);
+        }
+
+        .heart-pair {
+            position: relative;
+            width: 40px;
+            height: 40px;
+        }
+
+        .heart-left, .heart-right {
+            position: absolute;
+            color: var(--heartbeat-pink);
+            font-size: 1.5rem;
+            animation: heartFloat 2s infinite ease-in-out;
+        }
+
+        .heart-left {
+            left: 0;
+            top: 0;
+            animation-delay: 0s;
+        }
+
+        .heart-right {
+            right: 0;
+            bottom: 0;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes heartFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Окно с прорывом */
+        .breakthrough-window {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            max-width: 90%;
+            background-color: rgba(26, 16, 43, 0.97);
+            color: var(--text-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            z-index: 101;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--closeness-blue);
+            backdrop-filter: blur(10px);
+            line-height: 1.8;
+        }
+
+        .breakthrough-window.active {
+            display: block;
+            animation: revealBreakthrough 0.6s ease;
+        }
+
+        @keyframes revealBreakthrough {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .distance-meter {
+            width: 100%;
+            height: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .distance-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--step-gold), var(--heartbeat-pink));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 2s ease;
+        }
+
+        .distance-markers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+        }
+
+        .marker {
+            width: 2px;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .marker.active {
+            background-color: var(--closeness-blue);
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .close-breakthrough {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--closeness-blue);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .close-breakthrough:hover {
+            color: var(--text-color);
+            background-color: rgba(107, 163, 255, 0.2);
+        }
+
+        /* Область для декоративного элемента главы */
+        .chapter-decoration {
+            text-align: center;
+            margin: 2.5rem 0;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .window-scene {
+            position: relative;
+            width: 300px;
+            height: 100px;
+            border: 3px solid var(--rain-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #1a102b, #2d1b4e);
+        }
+
+        .window-rain-scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .silhouettes {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .silhouette {
+            width: 25px;
+            height: 45px;
+            background-color: rgba(157, 123, 209, 0.6);
+            border-radius: 15px 15px 5px 5px;
+            position: relative;
+        }
+
+        .silhouette.left {
+            transform: translateX(-10px);
+        }
+
+        .silhouette.right {
+            transform: translateX(10px);
+        }
+
+        .silhouette::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 10px;
+            background-color: rgba(157, 123, 209, 0.8);
+            border-radius: 50%;
+        }
+
+        .connection-line {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--closeness-blue), transparent);
+            opacity: 0.5;
+            animation: connectionPulse 3s infinite alternate;
+        }
+
+        @keyframes connectionPulse {
+            0% { opacity: 0.3; width: 80px; }
+            100% { opacity: 0.7; width: 100px; }
+        }
+
+        .decoration-text {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--step-gold);
+            opacity: 0.8;
+            font-style: italic;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        /* Интерактивное окно */
+        .window-interactive {
+            position: fixed;
+            top: 100px;
+            right: 50px;
+            width: 80px;
+            height: 60px;
+            background: linear-gradient(to bottom, #2d1b4e, #1a102b);
+            border: 2px solid var(--rain-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 99;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .window-interactive:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(138, 138, 163, 0.4);
+            border-color: var(--closeness-blue);
+        }
+
+        .window-frame {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid var(--rain-gray);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .window-interactive:hover .window-frame {
+            border-color: var(--closeness-blue);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(157, 123, 209, 0.2);
+        }
+
+        .nav-btn {
+            background-color: var(--medium-purple);
+            color: var(--text-color);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(109, 61, 195, 0.3);
+            border-color: var(--light-purple);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .chapter-counter {
+            color: var(--light-purple);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--light-purple);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Анимация появления контента */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content, .chapter-decoration {
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .content {
+                padding: 1.8rem;
+            }
+            
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+            
+            .dialogue {
+                margin-left: 0.5rem;
+                padding: 1rem;
+            }
+            
+            .step-interactive, .hearts-interactive {
+                bottom: 20px;
+                width: 60px;
+                height: 60px;
+            }
+            
+            .step-interactive {
+                left: 20px;
+                width: 70px;
+                height: 35px;
+            }
+            
+            .hearts-interactive {
+                right: 20px;
+            }
+            
+            .window-interactive {
+                top: 80px;
+                right: 20px;
+                width: 60px;
+                height: 45px;
+            }
+            
+            .breakthrough-window {
+                width: 90%;
+                padding: 1.8rem;
+            }
+            
+            .window-scene {
+                width: 250px;
+                height: 90px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .chapter-counter {
+                order: -1;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффект шагов и приближения -->
+    <div class="steps-effect" id="steps-effect"></div>
+
+    <!-- Интерактивный шаг -->
+    <div class="step-interactive" id="step-interactive">
+        <div class="step-print"></div>
+    </div>
+
+    <!-- Интерактивные сердца -->
+    <div class="hearts-interactive" id="hearts-interactive">
+        <div class="heart-pair">
+            <i class="fas fa-heart heart-left"></i>
+            <i class="fas fa-heart heart-right"></i>
+        </div>
+    </div>
+
+    <!-- Интерактивное окно -->
+    <div class="window-interactive" id="window-interactive">
+        <div class="window-frame"></div>
+    </div>
+
+    <!-- Окно с прорывом -->
+    <div class="overlay" id="overlay"></div>
+    <div class="breakthrough-window" id="breakthrough-window">
+        <button class="close-breakthrough" id="close-breakthrough">×</button>
+        <h3 style="color: var(--closeness-blue); margin-bottom: 1.5rem; text-align: center;">Лишь один шаг</h3>
+        
+        <div style="margin-bottom: 1.5rem; padding: 1.5rem; background-color: rgba(107, 163, 255, 0.1); border-radius: 8px; border-left: 3px solid var(--closeness-blue);">
+            <p style="font-style: italic; color: var(--light-purple);">
+                "Они стоят на грани между одиночеством и близостью. 
+                Всего один шаг отделяет их от того, чтобы наконец 
+                признать то, что уже давно существует между ними."
+            </p>
+        </div>
+        
+        <div class="distance-meter">
+            <div class="distance-fill" id="distance-fill"></div>
+            <div class="distance-markers">
+                <div class="marker"></div>
+                <div class="marker"></div>
+                <div class="marker active"></div>
+                <div class="marker"></div>
+                <div class="marker"></div>
+            </div>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--rain-gray);">
+            <div>Одиночество</div>
+            <div>Признание</div>
+            <div style="color: var(--closeness-blue); font-weight: bold;">Прямо сейчас</div>
+            <div>Близость</div>
+            <div>Вместе</div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0;">
+            <div style="padding: 1rem; background-color: rgba(255, 209, 102, 0.1); border-radius: 8px; border: 1px solid var(--step-gold);">
+                <h4 style="color: var(--step-gold); margin-bottom: 0.5rem;">Страхи Харуки</h4>
+                <ul style="padding-left: 1.2rem; font-size: 0.9rem;">
+                    <li>Потерять точку опоры</li>
+                    <li>Быть непонятым</li>
+                    <li>Открыться и получить отказ</li>
+                    <li>Не справиться с чувствами</li>
+                </ul>
+            </div>
+            
+            <div style="padding: 1rem; background-color: rgba(255, 107, 139, 0.1); border-radius: 8px; border: 1px solid var(--heartbeat-pink);">
+                <h4 style="color: var(--heartbeat-pink); margin-bottom: 0.5rem;">Надежды Харуки</h4>
+                <ul style="padding-left: 1.2rem; font-size: 0.9rem;">
+                    <li>Взаимное понимание</li>
+                    <li>Возможность быть настоящим</li>
+                    <li>Совместное преодоление страхов</li>
+                    <li>Новое начало вместе</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--step-gold);">
+            <p style="font-size: 0.9rem; color: var(--step-gold); text-align: center; font-style: italic;">
+                Этот момент — последний барьер перед тем,<br>
+                как они смогут наконец увидеть друг друга без масок.
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="chapter-title">Лишь один шаг</h1>
+            <div class="book-title">Глава 11</div>
+        </header>
+
+        <main>
+            <!-- Украшение главы -->
+            <div class="chapter-decoration" id="decoration">
+                <div class="window-scene">
+                    <div class="window-rain-scene" id="window-rain-scene"></div>
+                    <div class="silhouettes">
+                        <div class="silhouette left"></div>
+                        <div class="silhouette right"></div>
+                    </div>
+                    <div class="connection-line"></div>
+                </div>
+                <div class="decoration-text">Вечер в школьном кабинете • Дождь за окном • Два силуэта в тишине</div>
+            </div>
+
+            <!-- Контент главы -->
+            <div class="content" id="content">
+                <p>Следующие несколько дней прошли почти одинаково, и Харуки это раздражало. Вроде бы всё как обычно — школьные коридоры, уроки, шумная толпа на переменах, но в его голове были только мысли о Харуке. Он не знал, когда это началось, но теперь каждая её фраза, каждый взгляд становились для него чем-то важным. И, наверное, это было странно, он, который всегда избегал близких отношений, вдруг начал чувствовать, что не может избавиться от мысли о ней.</p>
+                
+                <p>Она всё так же была рядом, её взгляд иногда сталкивался с его, но как только он пытался поймать этот момент, она тут же отворачивалась. В этих её действиях было что-то обыденное, что-то похожее на игру. Но игра была не в том, что она притворялась. Она просто не знала, как быть с этим чувством, как отреагировать на то, что происходило между ними.</p>
+                
+                <p>Вечер в школе.</p>
+                
+                <p>Вечером, после очередных занятий, Харуки сидел в кабинете, всё ещё пытаясь отыскать свою работу в суматохе на столе, когда Харука зашла в комнату. Это было неожиданно, её часто не было в такие часы, и она обычно уходила раньше.</p>
+                
+                <div class="dialogue fear" data-voice="haruki">
+                    <p><span class="character-name">— Ты что-то забыла?</span> — спросил он, когда увидел её.</p>
+                </div>
+                
+                <div class="dialogue fear" data-voice="haruka">
+                    <p><span class="character-name">— Не забыла. Просто подумала, что могу провести немного времени в тишине.</span></p>
+                </div>
+                
+                <p>Она подошла к окну и встала у него, глядя на горизонт. Снова этот дождь, который по чуть-чуть начинал капать с неба. Казалось, он не собирался прекращаться.</p>
+                
+                <div class="dialogue fear" data-voice="haruka">
+                    <p><span class="character-name">— Тишина не всегда спасает.</span> — её голос был тихим, с оттенком задумчивости.</p>
+                </div>
+                
+                <p class="internal-conflict">Он не мог не заметить, как её слова звучат странно. И хотя они оба были наедине, ни один из них не решался произнести то, что толкало их сердца. Но в этом молчании было что-то большее, чем просто отсутствие слов.</p>
+                
+                <div class="dialogue admission" data-voice="haruki">
+                    <p><span class="character-name">— Зачем ты пришла?</span> — его вопрос был неожиданным для него самого. Он не хотел быть резким, но не знал, как иначе спросить. Он почувствовал, что её присутствие стало для него важным. Это было не просто любопытство. Он захотел её понять.</p>
+                </div>
+                
+                <p>Она повернулась к нему, и он увидел её глаза. Они были полны того самого чувства, которое и его беспокоило. Смешанное с неуверенностью и… беспокойством.</p>
+                
+                <div class="dialogue admission" data-voice="haruka">
+                    <p><span class="character-name">— Ты всё время молчишь.</span> — её голос дрогнул, но в нём не было упрёка.</p>
+                    <p><span class="character-name">— Почему ты не говоришь, что думаешь?</span></p>
+                </div>
+                
+                <p class="internal-conflict">Он замолчал. Не мог ответить. Он хотел сказать, что это не так просто. Что, если бы он сказал всё, что думал, то, возможно, она бы не поняла его. Что, если бы его чувства оказались ненужными, а тогда он бы совсем потерял свою точку опоры? Он боялся быть открытым.</p>
+                
+                <div class="dialogue fear" data-voice="haruki">
+                    <p><span class="character-name">— Ты не хочешь знать, что я думаю.</span> — всё, что он смог сказать, казалось неубедительным даже ему самому.</p>
+                </div>
+                
+                <p>Но она не сразу ответила. Она посмотрела на него с такой искренностью, что он почувствовал, как сердце сжалось.</p>
+                
+                <div class="dialogue admission" data-voice="haruka">
+                    <p><span class="character-name">— Ты не понимаешь. Ты всегда говоришь, что не хочешь открываться. Но, может, если бы ты это сделал, всё стало бы проще?</span> — её глаза сверкали, но не в ярости, а в каком-то неопределённом ожидании.</p>
+                </div>
+                
+                <p>Она сделала шаг ближе, и его дыхание сбилось. Так близко. Слишком близко. И эта тишина между ними стала тягостной.</p>
+                
+                <div class="dialogue admission" data-voice="haruka">
+                    <p><span class="character-name">— Ты тоже что-то скрываешь. Ты боишься.</span> — её слова были тихими, но он почувствовал, что они проникают в самую глубину.</p>
+                </div>
+                
+                <div class="dialogue admission" data-voice="haruki">
+                    <p><span class="character-name">— Да. Я боюсь.</span> — его голос был чуть выше, чем обычно. И тут он понял, что всё, что он говорил раньше, это не было правдой. Он действительно боялся. Он боялся потерять её, боялся того, что их чувства не найдут отклика, боялся открыться.</p>
+                </div>
+                
+                <p class="breakthrough-moment">В её глазах мелькнула улыбка. Она подошла ещё ближе и положила руку ему на плечо.</p>
+                
+                <div class="dialogue together" data-voice="haruka">
+                    <p><span class="character-name">— Я тоже боюсь. Мы оба боимся. Но, может быть, если бы мы перестали скрывать это…?</span></p>
+                </div>
+                
+                <p class="internal-conflict">Он замер. Его сердце билось сильнее. Она так близко. И он вдруг понял, что был на шаг от того, чтобы сказать ей, что чувствует. Он хотел ответить, но вместо этого молчал. В его груди всё сжалось, будто бы не было слов для того, чтобы объяснить, что происходило.</p>
+                
+                <p>И тогда она сделала ещё один шаг. Она немного наклонила голову, как бы ждала от него какого-то ответа.</p>
+                
+                <div class="dialogue together" data-voice="haruka">
+                    <p><span class="character-name">— Ты ведь не хочешь уходить, да?</span> — её слова были простыми, но в них была вся та же сложность, что и в их отношениях. Вопрос был не про слова, а про то, что они оба чувствовали.</p>
+                </div>
+                
+                <p>Он закрыл глаза на мгновение, как будто, если он откроет их, то не сможет скрыть всего, что накопилось. Он открыл их и взглянул на неё.</p>
+                
+                <div class="dialogue together" data-voice="haruki">
+                    <p><span class="character-name">— Нет, я не хочу уходить. Но я не знаю, что делать с этим.</span> — он наконец признался. Это было не громкое признание, но оно прозвучало так, как будто бы он снял с себя тяжёлую маску.</p>
+                </div>
+                
+                <p>Она не ответила, но улыбка на её лице стала немного шире, а глаза, в которых до этого была тень, теперь светились.</p>
+                
+                <div class="dialogue together" data-voice="haruka">
+                    <p><span class="character-name">— Тогда давай хотя бы попробуем понять это. Вместе.</span> — сказала она, и на её губах появилась лёгкая улыбка, но уже не та, что скрывала боль. Это была улыбка, которая говорила о чём-то новом, о чём-то, что было между ними, даже если они ещё не могли понять, что это.</p>
+                </div>
+            </div>
+
+            <!-- Навигация -->
+            <div class="nav-buttons">
+                <a href="chapter10.html" class="nav-btn" id="prev-btn">
+                    <i class="fas fa-arrow-left"></i> Глава 10: Недосказанные слова
+                </a>
+                
+                <div class="chapter-counter" id="chapter-counter">Глава 11</div>
+                
+                <a href="chapter12.html" class="nav-btn" id="next-btn">
+                    Следующая глава <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>© <span id="current-year">2023</span></p>
+    </footer>
+
+    <script>
+        // Устанавливаем текущий год в футере
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Создаем эффект шагов
+        function createStepsEffect() {
+            const stepsContainer = document.getElementById('steps-effect');
+            const stepCount = 12; // Количество шагов
+            
+            for (let i = 0; i < stepCount; i++) {
+                const step = document.createElement('div');
+                step.classList.add('step-path');
+                
+                // Случайные параметры
+                const left = Math.random() * 100;
+                const animationDuration = 8 + Math.random() * 4; // от 8 до 12 секунд
+                const animationDelay = Math.random() * 6; // задержка до 6 секунд
+                const height = 40 + Math.random() * 40; // от 40 до 80px
+                const rotation = -10 + Math.random() * 20; // от -10 до 10 градусов
+                
+                step.style.left = `${left}%`;
+                step.style.animationDuration = `${animationDuration}s`;
+                step.style.animationDelay = `${animationDelay}s`;
+                step.style.height = `${height}px`;
+                step.style.transform = `rotate(${rotation}deg)`;
+                
+                stepsContainer.appendChild(step);
+            }
+            
+            // Создаем эффект приближения
+            createClosenessEffect();
+            
+            // Создаем дождь за окном
+            createWindowRain();
+        }
+
+        // Создаем эффект приближения
+        function createClosenessEffect() {
+            const stepsContainer = document.getElementById('steps-effect');
+            const closenessCount = 6; // Количество кругов приближения
+            
+            for (let i = 0; i < closenessCount; i++) {
+                const closeness = document.createElement('div');
+                closeness.classList.add('closeness-effect');
+                
+                // Случайные параметры
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const animationDuration = 4 + Math.random() * 4; // от 4 до 8 секунд
+                const animationDelay = Math.random() * 5; // задержка до 5 секунд
+                const size = 100 + Math.random() * 150; // от 100 до 250px
+                
+                closeness.style.left = `${left}%`;
+                closeness.style.top = `${top}%`;
+                closeness.style.animationDuration = `${animationDuration}s`;
+                closeness.style.animationDelay = `${animationDelay}s`;
+                closeness.style.width = `${size}px`;
+                closeness.style.height = `${size}px`;
+                
+                stepsContainer.appendChild(closeness);
+            }
+        }
+
+        // Создаем дождь за окном
+        function createWindowRain() {
+            const windowRainScene = document.getElementById('window-rain-scene');
+            if (!windowRainScene) return;
+            
+            const rainCount = 30; // Количество капель
+            
+            for (let i = 0; i < rainCount; i++) {
+                const drop = document.createElement('div');
+                drop.classList.add('window-rain');
+                
+                // Случайные параметры
+                const left = Math.random() * 100;
+                const animationDuration = 1 + Math.random() * 2; // от 1 до 3 секунд
+                const animationDelay = Math.random() * 3; // задержка до 3 секунд
+                const height = 20 + Math.random() * 30; // от 20 до 50px
+                const opacity = 0.3 + Math.random() * 0.4; // от 0.3 до 0.7
+                
+                drop.style.left = `${left}%`;
+                drop.style.animationDuration = `${animationDuration}s`;
+                drop.style.animationDelay = `${animationDelay}s`;
+                drop.style.height = `${height}px`;
+                drop.style.opacity = opacity;
+                
+                windowRainScene.appendChild(drop);
+            }
+        }
+
+        // Интерактивный шаг
+        const stepInteractive = document.getElementById('step-interactive');
+        const heartsInteractive = document.getElementById('hearts-interactive');
+        const windowInteractive = document.getElementById('window-interactive');
+        const breakthroughWindow = document.getElementById('breakthrough-window');
+        const overlay = document.getElementById('overlay');
+        const closeBreakthrough = document.getElementById('close-breakthrough');
+        const distanceFill = document.getElementById('distance-fill');
+        
+        stepInteractive.addEventListener('click', openBreakthroughWindow);
+        heartsInteractive.addEventListener('click', openBreakthroughWindow);
+        windowInteractive.addEventListener('click', openBreakthroughWindow);
+        
+        function openBreakthroughWindow() {
+            breakthroughWindow.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Анимация элементов
+            stepInteractive.style.transform = 'translateY(-15px) scale(1.2)';
+            heartsInteractive.style.transform = 'scale(1.3)';
+            windowInteractive.style.transform = 'scale(1.2)';
+            windowInteractive.style.borderColor = '#6ba3ff';
+            
+            // Анимация заполнения шкалы дистанции
+            setTimeout(() => {
+                distanceFill.style.width = '65%';
+            }, 500);
+            
+            // Создаем дополнительные шаги
+            const stepsContainer = document.getElementById('steps-effect');
+            for (let i = 0; i < 5; i++) {
+                const step = document.createElement('div');
+                step.classList.add('step-path');
+                
+                step.style.left = `${20 + i * 15}%`;
+                step.style.animationDuration = '2s';
+                step.style.height = '50px';
+                step.style.opacity = '0.6';
+                step.style.zIndex = '102';
+                
+                stepsContainer.appendChild(step);
+                
+                setTimeout(() => {
+                    step.remove();
+                }, 2000);
+            }
+        }
+        
+        closeBreakthrough.addEventListener('click', closeBreakthroughWindow);
+        overlay.addEventListener('click', closeBreakthroughWindow);
+        
+        function closeBreakthroughWindow() {
+            breakthroughWindow.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Возвращаем элементы в исходное состояние
+            stepInteractive.style.transform = '';
+            heartsInteractive.style.transform = '';
+            windowInteractive.style.transform = '';
+            windowInteractive.style.borderColor = '';
+            distanceFill.style.width = '0%';
+        }
+
+        // Внутренние конфликты
+        document.querySelectorAll('.internal-conflict').forEach(conflict => {
+            conflict.addEventListener('click', function() {
+                this.style.backgroundColor = 'rgba(255, 209, 102, 0.15)';
+                this.style.borderLeftColor = '#ffd166';
+                this.style.transform = 'translateX(10px) scale(1.02)';
+                
+                // Создаем эффект шага
+                const originalColor = this.style.color;
+                
+                setTimeout(() => {
+                    this.style.transform = 'translateX(5px) scale(1)';
+                }, 150);
+                
+                // Создаем отпечаток шага
+                const stepPrint = document.createElement('div');
+                stepPrint.style.position = 'absolute';
+                stepPrint.style.bottom = '-15px';
+                stepPrint.style.right = '20px';
+                stepPrint.style.width = '20px';
+                stepPrint.style.height = '30px';
+                stepPrint.style.backgroundColor = 'rgba(255, 209, 102, 0.3)';
+                stepPrint.style.borderRadius = '8px';
+                stepPrint.style.opacity = '0';
+                stepPrint.style.transform = 'rotate(10deg)';
+                
+                this.appendChild(stepPrint);
+                
+                setTimeout(() => {
+                    stepPrint.style.transition = 'opacity 0.3s ease';
+                    stepPrint.style.opacity = '0.7';
+                }, 100);
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                    this.style.borderLeftColor = '';
+                    this.style.transform = '';
+                    stepPrint.style.opacity = '0';
+                    setTimeout(() => {
+                        stepPrint.remove();
+                    }, 300);
+                }, 1000);
+                
+                // Показываем подсказку о шаге
+                if (!breakthroughWindow.classList.contains('active')) {
+                    stepInteractive.style.boxShadow = '0 0 25px rgba(255, 209, 102, 0.6)';
+                    setTimeout(() => {
+                        stepInteractive.style.boxShadow = '';
+                    }, 1000);
+                }
+            });
+        });
+
+        // Моменты прорыва
+        document.querySelectorAll('.breakthrough-moment').forEach(moment => {
+            moment.addEventListener('click', function() {
+                this.style.backgroundColor = 'rgba(107, 163, 255, 0.2)';
+                this.style.borderLeftColor = '#6ba3ff';
+                this.style.borderRightColor = '#ff6b8b';
+                this.style.transform = 'translateY(-10px) scale(1.05)';
+                
+                // Эффект прорыва
+                const originalTransform = this.style.transform;
+                
+                // Создаем эффект соединения
+                const rect = this.getBoundingClientRect();
+                const connection = document.createElement('div');
+                connection.style.position = 'fixed';
+                connection.style.top = `${rect.top + rect.height/2}px`;
+                connection.style.left = '50%';
+                connection.style.transform = 'translateX(-50%)';
+                connection.style.width = '200px';
+                connection.style.height = '2px';
+                connection.style.background = 'linear-gradient(90deg, var(--step-gold), var(--heartbeat-pink), var(--closeness-blue))';
+                connection.style.zIndex = '99';
+                connection.style.opacity = '0';
+                connection.style.animation = 'connectionPulse 1.5s ease';
+                
+                document.body.appendChild(connection);
+                
+                setTimeout(() => {
+                    this.style.transform = 'translateY(-8px) scale(1.03)';
+                }, 150);
+                
+                // Создаем сердечки
+                for (let i = 0; i < 3; i++) {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '<i class="fas fa-heart" style="color: #ff6b8b;"></i>';
+                    heart.style.position = 'absolute';
+                    heart.style.top = `${Math.random() * 100}%`;
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.opacity = '0';
+                    heart.style.transform = 'scale(0)';
+                    heart.style.animation = `heartFloat 1.5s ease ${i * 0.2}s`;
+                    
+                    this.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 1500);
+                }
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                    this.style.borderLeftColor = '';
+                    this.style.borderRightColor = '';
+                    this.style.transform = '';
+                    connection.remove();
+                }, 1000);
+            });
+        });
+
+        // Диалоги
+        document.querySelectorAll('.dialogue').forEach(dialogue => {
+            dialogue.addEventListener('click', function() {
+                const voice = this.getAttribute('data-voice');
+                const isFear = this.classList.contains('fear');
+                const isAdmission = this.classList.contains('admission');
+                const isTogether = this.classList.contains('together');
+                
+                // Разные цвета для разных типов диалогов
+                if (isFear) {
+                    this.style.backgroundColor = 'rgba(255, 209, 102, 0.2)';
+                    this.style.borderLeftColor = '#ffd166';
+                    this.style.boxShadow = '0 0 15px rgba(255, 209, 102, 0.3)';
+                    
+                    // Эффект страха (пульсация)
+                    this.style.animation = 'closenessPulse 0.6s ease';
+                } else if (isAdmission) {
+                    this.style.backgroundColor = 'rgba(255, 107, 139, 0.2)';
+                    this.style.borderLeftColor = '#ff6b8b';
+                    this.style.boxShadow = '0 0 15px rgba(255, 107, 139, 0.3)';
+                    
+                    // Эффект признания (мерцание)
+                    const originalOpacity = this.style.opacity;
+                    let flickerCount = 0;
+                    const flickerInterval = setInterval(() => {
+                        this.style.opacity = this.style.opacity === '0.9' ? '1' : '0.9';
+                        flickerCount++;
+                        if (flickerCount > 6) {
+                            clearInterval(flickerInterval);
+                            this.style.opacity = originalOpacity;
+                        }
+                    }, 100);
+                } else if (isTogether) {
+                    this.style.backgroundColor = 'rgba(107, 163, 255, 0.2)';
+                    this.style.borderLeftColor = '#6ba3ff';
+                    this.style.boxShadow = '0 0 15px rgba(107, 163, 255, 0.3)';
+                    
+                    // Эффект единения (свечение)
+                    const glow = document.createElement('div');
+                    glow.style.position = 'absolute';
+                    glow.style.top = '0';
+                    glow.style.left = '0';
+                    glow.style.width = '100%';
+                    glow.style.height = '100%';
+                    glow.style.background = 'radial-gradient(circle at center, rgba(107, 163, 255, 0.3), transparent 70%)';
+                    glow.style.borderRadius = '8px';
+                    glow.style.opacity = '0';
+                    glow.style.zIndex = '-1';
+                    
+                    this.appendChild(glow);
+                    
+                    setTimeout(() => {
+                        glow.style.transition = 'opacity 0.3s ease';
+                        glow.style.opacity = '1';
+                    }, 50);
+                    
+                    setTimeout(() => {
+                        glow.style.opacity = '0';
+                        setTimeout(() => {
+                            glow.remove();
+                        }, 300);
+                    }, 500);
+                } else if (voice === 'haruka') {
+                    this.style.backgroundColor = 'rgba(255, 157, 92, 0.15)';
+                    this.style.borderLeftColor = '#ff9d5c';
+                } else if (voice === 'haruki') {
+                    this.style.backgroundColor = 'rgba(109, 61, 195, 0.2)';
+                    this.style.borderLeftColor = '#6d3dc3';
+                }
+                
+                // Анимация
+                this.style.transform = 'translateX(10px)';
+                
+                setTimeout(() => {
+                    this.style.transform = 'translateX(5px)';
+                }, 150);
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                    this.style.borderLeftColor = '';
+                    this.style.boxShadow = '';
+                    this.style.transform = '';
+                    this.style.animation = '';
+                }, 800);
+            });
+        });
+
+        // Плавное появление контента
+        document.addEventListener('DOMContentLoaded', function() {
+            createStepsEffect();
+            
+            const content = document.querySelector('.content');
+            const decoration = document.querySelector('.chapter-decoration');
+            
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(20px)';
+            decoration.style.opacity = '0';
+            
+            setTimeout(() => {
+                content.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+                
+                decoration.style.transition = 'opacity 1s ease 0.3s';
+                decoration.style.opacity = '1';
+            }, 300);
+            
+            // Появление интерактивных элементов с задержкой
+            setTimeout(() => {
+                // Шаг
+                stepInteractive.style.opacity = '0';
+                stepInteractive.style.transform = 'translateY(20px) scale(0.8)';
+                stepInteractive.style.display = 'flex';
+                
+                // Сердца
+                heartsInteractive.style.opacity = '0';
+                heartsInteractive.style.transform = 'scale(0.8) translateY(20px)';
+                heartsInteractive.style.display = 'flex';
+                
+                // Окно
+                windowInteractive.style.opacity = '0';
+                windowInteractive.style.transform = 'scale(0.8) translateY(20px)';
+                windowInteractive.style.display = 'block';
+                
+                setTimeout(() => {
+                    stepInteractive.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    heartsInteractive.style.transition = 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s';
+                    windowInteractive.style.transition = 'opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s';
+                    
+                    stepInteractive.style.opacity = '1';
+                    stepInteractive.style.transform = 'translateY(0) scale(1)';
+                    
+                    heartsInteractive.style.opacity = '1';
+                    heartsInteractive.style.transform = 'scale(1) translateY(0)';
+                    
+                    windowInteractive.style.opacity = '1';
+                    windowInteractive.style.transform = 'scale(1) translateY(0)';
+                }, 500);
+            }, 1500);
+            
+            // Последовательное появление текстовых элементов
+            const textElements = document.querySelectorAll('.dialogue, .internal-conflict, .breakthrough-moment');
+            textElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(-15px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateX(0)';
+                }, 500 + (index * 50));
+            });
+            
+            // Анимация декорации
+            const silhouettes = document.querySelectorAll('.silhouette');
+            const connectionLine = document.querySelector('.connection-line');
+            
+            silhouettes.forEach(sil => {
+                sil.style.opacity = '0';
+                sil.style.transform = 'translateY(20px)';
+            });
+            
+            connectionLine.style.opacity = '0';
+            connectionLine.style.width = '0';
+            
+            setTimeout(() => {
+                silhouettes.forEach((sil, index) => {
+                    sil.style.transition = `opacity 1s ease ${0.5 + index * 0.3}s, transform 1s ease ${0.5 + index * 0.3}s`;
+                    sil.style.opacity = '0.6';
+                    sil.style.transform = '';
+                });
+                
+                connectionLine.style.transition = 'opacity 1.5s ease 1.1s, width 1.5s ease 1.1s';
+                connectionLine.style.opacity = '0.5';
+                connectionLine.style.width = '80px';
+            }, 800);
+            
+            // Интерактивность для сцены окна
+            const windowScene = document.querySelector('.window-scene');
+            windowScene.addEventListener('click', function() {
+                const silhs = this.querySelectorAll('.silhouette');
+                const line = this.querySelector('.connection-line');
+                const rainScene = this.querySelector('.window-rain-scene');
+                
+                // Анимация силуэтов (сближение)
+                silhs.forEach(silh => {
+                    if (silh.classList.contains('left')) {
+                        silh.style.transform = 'translateX(-5px)';
+                    } else {
+                        silh.style.transform = 'translateX(5px)';
+                    }
+                    silh.style.opacity = '0.8';
+                    silh.style.backgroundColor = 'rgba(255, 107, 139, 0.7)';
+                });
+                
+                // Усиление линии связи
+                line.style.width = '100px';
+                line.style.opacity = '0.8';
+                line.style.background = 'linear-gradient(90deg, transparent, #ff6b8b, #6ba3ff, transparent)';
+                
+                // Усиление дождя
+                for (let i = 0; i < 10; i++) {
+                    const drop = document.createElement('div');
+                    drop.classList.add('window-rain');
+                    
+                    drop.style.left = `${Math.random() * 100}%`;
+                    drop.style.animationDuration = `${0.5 + Math.random()}s`;
+                    drop.style.height = `${25 + Math.random() * 25}px`;
+                    drop.style.opacity = '0.6';
+                    
+                    rainScene.appendChild(drop);
+                    
+                    setTimeout(() => {
+                        drop.remove();
+                    }, 1500);
+                }
+                
+                // Создаем шаги сближения
+                for (let i = 0; i < 3; i++) {
+                    const step = document.createElement('div');
+                    step.style.position = 'absolute';
+                    step.style.bottom = '10px';
+                    step.style.left = `${40 + i * 10}%`;
+                    step.style.width = '15px';
+                    step.style.height = '25px';
+                    step.style.backgroundColor = 'rgba(255, 209, 102, 0.5)';
+                    step.style.borderRadius = '5px';
+                    step.style.opacity = '0';
+                    step.style.transform = 'rotate(10deg)';
+                    
+                    this.appendChild(step);
+                    
+                    setTimeout(() => {
+                        step.style.transition = 'opacity 0.3s ease';
+                        step.style.opacity = '0.7';
+                    }, i * 100);
+                    
+                    setTimeout(() => {
+                        step.style.opacity = '0';
+                        setTimeout(() => {
+                            step.remove();
+                        }, 300);
+                    }, 1000 + i * 100);
+                }
+                
+                setTimeout(() => {
+                    silhs.forEach(silh => {
+                        silh.style.transform = '';
+                        silh.style.opacity = '0.6';
+                        silh.style.backgroundColor = '';
+                    });
+                    
+                    line.style.width = '80px';
+                    line.style.opacity = '0.5';
+                    line.style.background = '';
+                }, 1000);
+                
+                // Показываем окно с прорывом
+                setTimeout(() => {
+                    if (!breakthroughWindow.classList.contains('active')) {
+                        openBreakthroughWindow();
+                    }
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>

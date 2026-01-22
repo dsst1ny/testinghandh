@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лишь один шаг</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Segoe UI', serif;
+        }
+
+        :root {
+            --deep-purple: #0a0415;
+            --medium-purple: #1a0f2a;
+            --accent-purple: #5d2da8;
+            --light-purple: #8a6bc2;
+            --text-color: #f0e6ff;
+            --paper-color: #f5f0e8;
+            --ink-color: #2c1810;
+            --tear-color: #a8d0e6;
+            --heartache-red: #a8325c;
+            --memory-gold: #e6c35c;
+            --fading-gray: #8a8a9c;
+            --shadow-heavy: 0 15px 40px rgba(0, 0, 0, 0.6);
+            --glow-subtle: 0 0 40px rgba(138, 107, 194, 0.2);
+        }
+
+        body {
+            background-color: var(--deep-purple);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(26, 15, 42, 0.9) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(168, 48, 92, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(230, 195, 92, 0.05) 0%, transparent 60%);
+            line-height: 1.8;
+            position: relative;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Эффект исчезновения */
+        .fading-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.02;
+            overflow: hidden;
+        }
+
+        .fading-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background-color: var(--fading-gray);
+            border-radius: 50%;
+            opacity: 0;
+            animation: fadeAway 20s infinite linear;
+        }
+
+        @keyframes fadeAway {
+            0% { opacity: 0; transform: translateY(0) scale(0); }
+            10% { opacity: 0.4; transform: translateY(-10px) scale(1); }
+            90% { opacity: 0.1; }
+            100% { opacity: 0; transform: translateY(-200px) scale(0); }
+        }
+
+        /* Эффект слезы */
+        .tear-drop {
+            position: absolute;
+            width: 3px;
+            height: 8px;
+            background: linear-gradient(to bottom, transparent, var(--tear-color), transparent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: tearFall 15s infinite ease-in-out;
+        }
+
+        @keyframes tearFall {
+            0%, 100% { opacity: 0; transform: translateY(-50px) scale(0.5); }
+            20%, 80% { opacity: 0.2; }
+            50% { opacity: 0.4; transform: translateY(100px) scale(1); }
+        }
+
+        /* Эффект воспоминания */
+        .memory-glow {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(230, 195, 92, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: memoryPulse 25s infinite ease-in-out;
+        }
+
+        @keyframes memoryPulse {
+            0%, 100% { opacity: 0; transform: scale(0.3); }
+            30%, 70% { opacity: 0.1; }
+            50% { opacity: 0.15; transform: scale(1); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 90vh;
+        }
+
+        /* Обложка */
+        .cover {
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .main-title {
+            font-size: 3.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-purple);
+            font-weight: 300;
+            letter-spacing: 3px;
+            font-style: italic;
+            position: relative;
+            text-shadow: 0 2px 15px rgba(138, 107, 194, 0.4);
+            line-height: 1.2;
+        }
+
+        .main-title::before, .main-title::after {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--memory-gold);
+            opacity: 0.5;
+            font-size: 1.8rem;
+        }
+
+        .main-title::before {
+            left: -60px;
+        }
+
+        .main-title::after {
+            right: -60px;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: var(--tear-color);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        /* Элементы обложки */
+        .cover-elements {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .cover-symbol {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(138, 107, 194, 0.1) 0%, transparent 70%);
+            border: 1px solid rgba(138, 107, 194, 0.3);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .cover-symbol:nth-child(2) {
+            animation-delay: 1s;
+            background: radial-gradient(circle, rgba(168, 48, 92, 0.1) 0%, transparent 70%);
+            border-color: rgba(168, 48, 92, 0.3);
+        }
+
+        .cover-symbol:nth-child(3) {
+            animation-delay: 2s;
+            background: radial-gradient(circle, rgba(230, 195, 92, 0.1) 0%, transparent 70%);
+            border-color: rgba(230, 195, 92, 0.3);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .cover-symbol i {
+            font-size: 2.5rem;
+            color: var(--light-purple);
+            opacity: 0.8;
+        }
+
+        .cover-symbol:nth-child(2) i {
+            color: var(--heartache-red);
+        }
+
+        .cover-symbol:nth-child(3) i {
+            color: var(--memory-gold);
+        }
+
+        /* Карточка с описанием */
+        .description-card {
+            background-color: rgba(26, 15, 42, 0.7);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-heavy);
+            margin: 2rem auto;
+            border: 1px solid rgba(138, 107, 194, 0.1);
+            max-width: 700px;
+            backdrop-filter: blur(8px);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1.8s ease-out 0.3s both;
+        }
+
+        .description-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--memory-gold), var(--heartache-red), transparent);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .description-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--tear-color), var(--fading-gray), transparent);
+        }
+
+        .description-text {
+            font-size: 1.2rem;
+            text-align: center;
+            color: rgba(240, 230, 255, 0.9);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+
+        .story-hint {
+            color: var(--fading-gray);
+            font-size: 1rem;
+            font-style: italic;
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(138, 107, 194, 0.1);
+        }
+
+        /* Кнопка начала чтения */
+        .start-reading-container {
+            text-align: center;
+            margin: 3.5rem 0;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 2s ease-out 0.6s both;
+        }
+
+        .start-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, var(--accent-purple) 0%, var(--light-purple) 100%);
+            color: var(--text-color);
+            border: none;
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            box-shadow: 
+                0 10px 30px rgba(93, 45, 168, 0.3),
+                inset 0 1px 3px rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .start-btn:hover::before {
+            left: 100%;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 15px 40px rgba(93, 45, 168, 0.5),
+                inset 0 1px 3px rgba(255, 255, 255, 0.3);
+        }
+
+        .start-btn:active {
+            transform: translateY(0) scale(1);
+        }
+
+        .start-btn i {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .start-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        .btn-hint {
+            color: var(--fading-gray);
+            font-size: 0.95rem;
+            margin-top: 1.2rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        /* Информация о главах */
+        .chapters-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2.5rem 0;
+            flex-wrap: wrap;
+            animation: fadeInUp 2.2s ease-out 0.9s both;
+        }
+
+        .chapter-stat {
+            text-align: center;
+            padding: 1.5rem;
+            min-width: 150px;
+            background-color: rgba(26, 15, 42, 0.5);
+            border-radius: 10px;
+            border: 1px solid rgba(138, 107, 194, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: var(--light-purple);
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--fading-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Автор */
+        .author-info {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(138, 107, 194, 0.15);
+            animation: fadeInUp 2.4s ease-out 1.2s both;
+        }
+
+        .author-name {
+            color: var(--memory-gold);
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Анимация появления контента */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--fading-gray);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .main-title {
+                font-size: 2.8rem;
+            }
+            
+            .main-title::before, .main-title::after {
+                display: none;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .description-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .cover-symbol {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .cover-symbol i {
+                font-size: 2rem;
+            }
+            
+            .chapters-info {
+                gap: 1.5rem;
+            }
+            
+            .chapter-stat {
+                min-width: 120px;
+                padding: 1rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .start-btn {
+                padding: 1.2rem 2.5rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .cover-elements {
+                gap: 1.5rem;
+            }
+            
+            .cover-symbol {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .cover-symbol i {
+                font-size: 1.5rem;
+            }
+            
+            .description-card {
+                padding: 1.8rem 1.2rem;
+            }
+            
+            .description-text {
+                font-size: 1.1rem;
+            }
+            
+            .chapters-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .chapter-stat {
+                width: 80%;
+            }
+            
+            .start-btn {
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффекты исчезновения и воспоминаний -->
+    <div class="fading-effect" id="fading-effect"></div>
+
+    <div class="container">
+        <div class="cover">
+            <h1 class="main-title">H & H</h1>
+            <div class="subtitle">История о любви, утрате и невысказанных словах</div>
+            
+            <div class="cover-elements">
+                <div class="cover-symbol">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="cover-symbol">
+                    <i class="fas fa-feather-alt"></i>
+                </div>
+                <div class="cover-symbol">
+                    <i class="fas fa-book-open"></i>
+                </div>
+            </div>
+            
+            <div class="description-card">
+                <div class="description-text">
+                    История о двух сердцах, которые нашли друг друга в самый неожиданный момент, 
+                    но чье время вместе оказалось слишком коротким. Это повествование о чувствах, 
+                    которые остаются невысказанными, о мгновениях, которые хочется остановить, 
+                    и о шаге, который может изменить всё.
+                </div>
+                
+                <div class="story-hint">
+                    «Иногда мы читаем истории, чтобы убежать от себя.
+                    А иногда, чтобы наконец себя встретить.»
+                </div>
+            </div>
+            
+            <div class="chapters-info">
+                <div class="chapter-stat">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Глав</div>
+                </div>
+                <div class="chapter-stat">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">История</div>
+                </div>
+                <div class="chapter-stat">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Эмоций</div>
+                </div>
+            </div>
+            
+            <div class="start-reading-container">
+                <a href="chapter1.html" class="start-btn">
+                    <i class="fas fa-book-reader"></i>
+                    Начать читать
+                </a>
+                <div class="btn-hint">Начните с первой главы и погрузитесь в историю</div>
+            </div>
+            
+            <div class="author-info">
+                <div class="author-name">Автор: S.B.</div>
+                <div class="story-hint" style="border: none; padding: 0; margin-top: 0.5rem;">
+                    История написана в 2025 году
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© <span id="current-year">2026</span></p>
+    </footer>
+
+    <script>
+        // Устанавливаем текущий год в футере
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Создаем эффекты исчезновения
+        function createFadingEffects() {
+            const fadingContainer = document.getElementById('fading-effect');
+            
+            // Частицы исчезновения
+            const particleCount = 40;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('fading-particle');
+                
+                const left = Math.random() * 100;
+                const duration = 15 + Math.random() * 25;
+                const delay = Math.random() * 20;
+                const size = 1 + Math.random() * 3;
+                
+                particle.style.left = `${left}%`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                fadingContainer.appendChild(particle);
+            }
+            
+            // Слезы
+            const tearCount = 8;
+            for (let i = 0; i < tearCount; i++) {
+                const tear = document.createElement('div');
+                tear.classList.add('tear-drop');
+                
+                const left = Math.random() * 100;
+                const duration = 10 + Math.random() * 15;
+                const delay = Math.random() * 10;
+                const height = 6 + Math.random() * 10;
+                
+                tear.style.left = `${left}%`;
+                tear.style.animationDuration = `${duration}s`;
+                tear.style.animationDelay = `${delay}s`;
+                tear.style.height = `${height}px`;
+                
+                fadingContainer.appendChild(tear);
+            }
+            
+            // Воспоминания
+            const memoryCount = 5;
+            for (let i = 0; i < memoryCount; i++) {
+                const memory = document.createElement('div');
+                memory.classList.add('memory-glow');
+                
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const duration = 20 + Math.random() * 20;
+                const delay = Math.random() * 15;
+                const size = 80 + Math.random() * 120;
+                
+                memory.style.left = `${left}%`;
+                memory.style.top = `${top}%`;
+                memory.style.animationDuration = `${duration}s`;
+                memory.style.animationDelay = `${delay}s`;
+                memory.style.width = `${size}px`;
+                memory.style.height = `${size}px`;
+                
+                fadingContainer.appendChild(memory);
+            }
+        }
+
+        // Эффект пульсации для символов
+        function addPulseEffects() {
+            const symbols = document.querySelectorAll('.cover-symbol');
+            symbols.forEach((symbol, index) => {
+                setInterval(() => {
+                    symbol.style.transform = 'translateY(-15px) scale(1.1)';
+                    setTimeout(() => {
+                        symbol.style.transform = '';
+                    }, 600);
+                }, 4000 + (index * 1000));
+            });
+        }
+
+        // Эффект мигания для кнопки
+        function addButtonEffect() {
+            const startBtn = document.querySelector('.start-btn');
+            setInterval(() => {
+                if (!startBtn.matches(':hover')) {
+                    startBtn.style.boxShadow = 
+                        '0 10px 30px rgba(93, 45, 168, 0.5), inset 0 1px 3px rgba(255, 255, 255, 0.2)';
+                    setTimeout(() => {
+                        if (!startBtn.matches(':hover')) {
+                            startBtn.style.boxShadow = 
+                                '0 10px 30px rgba(93, 45, 168, 0.3), inset 0 1px 3px rgba(255, 255, 255, 0.2)';
+                        }
+                    }, 800);
+                }
+            }, 5000);
+        }
+
+        // Запуск эффектов при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            createFadingEffects();
+            addPulseEffects();
+            addButtonEffect();
+            
+            // Плавное появление элементов
+            const elements = document.querySelectorAll('.cover-elements, .description-card, .chapters-info, .start-reading-container, .author-info');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 300 + (index * 200));
+            });
+            
+            // Анимация заголовка
+            const mainTitle = document.querySelector('.main-title');
+            mainTitle.style.opacity = '0';
+            mainTitle.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                mainTitle.style.transition = 'opacity 1s ease, transform 1s ease';
+                mainTitle.style.opacity = '1';
+                mainTitle.style.transform = 'translateY(0)';
+            }, 100);
+            
+            // Анимация подзаголовка
+            const subtitle = document.querySelector('.subtitle');
+            subtitle.style.opacity = '0';
+            
+            setTimeout(() => {
+                subtitle.style.transition = 'opacity 1.2s ease 0.5s';
+                subtitle.style.opacity = '1';
+            }, 100);
+        });
+
+        // Эффект при наведении на символы
+        document.querySelectorAll('.cover-symbol').forEach(symbol => {
+            symbol.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-20px) scale(1.15)';
+                this.style.boxShadow = '0 15px 30px rgba(138, 107, 194, 0.3)';
+            });
+            
+            symbol.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+                this.style.boxShadow = '';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лишь один шаг | Глава 15</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Segoe UI', serif;
+        }
+
+        :root {
+            --deep-purple: #0a0415;
+            --medium-purple: #1a0f2a;
+            --accent-purple: #5d2da8;
+            --light-purple: #8a6bc2;
+            --text-color: #f0e6ff;
+            --paper-color: #f5f0e8;
+            --ink-color: #2c1810;
+            --tear-color: #a8d0e6;
+            --heartache-red: #a8325c;
+            --memory-gold: #e6c35c;
+            --fading-gray: #8a8a9c;
+            --shadow-heavy: 0 15px 40px rgba(0, 0, 0, 0.6);
+            --glow-subtle: 0 0 40px rgba(138, 107, 194, 0.2);
+        }
+
+        body {
+            background-color: var(--deep-purple);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(26, 15, 42, 0.9) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(168, 48, 92, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(230, 195, 92, 0.05) 0%, transparent 60%);
+            line-height: 1.8;
+            position: relative;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Эффект исчезновения */
+        .fading-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.02;
+            overflow: hidden;
+        }
+
+        .fading-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background-color: var(--fading-gray);
+            border-radius: 50%;
+            opacity: 0;
+            animation: fadeAway 20s infinite linear;
+        }
+
+        @keyframes fadeAway {
+            0% { opacity: 0; transform: translateY(0) scale(0); }
+            10% { opacity: 0.4; transform: translateY(-10px) scale(1); }
+            90% { opacity: 0.1; }
+            100% { opacity: 0; transform: translateY(-200px) scale(0); }
+        }
+
+        /* Эффект слезы */
+        .tear-drop {
+            position: absolute;
+            width: 3px;
+            height: 8px;
+            background: linear-gradient(to bottom, transparent, var(--tear-color), transparent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: tearFall 15s infinite ease-in-out;
+        }
+
+        @keyframes tearFall {
+            0%, 100% { opacity: 0; transform: translateY(-50px) scale(0.5); }
+            20%, 80% { opacity: 0.2; }
+            50% { opacity: 0.4; transform: translateY(100px) scale(1); }
+        }
+
+        /* Эффект воспоминания */
+        .memory-glow {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(230, 195, 92, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: memoryPulse 25s infinite ease-in-out;
+        }
+
+        @keyframes memoryPulse {
+            0%, 100% { opacity: 0; transform: scale(0.3); }
+            30%, 70% { opacity: 0.1; }
+            50% { opacity: 0.15; transform: scale(1); }
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(138, 107, 194, 0.15);
+            position: relative;
+        }
+
+        .chapter-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--light-purple);
+            font-weight: 300;
+            letter-spacing: 2px;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 2px 10px rgba(138, 107, 194, 0.3);
+        }
+
+        .chapter-title::before, .chapter-title::after {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--memory-gold);
+            opacity: 0.5;
+            font-size: 1.2rem;
+        }
+
+        .chapter-title::before {
+            left: -40px;
+        }
+
+        .chapter-title::after {
+            right: -40px;
+        }
+
+        .book-title {
+            font-size: 1.1rem;
+            color: var(--fading-gray);
+            opacity: 0.7;
+            font-weight: 400;
+            margin-top: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            background-color: rgba(26, 15, 42, 0.7);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-heavy);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(138, 107, 194, 0.1);
+            min-height: 70vh;
+            font-size: 1.18rem;
+            backdrop-filter: blur(8px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--memory-gold), var(--heartache-red), transparent);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .content::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--tear-color), var(--fading-gray), transparent);
+        }
+
+        .content p {
+            margin-bottom: 2rem;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+            color: rgba(240, 230, 255, 0.95);
+        }
+
+        .emotional-moment {
+            font-style: italic;
+            color: var(--tear-color);
+            margin: 2rem 0;
+            padding: 1.8rem;
+            border-left: 2px solid var(--tear-color);
+            border-right: 1px solid rgba(168, 208, 230, 0.2);
+            opacity: 0.95;
+            transition: all 0.4s ease;
+            cursor: default;
+            background-color: rgba(168, 208, 230, 0.05);
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .emotional-moment::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(168, 208, 230, 0.03), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .emotional-moment:hover::before {
+            opacity: 1;
+        }
+
+        .vanishing-moment {
+            background-color: rgba(168, 48, 92, 0.08);
+            padding: 2.5rem;
+            border-radius: 10px;
+            margin: 3rem 0;
+            border: 1px solid rgba(168, 48, 92, 0.2);
+            position: relative;
+            transition: all 0.4s ease;
+            cursor: default;
+            overflow: hidden;
+        }
+
+        .vanishing-moment:hover {
+            background-color: rgba(168, 48, 92, 0.12);
+            border-color: rgba(168, 48, 92, 0.3);
+        }
+
+        .vanishing-moment::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .vanishing-moment:hover::after {
+            left: 100%;
+        }
+
+        .discovery-moment {
+            background-color: rgba(230, 195, 92, 0.08);
+            padding: 2.8rem;
+            border-radius: 10px;
+            margin: 3.5rem 0;
+            border: 1px solid rgba(230, 195, 92, 0.25);
+            position: relative;
+            transition: all 0.5s ease;
+            cursor: default;
+            text-align: center;
+        }
+
+        .discovery-moment:hover {
+            background-color: rgba(230, 195, 92, 0.12);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(230, 195, 92, 0.15);
+        }
+
+        /* Триггер для письма */
+        .letter-trigger-container {
+            text-align: center;
+            margin: 4rem 0;
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .letter-trigger {
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .folded-letter {
+            width: 120px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--paper-color) 0%, #e8e0d0 100%);
+            border-radius: 8px 8px 4px 4px;
+            position: relative;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.3),
+                inset 0 1px 3px rgba(255, 255, 255, 0.6);
+            transform-style: preserve-3d;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            margin: 0 auto 1.5rem;
+        }
+
+        .folded-letter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(to bottom, rgba(168, 48, 92, 0.3) 0%, transparent 100%);
+            clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+        }
+
+        .folded-letter::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background-color: rgba(168, 48, 92, 0.7);
+            border-radius: 50%;
+            opacity: 0.6;
+            box-shadow: 0 2px 10px rgba(168, 48, 92, 0.4);
+        }
+
+        .letter-trigger:hover .folded-letter {
+            transform: translateY(-15px) rotateX(10deg) rotateY(5deg);
+            box-shadow: 
+                0 15px 35px rgba(168, 48, 92, 0.4),
+                inset 0 1px 3px rgba(255, 255, 255, 0.8);
+        }
+
+        .letter-trigger:hover .folded-letter::after {
+            opacity: 0.9;
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        .trigger-label {
+            color: var(--memory-gold);
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-top: 1rem;
+            opacity: 0.9;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            background-color: rgba(230, 195, 92, 0.05);
+            border: 1px solid rgba(230, 195, 92, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .letter-trigger:hover .trigger-label {
+            color: var(--light-purple);
+            background-color: rgba(138, 107, 194, 0.1);
+            border-color: rgba(138, 107, 194, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .trigger-hint {
+            color: var(--fading-gray);
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        /* Оверлей для письма */
+        .letter-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 4, 21, 0.95);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            animation: overlayAppear 0.8s ease;
+        }
+
+        @keyframes overlayAppear {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .letter-overlay.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Контейнер письма */
+        .letter-container {
+            position: relative;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            background-color: var(--paper-color);
+            border-radius: 12px;
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.8),
+                inset 0 1px 3px rgba(255, 255, 255, 0.9);
+            overflow-y: auto;
+            animation: letterAppear 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center center;
+        }
+
+        @keyframes letterAppear {
+            0% { 
+                opacity: 0; 
+                transform: translateY(100px) scale(0.8) rotateX(20deg);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1) rotateX(0);
+            }
+        }
+
+        /* Эффект старой бумаги */
+        .paper-texture {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(168, 48, 92, 0.03) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, rgba(168, 208, 230, 0.02) 1px, transparent 1px),
+                radial-gradient(circle at 40% 80%, rgba(230, 195, 92, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px, 70px 70px, 90px 90px;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* След от слезы на бумаге */
+        .tear-stain {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background: radial-gradient(ellipse, rgba(168, 208, 230, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: 40%;
+            right: 15%;
+            transform: rotate(30deg);
+            opacity: 0.4;
+            filter: blur(1px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Содержимое письма */
+        .letter-content {
+            position: relative;
+            z-index: 2;
+            padding: 4rem 3.5rem;
+            color: var(--ink-color);
+            line-height: 2;
+            font-size: 1.25rem;
+        }
+
+        .handwriting-text {
+            font-family: 'Segoe Script', 'Bradley Hand', 'Brush Script MT', cursive;
+            font-size: 1.3rem;
+            line-height: 2.2;
+            text-align: justify;
+            position: relative;
+            animation: textReveal 2.5s ease-out;
+        }
+
+        @keyframes textReveal {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .letter-salutation {
+            margin-bottom: 2.5rem;
+            font-size: 1.4rem;
+            color: var(--heartache-red);
+        }
+
+        .letter-signature {
+            margin-top: 3.5rem;
+            text-align: right;
+            font-size: 1.5rem;
+            color: var(--heartache-red);
+            font-family: 'Segoe Script', cursive;
+            position: relative;
+            padding-right: 2rem;
+        }
+
+        .letter-signature::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            width: 1.5rem;
+            height: 1px;
+            background-color: var(--heartache-red);
+            opacity: 0.5;
+        }
+
+        /* Кнопка закрытия письма */
+        .close-letter {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(168, 48, 92, 0.1);
+            border: 1px solid rgba(168, 48, 92, 0.3);
+            border-radius: 50%;
+            color: var(--heartache-red);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            z-index: 3;
+        }
+
+        .close-letter:hover {
+            background-color: rgba(168, 48, 92, 0.2);
+            transform: rotate(90deg) scale(1.1);
+            border-color: var(--heartache-red);
+        }
+
+        /* Подсветка важных строк */
+        .letter-highlight {
+            background-color: rgba(230, 195, 92, 0.15);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .letter-highlight:hover {
+            background-color: rgba(230, 195, 92, 0.25);
+        }
+
+        /* Анимация дрожания письма */
+        @keyframes letterShake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-1px); }
+            20%, 40%, 60%, 80% { transform: translateX(1px); }
+        }
+
+        .letter-shaking {
+            animation: letterShake 0.5s ease-in-out;
+        }
+
+        /* Затемнение текста при открытом письме */
+        .content-dimmed {
+            filter: brightness(0.4) blur(2px);
+            transition: filter 0.8s ease;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(138, 107, 194, 0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-btn {
+            background-color: rgba(26, 15, 42, 0.8);
+            color: var(--text-color);
+            border: 1px solid rgba(138, 107, 194, 0.3);
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(93, 45, 168, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(93, 45, 168, 0.2);
+            border-color: var(--light-purple);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .chapter-counter {
+            color: var(--light-purple);
+            font-size: 1rem;
+            opacity: 0.8;
+            padding: 0.8rem 1.5rem;
+            background-color: rgba(26, 15, 42, 0.5);
+            border-radius: 50px;
+            border: 1px solid rgba(138, 107, 194, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--fading-gray);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Анимация появления контента */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content {
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.2rem;
+            }
+            
+            .content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .chapter-title {
+                font-size: 2rem;
+            }
+            
+            .chapter-title::before, .chapter-title::after {
+                display: none;
+            }
+            
+            .letter-container {
+                width: 95%;
+                max-height: 90vh;
+            }
+            
+            .letter-content {
+                padding: 2.5rem 2rem;
+                font-size: 1.1rem;
+            }
+            
+            .handwriting-text {
+                font-size: 1.1rem;
+                line-height: 2;
+            }
+            
+            .folded-letter {
+                width: 100px;
+                height: 70px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .chapter-counter {
+                order: -1;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content {
+                padding: 1.8rem 1.2rem;
+            }
+            
+            .letter-content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .handwriting-text {
+                font-size: 1rem;
+            }
+            
+            .folded-letter {
+                width: 80px;
+                height: 60px;
+            }
+            
+            .trigger-label {
+                font-size: 1rem;
+                padding: 0.4rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффекты исчезновения и воспоминаний -->
+    <div class="fading-effect" id="fading-effect"></div>
+
+    <!-- Оверлей для письма -->
+    <div class="letter-overlay" id="letter-overlay">
+        <div class="letter-container" id="letter-container">
+            <div class="paper-texture"></div>
+            <div class="tear-stain"></div>
+            
+            <div class="letter-content">
+                <div class="handwriting-text">
+                    <div class="letter-salutation">Харуки,</div>
+                    
+                    <p>Я знаю, ты не поймёшь, почему я исчезла. Я не могу объяснить всё, не могу вернуть время, и, наверное, никогда не смогу сделать тебя счастливым. Но мне нужно, чтобы ты знал, что я никогда не хотела причинить тебе боль.</p>
+                    
+                    <p><span class="letter-highlight">Я люблю тебя. Любила тебя с самого начала.</span> Но я не могла позволить тебе быть со мной, когда я знала, что всё заканчивается. Когда я знаю, что мне не суждено быть рядом с тобой долго.</p>
+                    
+                    <p>Я скрывала это, потому что ты стал для меня всем. Ты был тем светом, который помогал мне продолжать. Но я знала, что не могу быть рядом с тобой, когда каждый день может быть моим последним. И мне страшно было оставлять тебя в этом. Я не могла дать тебе жизнь, полную страха и печали.</p>
+                    
+                    <p><span class="letter-highlight">Я любила тебя, Харуки.</span> Но в какой-то момент поняла, что это не будет справедливо для нас обоих. Я хочу, чтобы ты жил, а не мучился в тени моего ухода. Ты заслуживаешь больше.</p>
+                    
+                    <p>Пожалуйста, не жалей меня. Я счастлива, что ты был в моей жизни. Пусть это останется нашей маленькой, красивой тайной.</p>
+                    
+                    <p>Пожалуйста, прости меня за то, что я оставила тебя, но я не могла позволить тебе быть частью моего конца. <span class="letter-highlight">Я люблю тебя, Харуки.</span> И в этот момент, когда я пишу тебе эти слова, я чувствую, что моё сердце, возможно, последний раз открывается для тебя.</p>
+                    
+                    <div class="letter-signature">Прощай.<br>Твоя Харука.</div>
+                </div>
+            </div>
+            
+            <button class="close-letter" id="close-letter">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="chapter-title">Лишь один шаг</h1>
+            <div class="book-title">Глава 15</div>
+        </header>
+
+        <main>
+            <div class="content" id="content">
+                <p>Прошло несколько дней после возвращения с поездки, и, казалось бы, жизнь снова вошла в привычное русло. В школе никто не заметил, как быстро изменилась атмосфера между Харуки и Харукой. Внешне всё оставалось тем же: они продолжали молчать, обмениваться взглядами и редкими фразами, как и раньше. Но теперь что-то было не так. Особенно с Харукой.</p>
+                
+                <div class="emotional-moment">
+                    <p>Её улыбки стали редкими, и каждый раз, когда она смеялась, в её глазах, казалось, появлялась тень - что-то ускользающее, будто она прятала свою боль от всех. Харуки не мог отделаться от ощущения, что она что-то скрывает. Он чувствовал, что это не просто усталость после долгих дней и ночей на экскурсии. Её поведение становилось всё более отстранённым, она начала часто уходить на перерывах в уединённые места, избегала разговоров и, хотя не просила помощи, казалось, отчаянно боролась с чем-то внутри себя.</p>
+                </div>
+                
+                <p>Но он всё равно не мог понять, что именно происходит. Она не говорила ему правду.</p>
+                
+                <h3 style="color: var(--tear-color); margin: 2.5rem 0 1.5rem; text-align: center; font-weight: 300; font-style: italic;">Прошёл месяц.</h3>
+                
+                <p>Харуки заметил, что она становилась всё более измотанной. Её лицо стало ещё бледнее, а глаза, будто затуманенные. Она избегала встреч, иногда опаздывала на уроки или не появлялась в школе вовсе, утверждая, что ей нужно отдохнуть. Он пытался поговорить с ней, но она всегда находила причину, чтобы уклониться от разговора. Он чувствовал, как растёт расстояние между ними, но ничего не мог с этим поделать.</p>
+                
+                <div class="vanishing-moment">
+                    <p>Как-то вечером, после уроков, он снова пошёл искать её. Они давно не проводили время вместе, и он хотел узнать, что с ней. Он обошёл несколько знакомых мест в школе, но её нигде не было. Тогда, уже теряя надежду, он пошёл к её дому. Оказавшись у двери, он почувствовал странное беспокойство, которое не отпускало его с тех пор, как он заметил изменения в её поведении.</p>
+                    
+                    <p>Он постучал. Долгое молчание. Затем дверь открылась, и на пороге стояла её мама, с обеспокоенным лицом.</p>
+                    
+                    <p style="font-style: italic; color: var(--memory-gold); text-align: center; margin: 1.5rem 0;">
+                        — Добрый вечер, Харуки, — сказала она, явно пытаясь скрыть тревогу. <br>
+                        — Харука сегодня не выйдет. Она немного неважно себя чувствует.
+                    </p>
+                    
+                    <p style="text-align: center;">
+                        — Но она в порядке? — спросил он, ощущая, как его сердце начинает биться быстрее.
+                    </p>
+                    
+                    <p style="font-style: italic; color: var(--memory-gold); text-align: center; margin: 1.5rem 0;">
+                        Женщина улыбнулась, но улыбка была натянутой.<br>
+                        — Да, да, просто простуда, не переживай. Она отдыхает. Всё будет хорошо.
+                    </p>
+                    
+                    <p>Но что-то в её голосе не убедило Харуки. Всё это казалось странным, особенно учитывая, как быстро Харука стала избегать его. Он поблагодарил её маму и, немного растерянный, вернулся домой. Но мысль, что она скрывает что-то важное, не давала ему покоя.</p>
+                </div>
+                
+                <h3 style="color: var(--fading-gray); margin: 2.5rem 0 1.5rem; text-align: center; font-weight: 300; font-style: italic;">Прошло ещё несколько дней.</h3>
+                
+                <p>Харука не появилась в школе. Она пропала так, как будто её и не было. Её отсутствие стало слишком заметным, чтобы не обратить на него внимания. Харуки пытался узнать у её друзей, но никто не знал, где она, и никто не говорил о том, чтобы кто-то что-то заметил или слышал о её болезни. Он пытался дозвониться ей, но её телефон оставался выключенным.</p>
+                
+                <div class="emotional-moment">
+                    <p>Его беспокойство росло. Не могло быть, чтобы она просто исчезла. Он чувствовал, как его сердце начинает биться с бешеной силой, когда он наконец, не выдержав, решил прийти к ней домой снова.</p>
+                </div>
+                
+                <p>На этот раз дверь открыла её мама. Она была в панике, и по её лицу было видно, что её не обманывает тот факт, что она скрывает что-то.</p>
+                
+                <p style="text-align: center; font-weight: 500; color: var(--heartache-red); margin: 2rem 0;">
+                    — Где она? — спросил Харуки, чувствуя, как страх сжался в его груди. <br>
+                    — Где Харука?
+                </p>
+                
+                <p style="font-style: italic; color: var(--memory-gold); text-align: center; margin: 2rem 0;">
+                    Женщина долго молчала, а затем с трудом произнесла:<br>
+                    — Я… я не могу тебе сказать. Пожалуйста, не спрашивай.
+                </p>
+                
+                <div class="emotional-moment">
+                    <p>Он почувствовал, как земля уходит из-под ног. Это было ужасное ощущение - будто весь мир рушится, и ты не можешь понять, что происходит. Но он понял одно: Харука исчезла. И она не просто скрылась, она, похоже, ушла навсегда.</p>
+                    
+                    <p>В тот момент Харуки понял, что в его жизни произошла невероятно тяжёлая утрата, и он не знал, что с этим делать.</p>
+                </div>
+                
+                <h3 style="color: var(--memory-gold); margin: 3rem 0 2rem; text-align: center; font-weight: 300; font-style: italic; position: relative;">
+                    <span style="background-color: rgba(26, 15, 42, 0.8); padding: 0 2rem;">Через несколько недель</span>
+                </h3>
+                
+                <div class="discovery-moment">
+                    <p>Через несколько недель после исчезновения Харуки получил в руки письмо, адресованное ему. Оно было найдено случайно, среди старых вещей в шкафу, когда он искал какие-то бумаги, забытые на чердаке. Он узнал почерк - это было письмо от Харуки. И в тот момент, когда он открыл его, сердце у него подскочило.</p>
+                    
+                    <p>Письмо было кратким и написано с явным трудом. Он чувствовал, как его руки начинают дрожать.</p>
+                </div>
+                
+                <!-- Триггер для письма -->
+                <div class="letter-trigger-container">
+                    <div class="letter-trigger" id="letter-trigger">
+                        <div class="folded-letter"></div>
+                        <div class="trigger-label">Прощальное письмо</div>
+                        <div class="trigger-hint">Нажмите, чтобы открыть</div>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; color: var(--fading-gray); font-style: italic; margin-top: 4rem; opacity: 0.8;">
+                    Последнее, что осталось от неё...<br>
+                    Слова, которые изменили всё.
+                </p>
+            </div>
+
+            <!-- Навигация -->
+            <div class="nav-buttons">
+                <a href="chapter14.html" class="nav-btn" id="prev-btn">
+                    <i class="fas fa-arrow-left"></i> Глава 14: Путь к себе
+                </a>
+                
+                <div class="chapter-counter" id="chapter-counter">Глава 15</div>
+                
+                <a href="chapter16.html" class="nav-btn" id="next-btn">
+                    Следующая глава <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>© <span id="current-year">2023</span> | Последний шаг сделан</p>
+    </footer>
+
+    <script>
+        // Устанавливаем текущий год в футере
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Создаем эффекты исчезновения
+        function createFadingEffects() {
+            const fadingContainer = document.getElementById('fading-effect');
+            
+            // Частицы исчезновения
+            const particleCount = 40;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('fading-particle');
+                
+                const left = Math.random() * 100;
+                const duration = 15 + Math.random() * 25;
+                const delay = Math.random() * 20;
+                const size = 1 + Math.random() * 3;
+                
+                particle.style.left = `${left}%`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                fadingContainer.appendChild(particle);
+            }
+            
+            // Слезы
+            createTears();
+            
+            // Воспоминания
+            createMemories();
+        }
+
+        // Создаем эффект слез
+        function createTears() {
+            const fadingContainer = document.getElementById('fading-effect');
+            const tearCount = 8;
+            
+            for (let i = 0; i < tearCount; i++) {
+                const tear = document.createElement('div');
+                tear.classList.add('tear-drop');
+                
+                const left = Math.random() * 100;
+                const duration = 10 + Math.random() * 15;
+                const delay = Math.random() * 10;
+                const height = 6 + Math.random() * 10;
+                
+                tear.style.left = `${left}%`;
+                tear.style.animationDuration = `${duration}s`;
+                tear.style.animationDelay = `${delay}s`;
+                tear.style.height = `${height}px`;
+                
+                fadingContainer.appendChild(tear);
+            }
+        }
+
+        // Создаем эффект воспоминаний
+        function createMemories() {
+            const fadingContainer = document.getElementById('fading-effect');
+            const memoryCount = 5;
+            
+            for (let i = 0; i < memoryCount; i++) {
+                const memory = document.createElement('div');
+                memory.classList.add('memory-glow');
+                
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const duration = 20 + Math.random() * 20;
+                const delay = Math.random() * 15;
+                const size = 80 + Math.random() * 120;
+                
+                memory.style.left = `${left}%`;
+                memory.style.top = `${top}%`;
+                memory.style.animationDuration = `${duration}s`;
+                memory.style.animationDelay = `${delay}s`;
+                memory.style.width = `${size}px`;
+                memory.style.height = `${size}px`;
+                
+                fadingContainer.appendChild(memory);
+            }
+        }
+
+        // Элементы письма
+        const letterTrigger = document.getElementById('letter-trigger');
+        const letterOverlay = document.getElementById('letter-overlay');
+        const letterContainer = document.getElementById('letter-container');
+        const closeLetter = document.getElementById('close-letter');
+        const content = document.getElementById('content');
+
+        // Открытие письма
+        letterTrigger.addEventListener('click', openLetter);
+
+        function openLetter() {
+            // Добавляем затемнение основному контенту
+            content.classList.add('content-dimmed');
+            
+            // Показываем оверлей
+            letterOverlay.classList.add('active');
+            
+            // Блокируем прокрутку страницы
+            document.body.style.overflow = 'hidden';
+            
+            // Добавляем эффект дрожания письма
+            setTimeout(() => {
+                letterContainer.classList.add('letter-shaking');
+                setTimeout(() => {
+                    letterContainer.classList.remove('letter-shaking');
+                }, 500);
+            }, 300);
+            
+            // Анимация появления текста письма
+            const handwritingText = document.querySelector('.handwriting-text');
+            handwritingText.style.animation = 'none';
+            setTimeout(() => {
+                handwritingText.style.animation = 'textReveal 2.5s ease-out';
+            }, 10);
+            
+            // Создаем дополнительные эффекты
+            createLetterEffects();
+        }
+
+        // Закрытие письма
+        closeLetter.addEventListener('click', closeLetterWindow);
+        letterOverlay.addEventListener('click', function(event) {
+            if (event.target === letterOverlay) {
+                closeLetterWindow();
+            }
+        });
+
+        function closeLetterWindow() {
+            // Убираем затемнение
+            content.classList.remove('content-dimmed');
+            
+            // Скрываем оверлей
+            letterOverlay.classList.remove('active');
+            
+            // Восстанавливаем прокрутку
+            document.body.style.overflow = 'auto';
+            
+            // Эффект закрытия письма
+            letterContainer.style.animation = 'letterAppear 0.8s cubic-bezier(0.4, 0, 0.2, 1) reverse';
+            setTimeout(() => {
+                letterContainer.style.animation = '';
+            }, 800);
+        }
+
+        // Создаем эффекты для письма
+        function createLetterEffects() {
+            // Добавляем дополнительные слезы на бумагу
+            const tearStain = document.querySelector('.tear-stain');
+            for (let i = 0; i < 3; i++) {
+                const newTear = document.createElement('div');
+                newTear.style.position = 'absolute';
+                newTear.style.width = `${20 + i * 10}px`;
+                newTear.style.height = `${30 + i * 15}px`;
+                newTear.style.background = `radial-gradient(ellipse, rgba(168, 208, 230, ${0.1 - i * 0.03}) 0%, transparent 70%)`;
+                newTear.style.borderRadius = '50%';
+                newTear.style.top = `${30 + i * 15}%`;
+                newTear.style.left = `${15 + i * 10}%`;
+                newTear.style.transform = `rotate(${15 + i * 10}deg)`;
+                newTear.style.opacity = '0';
+                newTear.style.filter = 'blur(1px)';
+                newTear.style.zIndex = '1';
+                newTear.style.pointerEvents = 'none';
+                
+                letterContainer.appendChild(newTear);
+                
+                setTimeout(() => {
+                    newTear.style.transition = 'opacity 1.5s ease';
+                    newTear.style.opacity = '0.2';
+                }, 500 + i * 300);
+                
+                setTimeout(() => {
+                    newTear.style.opacity = '0';
+                    setTimeout(() => {
+                        if (newTear.parentNode) {
+                            newTear.remove();
+                        }
+                    }, 1500);
+                }, 3000 + i * 300);
+            }
+        }
+
+        // Подсветка важных строк в письме при наведении
+        document.querySelectorAll('.letter-highlight').forEach(highlight => {
+            highlight.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = 'rgba(230, 195, 92, 0.3)';
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 4px 12px rgba(230, 195, 92, 0.2)';
+            });
+            
+            highlight.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = 'rgba(230, 195, 92, 0.15)';
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Эмоциональные моменты
+        document.querySelectorAll('.emotional-moment').forEach(moment => {
+            moment.addEventListener('mouseenter', function() {
+                this.style.borderLeftColor = 'var(--heartache-red)';
+                this.style.boxShadow = '0 5px 20px rgba(168, 48, 92, 0.1)';
+            });
+            
+            moment.addEventListener('mouseleave', function() {
+                this.style.borderLeftColor = 'var(--tear-color)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Эффект исчезновения для vanishing-moment
+        document.querySelectorAll('.vanishing-moment').forEach(moment => {
+            moment.addEventListener('mouseenter', function() {
+                this.style.borderColor = 'rgba(168, 48, 92, 0.4)';
+            });
+            
+            moment.addEventListener('mouseleave', function() {
+                this.style.borderColor = 'rgba(168, 48, 92, 0.2)';
+            });
+        });
+
+        // Плавное появление контента
+        document.addEventListener('DOMContentLoaded', function() {
+            createFadingEffects();
+            
+            // Задержка перед появлением контента
+            setTimeout(() => {
+                content.style.opacity = '1';
+            }, 300);
+            
+            // Последовательное появление текстовых элементов
+            const textElements = document.querySelectorAll('.emotional-moment, .vanishing-moment, .discovery-moment');
+            textElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 500 + (index * 200));
+            });
+            
+            // Появление триггера письма с задержкой
+            const letterTriggerEl = document.querySelector('.letter-trigger-container');
+            letterTriggerEl.style.opacity = '0';
+            letterTriggerEl.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                letterTriggerEl.style.transition = 'opacity 1.2s ease 1s, transform 1.2s ease 1s';
+                letterTriggerEl.style.opacity = '1';
+                letterTriggerEl.style.transform = 'translateY(0)';
+            }, 1500);
+            
+            // Эффект пульсации для триггера письма
+            setInterval(() => {
+                if (!letterOverlay.classList.contains('active')) {
+                    const trigger = document.querySelector('.folded-letter');
+                    trigger.style.transform = 'translateY(-8px) scale(1.05)';
+                    setTimeout(() => {
+                        if (trigger && !letterOverlay.classList.contains('active')) {
+                            trigger.style.transform = 'translateY(-15px) rotateX(10deg) rotateY(5deg)';
+                        }
+                    }, 600);
+                    setTimeout(() => {
+                        if (trigger && !letterOverlay.classList.contains('active')) {
+                            trigger.style.transform = '';
+                        }
+                    }, 1200);
+                }
+            }, 8000);
+            
+            // Эффект для навигационных кнопок
+            const navButtons = document.querySelector('.nav-buttons');
+            navButtons.style.opacity = '0';
+            
+            setTimeout(() => {
+                navButtons.style.transition = 'opacity 1s ease 2s';
+                navButtons.style.opacity = '1';
+            }, 2000);
+            
+            // Добавляем эффект при скролле к триггеру
+            window.addEventListener('scroll', function() {
+                const triggerRect = letterTrigger.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                
+                if (triggerRect.top < windowHeight * 0.8 && triggerRect.bottom > 0) {
+                    if (!letterTrigger.classList.contains('in-view')) {
+                        letterTrigger.classList.add('in-view');
+                    }
+                }
+            });
+            
+            // Запускаем проверку при загрузке
+            setTimeout(() => {
+                const event = new Event('scroll');
+                window.dispatchEvent(event);
+            }, 1000);
+        });
+
+        // Обработка клавиши Escape для закрытия письма
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && letterOverlay.classList.contains('active')) {
+                closeLetterWindow();
+            }
+        });
+
+        // Эффект при закрытии письма - возвращение фокуса на триггер
+        function focusOnLetterTrigger() {
+            const triggerRect = letterTrigger.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            if (triggerRect.top < 0 || triggerRect.bottom > windowHeight) {
+                letterTrigger.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }
+            
+            // Мигание триггера после закрытия письма
+            letterTrigger.style.animation = 'pulseEffect 1s ease';
+            setTimeout(() => {
+                letterTrigger.style.animation = '';
+            }, 1000);
+        }
+
+        // Добавляем анимацию пульсации
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulseEffect {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Модифицируем функцию закрытия письма
+        const originalCloseLetter = closeLetterWindow;
+        closeLetterWindow = function() {
+            originalCloseLetter();
+            setTimeout(focusOnLetterTrigger, 300);
+        };
+
+        // Обновляем обработчики
+        closeLetter.addEventListener('click', closeLetterWindow);
+        letterOverlay.addEventListener('click', function(event) {
+            if (event.target === letterOverlay) {
+                closeLetterWindow();
+            }
+        });
+    </script>
+</body>
+</html>

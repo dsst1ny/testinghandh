@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>После звонка | Глава 3</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Segoe UI', serif;
+        }
+
+        :root {
+            --deep-purple: #1a102b;
+            --medium-purple: #2d1b4e;
+            --accent-purple: #6d3dc3;
+            --light-purple: #9d7bd1;
+            --text-color: #f0e6ff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            --chalk-color: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--deep-purple);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(45, 27, 78, 0.5) 0%, transparent 25%),
+                radial-gradient(circle at 85% 85%, rgba(109, 61, 195, 0.2) 0%, transparent 25%);
+            line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .school-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.05;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 49px, var(--accent-purple) 50px),
+                repeating-linear-gradient(0deg, transparent, transparent 49px, var(--accent-purple) 50px);
+            background-size: 50px 50px;
+        }
+
+        .chalk-dust {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: var(--chalk-color);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatDust 8s infinite linear;
+        }
+
+        @keyframes floatDust {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-100px) translateX(20px);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(157, 123, 209, 0.2);
+            position: relative;
+        }
+
+        .chapter-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-purple);
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+
+        .chapter-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+        }
+
+        .book-title {
+            font-size: 1rem;
+            color: var(--accent-purple);
+            opacity: 0.8;
+            font-weight: 400;
+            margin-top: 1rem;
+        }
+
+        .content {
+            background-color: rgba(45, 27, 78, 0.75);
+            padding: 2.8rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(157, 123, 209, 0.15);
+            min-height: 60vh;
+            font-size: 1.15rem;
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        .content p {
+            margin-bottom: 1.8rem;
+            text-align: justify;
+            position: relative;
+        }
+
+        .dialogue {
+            margin: 1.8rem 0 1.8rem 2rem;
+            padding: 1.2rem;
+            background-color: rgba(109, 61, 195, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-purple);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dialogue:hover {
+            background-color: rgba(109, 61, 195, 0.15);
+            transform: translateX(5px);
+        }
+
+        .character-name {
+            color: var(--accent-purple);
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        .chapter-decoration {
+            text-align: center;
+            margin: 2.5rem 0;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .chalkboard {
+            position: relative;
+            width: 300px;
+            height: 80px;
+            background-color: #1c3b2a;
+            border-radius: 8px;
+            border: 4px solid #5d4037;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .chalk-writing {
+            color: var(--chalk-color);
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            text-align: center;
+            padding: 0 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chalk-writing:hover {
+            opacity: 1;
+            text-shadow: 0 0 10px var(--chalk-color);
+        }
+
+        .decoration-text {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--light-purple);
+            opacity: 0.8;
+            font-style: italic;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        .secret-note {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 80px;
+            background-color: #f5f5dc;
+            border: 1px solid #d4af37;
+            border-radius: 3px;
+            transform: rotate(5deg);
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .secret-note:hover {
+            transform: rotate(0deg) scale(1.1);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .note-content {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            background-color: #f5f5dc;
+            color: #333;
+            padding: 2rem;
+            border-radius: 8px;
+            z-index: 101;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--accent-purple);
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .note-content.active {
+            display: block;
+            animation: fadeInNote 0.5s ease;
+        }
+
+        @keyframes fadeInNote {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .note-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+        }
+
+        .note-overlay.active {
+            display: block;
+        }
+
+        .close-note {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(157, 123, 209, 0.2);
+        }
+
+        .nav-btn {
+            background-color: var(--medium-purple);
+            color: var(--text-color);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(109, 61, 195, 0.3);
+            border-color: var(--light-purple);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .chapter-counter {
+            color: var(--light-purple);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--light-purple);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content, .chapter-decoration {
+            animation: fadeIn 1s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .content {
+                padding: 1.8rem;
+            }
+            
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+            
+            .dialogue {
+                margin-left: 0.5rem;
+                padding: 1rem;
+            }
+            
+            .chalkboard {
+                width: 250px;
+                height: 70px;
+            }
+            
+            .secret-note {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 70px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .chapter-counter {
+                order: -1;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="school-background" id="school-background"></div>
+
+    <div class="secret-note" id="secret-note">
+        <i class="fas fa-scroll" style="color: #8b4513; font-size: 1.5rem;"></i>
+    </div>
+
+    <div class="note-overlay" id="note-overlay"></div>
+    <div class="note-content" id="note-content">
+        <button class="close-note" id="close-note">×</button>
+        <h3 style="color: var(--accent-purple); margin-bottom: 1rem;">Отрывок из стиха</h3>
+        <p style="font-style: italic; margin-bottom: 1rem;">
+            "И пусть ты горел, отдавая всю душу.<br>
+            Надежды плёл тонкую нить.<br>
+            Забудут, пройдут - этот путь неизбежен,<br>
+            Таков уж порядок: отпустить и забыть"
+        </p>
+        <p style="font-size: 0.9rem; color: #666;">
+            Харука нашла этот отрывок в тетради,<br>
+            которую Харуки оставил в классе.
+        </p>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="chapter-title">После звонка</h1>
+            <div class="book-title">Глава 3</div>
+        </header>
+
+        <main>
+            <div class="chapter-decoration" id="decoration">
+                <div class="chalkboard">
+                    <div class="chalk-writing" id="chalk-text">Пустая школа • Тишина • Доверие</div>
+                </div>
+                <div class="decoration-text">Дежурство после уроков и неожиданный разговор</div>
+            </div>
+
+            <div class="content" id="content">
+                <p>Вечер был необычно тихий. Последний звонок давно прозвучал, коридоры опустели, и даже учителя ушли. Школа в такие часы казалась другим местом — пустым и тихим, как сны, что снятся при свете лампы.</p>
+                
+                <p>Харуки стоял у окна, вытирая подоконник мокрой тряпкой. Дежурство — наказание за опоздание в понедельник. Сам виноват. Он почти радовался тишине. Почти.</p>
+                
+                <p>Дверь открылась с лёгким скрипом.</p>
+                
+                <div class="dialogue" data-voice="haruka">
+                    <p><span class="character-name">— …Ты опять?</span></p>
+                </div>
+                
+                <div class="dialogue" data-voice="haruka">
+                    <p><span class="character-name">— Ага. Видимо, мне тоже "повезло".</span> — Харука кивнула в сторону списка у двери.</p>
+                    <p><span class="character-name">— Хотя я почти уверена, что дежурства мы не делим. Но знаешь... я увидела твою фамилию и решила, а почему бы и да.</span></p>
+                </div>
+                
+                <div class="dialogue" data-voice="haruki">
+                    <p><span class="character-name">— Ты пришла… добровольно?</span></p>
+                </div>
+                
+                <div class="dialogue" data-voice="haruka">
+                    <p><span class="character-name">— Не бойся, не из жалости. Просто я люблю пустые школы. Здесь всё звучит честнее.</span></p>
+                </div>
+                
+                <p>Он снова вытер подоконник. Она прошла мимо и взяла веник, как будто всё так и должно было быть.</p>
+                
+                <div class="dialogue" data-voice="haruki">
+                    <p><span class="character-name">— Ты часто так… нарушаешь правила?</span></p>
+                </div>
+                
+                <div class="dialogue" data-voice="haruka">
+                    <p><span class="character-name">— Я вообще стараюсь жить не по правилам, если они не мои.</span> — Она улыбнулась.</p>
+                    <p><span class="character-name">— А ты — по своим живёшь? Или по чужим?</span></p>
+                </div>
+                
+                <p>Харуки не знал, как ответить. У неё был дар — задавать такие вопросы, которые оставались в тебе, даже если ты молчал.</p>
+                
+                <p>Несколько минут они убирали вместе. Тишина не тяготила. Она становилась чем-то… общим.</p>
+                
+                <div class="dialogue" data-voice="haruka">
+                    <p><span class="character-name">— Скажи, Харуки,</span> — вдруг спросила она, остановившись у доски,</p>
+                    <p><span class="character-name">— ты вообще когда-нибудь по-настоящему доверял кому-то?</span></p>
+                </div>
+                
+                <p>Он замер.</p>
+                
+                <div class="dialogue" data-voice="haruki">
+                    <p><span class="character-name">— Да.</span> — короткий ответ, почти шёпот.</p>
+                    <p><span class="character-name">— И больше не собираюсь.</span></p>
+                </div>
+                
+                <p>Она смотрела на него внимательно. Не удивлённо, просто внимательно.</p>
+                
+                <div class="dialogue" data-voice="haruka">
+                    <p><span class="character-name">— А если кто-то это не заслужит? Всё равно нет?</span></p>
+                </div>
+                
+                <div class="dialogue" data-voice="haruki">
+                    <p><span class="character-name">— Если не заслужит — тем более.</span></p>
+                </div>
+                
+                <p>Харука кивнула. Она не спорила. Только подошла ближе, положила мел на край доски и тихо сказала:</p>
+                
+                <div class="dialogue" data-voice="haruka">
+                    <p><span class="character-name">— Я не прошу, чтобы ты доверял мне. Я вообще ничего не прошу. Просто будь. Это иногда сложнее всего.</span></p>
+                </div>
+                
+                <p>Он смотрел ей в спину, когда она шла к двери.</p>
+                
+                <p>И вдруг заметил, как в левом кармане её юбки выглядывала сложенная бумажка.</p>
+                
+                <p>Он узнал свой почерк.</p>
+                
+                <p>Это был отрывок из его стиха. Он не помнил, чтобы отдавал его.</p>
+                
+                <p>Она не обернулась. И не объяснила.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="chapter2.html" class="nav-btn" id="prev-btn">
+                    <i class="fas fa-arrow-left"></i> Глава 2: Слова на грани воды
+                </a>
+                
+                <div class="chapter-counter" id="chapter-counter">Глава 3</div>
+                
+                <a href="chapter4.html" class="nav-btn" id="next-btn">
+                    Следующая глава <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>© <span id="current-year">2023</span></p>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        function createChalkDust() {
+            const background = document.getElementById('school-background');
+            const dustCount = 30; 
+            
+            for (let i = 0; i < dustCount; i++) {
+                const dust = document.createElement('div');
+                dust.classList.add('chalk-dust');
+                
+                const left = Math.random() * 100;
+                const top = 100 + Math.random() * 20;
+                const animationDuration = 5 + Math.random() * 5; 
+                const animationDelay = Math.random() * 10; 
+                const size = 2 + Math.random() * 3; 
+                
+                dust.style.left = `${left}%`;
+                dust.style.top = `${top}%`;
+                dust.style.animationDuration = `${animationDuration}s`;
+                dust.style.animationDelay = `${animationDelay}s`;
+                dust.style.width = `${size}px`;
+                dust.style.height = `${size}px`;
+                
+                background.appendChild(dust);
+            }
+        }
+
+        const chalkText = document.getElementById('chalk-text');
+        const chalkMessages = [
+            "Пустая школа • Тишина • Доверие",
+            "Дежурство после уроков",
+            "Секрет в кармане",
+            "Харуки & Харука",
+            "Стих, который не отдавали..."
+        ];
+        
+        let messageIndex = 0;
+        
+        chalkText.addEventListener('click', function() {
+            messageIndex = (messageIndex + 1) % chalkMessages.length;
+            this.style.opacity = '0';
+            
+            setTimeout(() => {
+                this.textContent = chalkMessages[messageIndex];
+                this.style.opacity = '1';
+                this.style.transform = 'scale(1.05)';
+                
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 300);
+            }, 300);
+        });
+
+        const secretNote = document.getElementById('secret-note');
+        const noteContent = document.getElementById('note-content');
+        const noteOverlay = document.getElementById('note-overlay');
+        const closeNote = document.getElementById('close-note');
+        
+        secretNote.addEventListener('click', function() {
+            noteContent.classList.add('active');
+            noteOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeNote.addEventListener('click', closeNoteModal);
+        noteOverlay.addEventListener('click', closeNoteModal);
+        
+        function closeNoteModal() {
+            noteContent.classList.remove('active');
+            noteOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.querySelectorAll('.dialogue').forEach(dialogue => {
+            dialogue.addEventListener('click', function() {
+                const voice = this.getAttribute('data-voice');
+                
+              
+                this.style.backgroundColor = voice === 'haruka' 
+                    ? 'rgba(255, 157, 92, 0.15)' 
+                    : 'rgba(109, 61, 195, 0.2)';
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                }, 500);
+                
+                
+                this.style.transform = 'translateX(10px)';
+                setTimeout(() => {
+                    this.style.transform = 'translateX(5px)';
+                }, 150);
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createChalkDust();
+            
+            const content = document.querySelector('.content');
+            const decoration = document.querySelector('.chapter-decoration');
+            
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(20px)';
+            decoration.style.opacity = '0';
+            
+            setTimeout(() => {
+                content.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+                
+                decoration.style.transition = 'opacity 1s ease 0.3s';
+                decoration.style.opacity = '1';
+            }, 300);
+            
+            setTimeout(() => {
+                secretNote.style.opacity = '0';
+                secretNote.style.transform = 'rotate(5deg) translateY(20px)';
+                secretNote.style.display = 'flex';
+                
+                setTimeout(() => {
+                    secretNote.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    secretNote.style.opacity = '1';
+                    secretNote.style.transform = 'rotate(5deg) translateY(0)';
+                }, 500);
+            }, 2000);
+            
+            const dialogues = document.querySelectorAll('.dialogue');
+            dialogues.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(-15px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateX(0)';
+                }, 600 + (index * 120));
+            });
+        });
+    </script>
+</body>
+</html>

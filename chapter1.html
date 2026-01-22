@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мелкий дождь | Глава 1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Segoe UI', serif;
+        }
+
+        :root {
+            --deep-purple: #1a102b;
+            --medium-purple: #2d1b4e;
+            --accent-purple: #6d3dc3;
+            --light-purple: #9d7bd1;
+            --rain-blue: #4a6fa9;
+            --text-color: #f0e6ff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            background-color: var(--deep-purple);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(45, 27, 78, 0.4) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(109, 61, 195, 0.3) 0%, transparent 20%);
+            line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .rain-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.15;
+        }
+
+        .rain-drop {
+            position: absolute;
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, var(--rain-blue), transparent);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(157, 123, 209, 0.2);
+            position: relative;
+        }
+
+        .chapter-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-purple);
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+
+        .book-title {
+            font-size: 1rem;
+            color: var(--accent-purple);
+            opacity: 0.8;
+            font-weight: 400;
+            margin-top: 0.5rem;
+        }
+
+        .content {
+            background-color: rgba(45, 27, 78, 0.7);
+            padding: 2.8rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(157, 123, 209, 0.15);
+            min-height: 60vh;
+            font-size: 1.15rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .content p {
+            margin-bottom: 1.8rem;
+            text-align: justify;
+            position: relative;
+        }
+
+        .dialogue {
+            margin-left: 2rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--accent-purple);
+            font-style: italic;
+            color: #e0d4ff;
+        }
+
+        .character-name {
+            color: var(--light-purple);
+            font-weight: 600;
+        }
+
+        .chapter-decoration {
+            text-align: center;
+            margin: 2.5rem 0;
+            min-height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .decoration-text {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--light-purple);
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(157, 123, 209, 0.2);
+        }
+
+        .nav-btn {
+            background-color: var(--medium-purple);
+            color: var(--text-color);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(109, 61, 195, 0.3);
+            border-color: var(--light-purple);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .nav-btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .nav-btn.disabled:hover {
+            background-color: var(--medium-purple);
+            transform: none;
+            box-shadow: none;
+            border-color: transparent;
+        }
+
+        .chapter-counter {
+            color: var(--light-purple);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--light-purple);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content, .chapter-decoration {
+            animation: fadeIn 1s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .content {
+                padding: 1.8rem;
+            }
+            
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+            
+            .dialogue {
+                margin-left: 1rem;
+                padding-left: 1rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .chapter-counter {
+                order: -1;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="rain-background" id="rain-background"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="chapter-title">Мелкий дождь</h1>
+            <div class="book-title">Глава 1</div>
+        </header>
+
+        <main>
+            <div class="chapter-decoration" id="decoration">
+                <div class="notebook-icon">
+                    <i class="fas fa-book fa-3x" style="color: var(--light-purple); margin-right: 20px;"></i>
+                    <i class="fas fa-cloud-rain fa-3x" style="color: var(--rain-blue);"></i>
+                </div>
+                <div class="decoration-text">тихий разговор под стук дождя</div>
+            </div>
+
+            <div class="content" id="content">
+                <p>Мелкий дождь стучал по крыше школьного крыльца, будто кто-то щёлкал пальцами в такт старой песне, которую никто не слушал. Воздух был влажный, прохладный, и пах весной — сырой землёй и мокрой формой.</p>
+                
+                <p>Харуки сидел на ступеньке у входа, прислонившись спиной к холодной стене. У него не было зонта, но он и не собирался торопиться. На коленях лежала тетрадь — не школьная, простая с чёрной обложкой. Он что-то писал в неё короткими строчками, то поднимая голову, то снова опуская взгляд.</p>
+                
+                <p class="dialogue"><span class="character-name">— Ты не слышал, что дождь идёт?</span> — голос раздался неожиданно, живой, чуть колючий.</p>
+                
+                <p>Он поднял глаза. Перед ним стояла девушка — волосы средней длины чуть прилипли к щеке, зонт в руках был открыт наполовину, будто она передумала, стоит ли им пользоваться. Школьная форма на ней сидела небрежно, как будто она её ненавидела. В глазах слишком много света для пасмурного дня.</p>
+                
+                <p class="dialogue"><span class="character-name">— Слышу.</span> — коротко ответил он и снова опустил взгляд.</p>
+                
+                <p>Она постояла секунду. Дождь не усиливался, но стал капать чуть чаще. Харука подвинула зонт на плечо и вдруг, без разрешения, присела рядом, хотя между ними всё равно оставалось достаточно пространства.</p>
+                
+                <p class="dialogue"><span class="character-name">— Ты из 2-B, да? Харуки?</span></p>
+                
+                <p>Он кивнул, не глядя.</p>
+                
+                <p class="dialogue"><span class="character-name">— Я Харука. Из 2-A. Забавно, да? Почти как зеркала.</span></p>
+                
+                <p class="dialogue"><span class="character-name">— Или как головная боль.</span></p>
+                
+                <p class="dialogue"><span class="character-name">— О, началось,</span> — она усмехнулась. <span class="character-name">— Ты всегда такой… вежливый?</span></p>
+                
+                <p>Харуки ничего не ответил. Слова у него всегда были только в стихах. Он услышал, как она медленно выдыхает, как будто ей уже надоело. Но она не встала. И не ушла. Вместо этого спросила:</p>
+                
+                <p class="dialogue"><span class="character-name">— Что пишешь?</span></p>
+                
+                <p class="dialogue"><span class="character-name">— Не твоё дело.</span></p>
+                
+                <p class="dialogue"><span class="character-name">— Наверное, и правда не моё. Хотя это немного грубо. Даже для кого-то, кто пишет под дождём.</span></p>
+                
+                <p>Он сжал тетрадь чуть сильнее, потом убрал её в рюкзак.</p>
+                
+                <p class="dialogue"><span class="character-name">— Значит, ты одна из этих, да? Которые не умеют молчать.</span></p>
+                
+                <p class="dialogue"><span class="character-name">— А ты из тех, кто думает, что тишина это суперсила.</span></p>
+                
+                <p>Они замолчали. Дождь продолжал падать. Проходили ученики с зонтами и смеялись, переговаривались, проходили мимо. Этот угол казался отрезанным от остального мира.</p>
+                
+                <p>Харука снова посмотрела на него.</p>
+                
+                <p class="dialogue"><span class="character-name">— Знаешь, ты выглядишь как человек, которому очень хочется, чтобы его не трогали, но почему-то сидишь на виду.</span></p>
+                
+                <p>Она встала, поправила ремешок рюкзака. <span class="character-name">— Это немного странно.</span></p>
+                
+                <p>Он посмотрел на неё впервые прямо — взгляд усталый, но не враждебный. Что-то в её словах зацепило. Немного. Как будто она не совсем как все.</p>
+                
+                <p>Она пошла прочь, не дожидаясь ответа. Зонт качнулся в её руке, и через несколько шагов она обернулась:</p>
+                
+                <p class="dialogue"><span class="character-name">— Если ты такой замкнутый, Харуки, зачем сидишь на ветру? И пиши стихи хоть под крышей, ладно? Простудишься.</span></p>
+                
+                <p>Он остался сидеть. Потом тихо пробормотал:</p>
+                
+                <p class="dialogue"><span class="character-name">— Ты первая, кто спросил.</span></p>
+                
+                <p>Но она уже не слышала.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="#" class="nav-btn disabled" id="prev-btn">
+                    <i class="fas fa-arrow-left"></i> Предыдущая глава
+                </a>
+                
+                <div class="chapter-counter" id="chapter-counter">Глава 1</div>
+                
+                <a href="chapter2.html" class="nav-btn" id="next-btn">
+                    Следующая глава <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>© <span id="current-year">2023</span></p>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        function createRain() {
+            const rainContainer = document.getElementById('rain-background');
+            const dropCount = 80; 
+            
+            for (let i = 0; i < dropCount; i++) {
+                const drop = document.createElement('div');
+                drop.classList.add('rain-drop');
+                
+                const left = Math.random() * 100;
+                const animationDuration = 1 + Math.random() * 2; 
+                const animationDelay = Math.random() * 2; 
+                const height = 30 + Math.random() * 40;
+                const opacity = 0.1 + Math.random() * 0.2; 
+                
+                drop.style.left = `${left}%`;
+                drop.style.animationDuration = `${animationDuration}s`;
+                drop.style.animationDelay = `${animationDelay}s`;
+                drop.style.height = `${height}px`;
+                drop.style.opacity = opacity;
+                
+                rainContainer.appendChild(drop);
+            }
+        }
+
+        window.addEventListener('load', createRain);
+
+        document.querySelectorAll('.dialogue').forEach(dialogue => {
+            dialogue.addEventListener('click', function() {
+                this.style.backgroundColor = 'rgba(109, 61, 195, 0.1)';
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                }, 500);
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const content = document.querySelector('.content');
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                content.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
